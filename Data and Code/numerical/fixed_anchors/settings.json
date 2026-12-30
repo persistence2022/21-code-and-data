@@ -1,0 +1,37 @@
+{
+  "plateau_m": 57.4,
+  "tip_m": 0.3,
+  "station_count": 16,
+  "amplitude_m": [
+    0.3,
+    0.6,
+    0.9,
+    1.2
+  ],
+  "mesh": {
+    "pilot": [
+      2,
+      3
+    ],
+    "primary": [
+      8,
+      6
+    ],
+    "refined": [
+      12,
+      8
+    ]
+  },
+  "chord_fraction": 0.5,
+  "max_deg": 15,
+  "max_residual": 1e-10,
+  "min_rank": 1e-10,
+  "level_pct": 0.1,
+  "force_error": [
+    0,
+    0.05
+  ],
+  "nm_tolerance": 0.00001,
+  "grid_points": 40001,
+  "seed": 215021
+}

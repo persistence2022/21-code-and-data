@@ -1,0 +1,205 @@
+{
+  "study": "Blade phase and passive cable inerter tuning",
+  "units": "SI",
+  "random_seed": 215021,
+  "threads": 1,
+  "reference": {
+    "speeds_rad_s": [
+      0.75,
+      1,
+      1.27
+    ],
+    "carrier_rad_s": [
+      5,
+      9
+    ],
+    "inertance_ratio": [
+      0.95,
+      1,
+      1.07,
+      1.14
+    ],
+    "k_bounds_N_m": [
+      0,
+      500000
+    ],
+    "d_bounds_N_s_m": [
+      80000,
+      210000
+    ],
+    "mode_orders": [
+      6,
+      8
+    ],
+    "steps_rad_s": [
+      0.005,
+      0.0025
+    ],
+    "speed_step_rad_s": 0.01,
+    "N_search": 4,
+    "step_search": 0.01,
+    "mixed_orders": [
+      5,
+      7
+    ],
+    "mixed_steps": [
+      0.01,
+      0.005
+    ],
+    "patterns": [
+      [
+        0.02,
+        -0.01,
+        -0.01
+      ],
+      [
+        0.02,
+        0,
+        0
+      ]
+    ]
+  },
+  "model": {
+    "gravity_m_s2": 9.81,
+    "scale5": 1.04536,
+    "zeta5": 0.00477465,
+    "M_T_kg": 403748,
+    "K_T_N_m": 1839990,
+    "C_T_N_s_m": 17238.2,
+    "beta_in": 0.047291655534648,
+    "beta_out": 0.009559727689317,
+    "cable_density": 7850,
+    "E_Pa": 210000000000,
+    "diameter_m": 0.04,
+    "mi_kg": 82912.0975715883
+  },
+  "nonprimary": {
+    "ratios_new": [
+      1.015,
+      1.025,
+      1.035,
+      1.045,
+      1.055,
+      1.065,
+      1.085,
+      1.105,
+      1.125
+    ],
+    "speeds_new": [
+      0.8075,
+      0.9675,
+      1.2075
+    ],
+    "rotor10_rpm": [
+      6,
+      7.8,
+      9.6
+    ],
+    "continuation": [
+      0.95,
+      1.14,
+      0.0025
+    ],
+    "beam_modes": [
+      1,
+      2,
+      3,
+      5,
+      8
+    ],
+    "beam_subdivisions": [
+      2,
+      4
+    ],
+    "FE_gravity_orders": [
+      4,
+      6
+    ],
+    "FE_band_step": 0.01,
+    "FE_ratios": [
+      1,
+      1.07,
+      1.14
+    ],
+    "hetero_selected": [
+      0.005,
+      0.01,
+      0.02,
+      0.05
+    ],
+    "hetero_designs": [
+      60,
+      19,
+      44,
+      53
+    ],
+    "equal_phase_nodes": [
+      32,
+      64
+    ],
+    "limits_relative": [
+      1,
+      1.025,
+      1.05,
+      1.1,
+      1.2,
+      1.5
+    ],
+    "refined_branch": [
+      1.035,
+      1.052,
+      0.00025
+    ]
+  },
+  "checks": {
+    "gain_relative_tolerance": 0.0005,
+    "time_relative_tolerance": 0.0001,
+    "max_bracket_relative": 0.0005,
+    "refine_relative": 1e-05,
+    "nominal_screen_loss_pct": 1,
+    "reduced_pass_pct": 0.1,
+    "continuation_gap_pct": 0.1,
+    "fe_response_refine_pct": 0.1,
+    "floquet_stability_limit": 1,
+    "branch_intersection_error_relative": 1e-05,
+    "pencil_identity_relative": 1e-09
+  },
+  "ports": {
+    "calibrations": [
+      "slope_static_first",
+      "linear_taper",
+      "slope_legacy_polynomial"
+    ],
+    "beam_refinement": [
+      2,
+      4,
+      8
+    ],
+    "gravity_settings": [
+      [
+        4,
+        4,
+        0.005
+      ],
+      [
+        4,
+        6,
+        0.01
+      ],
+      [
+        8,
+        4,
+        0.005
+      ]
+    ],
+    "zero_gravity_models": [
+      "first mode",
+      "eight modes",
+      "static residual",
+      "dynamic moment 1",
+      "full mesh"
+    ],
+    "mass_damping": "2*zeta5*rest_frequency*M",
+    "beam_damping_modes": "equal modal ratio for bare modes"
+  }
+}

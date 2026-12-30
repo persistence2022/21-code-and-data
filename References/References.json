@@ -1,0 +1,2786 @@
+[
+ {
+  "id": "REF1",
+  "type": "article-journal",
+  "container-title": "International Journal of Mechanical Sciences",
+  "DOI": "10.1016/j.ijmecsci.2024.109030",
+  "ISSN": "0020-7403",
+  "journalAbbreviation": "International Journal of Mechanical Sciences",
+  "language": "en",
+  "page": "109030",
+  "title": "A tuned cable-inerter system for wind turbine blades vibration suppression",
+  "URL": "https://www.sciencedirect.com/science/article/pii/S0020740324000730",
+  "volume": "269",
+  "author": [
+   {
+    "family": "Jiang",
+    "given": "Zhe"
+   },
+   {
+    "family": "Tang",
+    "given": "Jiawei"
+   },
+   {
+    "family": "Dai",
+    "given": "Kaoshan"
+   },
+   {
+    "family": "Fang",
+    "given": "Chao"
+   },
+   {
+    "family": "Luo",
+    "given": "Yuxiao"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024,
+     5,
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF2",
+  "type": "article-journal",
+  "container-title": "Engineering Structures",
+  "DOI": "10.1016/j.engstruct.2024.119248",
+  "page": "119248",
+  "title": "A cable-based tuned inerter damper for edgewise vibration control of the wind turbine blade",
+  "URL": "https://doi.org/10.1016/j.engstruct.2024.119248",
+  "volume": "323",
+  "author": [
+   {
+    "family": "Tang",
+    "given": "Jiawei"
+   },
+   {
+    "family": "Cai",
+    "given": "Qinlin"
+   },
+   {
+    "family": "Dai",
+    "given": "Kaoshan"
+   },
+   {
+    "family": "Liu",
+    "given": "Yangzhao"
+   },
+   {
+    "family": "Heng",
+    "given": "Junling"
+   },
+   {
+    "family": "Luo",
+    "given": "Yuxiao"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF3",
+  "type": "article-journal",
+  "author": [
+   {
+    "given": "Morten Hartvig",
+    "family": "Hansen"
+   }
+  ],
+  "title": "Modal dynamics of structures with bladed isotropic rotors and its complexity for two-bladed rotors",
+  "issued": {
+   "date-parts": [
+    [
+     2016
+    ]
+   ]
+  },
+  "URL": "https://doi.org/10.5194/wes-1-271-2016",
+  "container-title": "Wind Energy Science",
+  "publisher": "Copernicus GmbH",
+  "volume": "1",
+  "issue": "2",
+  "page": "271-296",
+  "DOI": "10.5194/wes-1-271-2016"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Wind Energy Science",
+  "DOI": "10.5194/wes-5-929-2020",
+  "issue": "3",
+  "page": "929-944",
+  "title": "Differences in damping of edgewise whirl modes operating an upwind turbine in a downwind configuration",
+  "volume": "5",
+  "author": [
+   {
+    "family": "Wanke",
+    "given": "Gesine"
+   },
+   {
+    "family": "Bergami",
+    "given": "Leonardo"
+   },
+   {
+    "family": "Verelst",
+    "given": "David Robert"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "id": "REF4",
+  "URL": "https://doi.org/10.5194/wes-5-929-2020"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Journal of Physics: Conference Series",
+  "DOI": "10.1088/1742-6596/2767/2/022069",
+  "ISSN": "1742-6588",
+  "issue": "2",
+  "page": "022069",
+  "title": "Edgewise Structural Damping of a 2.8-MW Land-Based Wind Turbine Rotor Blade",
+  "volume": "2767",
+  "author": [
+   {
+    "family": "Chetan",
+    "given": "Mayank"
+   },
+   {
+    "family": "Bortolotti",
+    "given": "Pietro"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024,
+     6,
+     1
+    ]
+   ]
+  },
+  "id": "REF5",
+  "URL": "https://doi.org/10.1088/1742-6596/2767/2/022069"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Journal of Physics: Conference Series",
+  "DOI": "10.1088/1742-6596/1618/5/052014",
+  "issue": "5",
+  "page": "052014",
+  "title": "Large wind turbine edge instability field validation",
+  "volume": "1618",
+  "author": [
+   {
+    "family": "Volk",
+    "given": "Dillon M."
+   },
+   {
+    "family": "Kallesøe",
+    "given": "Bjarne S."
+   },
+   {
+    "family": "Johnson",
+    "given": "Scott"
+   },
+   {
+    "family": "Pirrung",
+    "given": "Georg R."
+   },
+   {
+    "family": "Riva",
+    "given": "Riccardo"
+   },
+   {
+    "family": "Barnaud",
+    "given": "Félix"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "id": "REF6",
+  "URL": "https://doi.org/10.1088/1742-6596/1618/5/052014"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Wind Energy Science",
+  "DOI": "10.5194/wes-9-1005-2024",
+  "ISSN": "2366-7451",
+  "issue": "4",
+  "page": "1005-1024",
+  "title": "Experimental validation of a short-term damping estimation method for wind turbines in nonstationary operating conditions",
+  "volume": "9",
+  "author": [
+   {
+    "family": "Ebbehøj",
+    "given": "Kristian Ladefoged"
+   },
+   {
+    "family": "Couturier",
+    "given": "Philippe Jacques"
+   },
+   {
+    "family": "Sørensen",
+    "given": "Lars Morten"
+   },
+   {
+    "family": "Thomsen",
+    "given": "Jon Juel"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024,
+     4,
+     24
+    ]
+   ]
+  },
+  "id": "REF7",
+  "URL": "https://doi.org/10.5194/wes-9-1005-2024"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Engineering Structures",
+  "DOI": "10.1016/j.engstruct.2020.110209",
+  "page": "110209",
+  "title": "Optimal tuning of the tuned mass damper (TMD) for rotating wind turbine blades",
+  "volume": "207",
+  "author": [
+   {
+    "family": "Zhang",
+    "given": "Zili"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "id": "REF8",
+  "URL": "https://doi.org/10.1016/j.engstruct.2020.110209"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Structures",
+  "DOI": "10.1016/j.istruc.2026.112329",
+  "page": "112329",
+  "title": "Combined centrifugal-gravitational tuning effects and semi-active control of liquid column dampers for edgewise vibration of wind turbine blades",
+  "volume": "90",
+  "author": [
+   {
+    "family": "Ding",
+    "given": "Hao"
+   },
+   {
+    "family": "Zhang",
+    "given": "Jian"
+   },
+   {
+    "family": "Bi",
+    "given": "Kaiming"
+   },
+   {
+    "family": "Wang",
+    "given": "Jinting"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "id": "REF9",
+  "URL": "https://doi.org/10.1016/j.istruc.2026.112329"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Journal of Low Frequency Noise, Vibration and Active Control",
+  "DOI": "10.1177/14613484261437475",
+  "issue": "3",
+  "page": "2057-2079",
+  "title": "Balancing performance and complexity: A review of structural control for wind turbine blades and towers",
+  "volume": "45",
+  "author": [
+   {
+    "family": "Fakhry",
+    "given": "Peter"
+   },
+   {
+    "family": "Duan",
+    "given": "Fang"
+   },
+   {
+    "family": "Salem",
+    "given": "Shady"
+   },
+   {
+    "family": "Tokhi",
+    "given": "Mohammad Osman"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "id": "REF10",
+  "URL": "https://doi.org/10.1177/14613484261437475"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Structural Control and Health Monitoring",
+  "DOI": "10.1155/2024/7255774",
+  "issue": "1",
+  "page": "7255774",
+  "title": "Pole‐Placement‐Based Calibration of an Electromagnetically Realizable Inerter‐Based Vibration Absorber (IDVA) for Rotating Wind Turbine Blades",
+  "volume": "2024",
+  "author": [
+   {
+    "family": "Zhang",
+    "given": "Zili"
+   },
+   {
+    "family": "Li",
+    "given": "Xiang"
+   },
+   {
+    "family": "Larsen",
+    "given": "Tobias Greve"
+   },
+   {
+    "family": "Sun",
+    "given": "Tao"
+   },
+   {
+    "family": "Yang",
+    "given": "Qingshan"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "id": "REF11",
+  "URL": "https://doi.org/10.1155/2024/7255774"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Structural Control and Health Monitoring",
+  "DOI": "10.1155/2023/8645831",
+  "ISSN": "1545-2263",
+  "issue": "1",
+  "page": "8645831",
+  "title": "Mitigation of In-Plane Vibrations in Large-Scale Wind Turbine Blades with a Track Tuned Mass Damper",
+  "volume": "2023",
+  "author": [
+   {
+    "family": "Li",
+    "given": "Wanrun"
+   },
+   {
+    "family": "Yan",
+    "given": "Shuanbao"
+   },
+   {
+    "family": "Li",
+    "given": "Ganggang"
+   },
+   {
+    "family": "Du",
+    "given": "Yongfeng"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023,
+     12,
+     18
+    ]
+   ]
+  },
+  "id": "REF12",
+  "URL": "https://doi.org/10.1155/2023/8645831"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Engineering Structures",
+  "DOI": "10.1016/j.engstruct.2020.110928",
+  "page": "110928",
+  "title": "Tuned mass-damper-inerter (TMDI) for suppressing edgewise vibrations of wind turbine blades",
+  "volume": "221",
+  "author": [
+   {
+    "family": "Zhang",
+    "given": "Zili"
+   },
+   {
+    "family": "Fitzgerald",
+    "given": "Breiffni"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "id": "REF13",
+  "URL": "https://doi.org/10.1016/j.engstruct.2020.110928"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Engineering Structures",
+  "DOI": "10.1016/j.engstruct.2025.119954",
+  "page": "119954",
+  "title": "Performance evaluation of a lever-assisted optimized tuned mass damper inerter in mitigating edgewise vibration of wind turbine blade",
+  "volume": "331",
+  "author": [
+   {
+    "family": "Sonkusare",
+    "given": "Vishal D."
+   },
+   {
+    "family": "Bera",
+    "given": "Kamal Krishna"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "id": "REF14",
+  "URL": "https://doi.org/10.1016/j.engstruct.2025.119954"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "International Journal of Mechanical Sciences",
+  "DOI": "10.1016/j.ijmecsci.2025.110636",
+  "page": "110636",
+  "title": "Edgewise vibration control of wind turbine blades using negative stiffness TMDs",
+  "volume": "303",
+  "author": [
+   {
+    "family": "Sonkusare",
+    "given": "Vishal D."
+   },
+   {
+    "family": "Bera",
+    "given": "Kamal Krishna"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "id": "REF15",
+  "URL": "https://doi.org/10.1016/j.ijmecsci.2025.110636"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Journal of Sound and Vibration",
+  "DOI": "10.1016/j.jsv.2014.05.031",
+  "issue": "23",
+  "page": "5980-6004",
+  "title": "Cable connected active tuned mass dampers for control of in-plane vibrations of wind turbine blades",
+  "volume": "333",
+  "author": [
+   {
+    "family": "Fitzgerald",
+    "given": "B."
+   },
+   {
+    "family": "Basu",
+    "given": "B."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2014
+    ]
+   ]
+  },
+  "id": "REF16",
+  "URL": "https://doi.org/10.1016/j.jsv.2014.05.031"
+ },
+ {
+  "id": "REF17",
+  "type": "article-journal",
+  "author": [
+   {
+    "given": "M.C.",
+    "family": "Smith"
+   }
+  ],
+  "title": "Synthesis of mechanical networks: the inerter",
+  "issued": {
+   "date-parts": [
+    [
+     2002
+    ]
+   ]
+  },
+  "URL": "https://doi.org/10.1109/tac.2002.803532",
+  "container-title": "IEEE Transactions on Automatic Control",
+  "volume": "47",
+  "issue": "10",
+  "page": "1648-1662",
+  "DOI": "10.1109/tac.2002.803532"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "International Journal of Structural Stability and Dynamics",
+  "DOI": "10.1142/s0219455427502993",
+  "page": "2750299",
+  "title": "Bistable Nonlinear Tuned Cable–Inerter System for Superior Flapwise Vibration Control of Wind Turbine Blades",
+  "author": [
+   {
+    "family": "Tangsiri",
+    "given": "Ali"
+   },
+   {
+    "family": "Bab",
+    "given": "Saeed"
+   },
+   {
+    "family": "Mahdiabadi",
+    "given": "Morteza Karamooz"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "id": "REF18",
+  "URL": "https://doi.org/10.1142/s0219455427502993"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Journal of Physics: Conference Series",
+  "DOI": "10.1088/1742-6596/2647/17/172010",
+  "issue": "17",
+  "page": "172010",
+  "title": "Analysis of a tendon-based deformation aggregation mechanism to host discrete vibration absorbers in continuum structures",
+  "volume": "2647",
+  "author": [
+   {
+    "family": "Jayatilake",
+    "given": "S D"
+   },
+   {
+    "family": "Woods",
+    "given": "B K S"
+   },
+   {
+    "family": "Lowenberg",
+    "given": "M H"
+   },
+   {
+    "family": "Titurus",
+    "given": "B"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "id": "REF19",
+  "URL": "https://doi.org/10.1088/1742-6596/2647/17/172010"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Thin-Walled Structures",
+  "DOI": "10.1016/j.tws.2019.106347",
+  "page": "106347",
+  "title": "Theoretical and experimental free vibration analysis of a beam-tendon system with an eccentrically placed tendon",
+  "volume": "144",
+  "author": [
+   {
+    "family": "Ondra",
+    "given": "V."
+   },
+   {
+    "family": "Titurus",
+    "given": "B."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  },
+  "id": "REF20",
+  "URL": "https://doi.org/10.1016/j.tws.2019.106347"
+ },
+ {
+  "id": "REF21",
+  "type": "article-journal",
+  "author": [
+   {
+    "given": "V.",
+    "family": "Ondra"
+   },
+   {
+    "given": "B.",
+    "family": "Titurus"
+   }
+  ],
+  "title": "Free vibration and stability analysis of a cantilever beam axially loaded by an intermittently attached tendon",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "URL": "https://doi.org/10.1016/j.ymssp.2021.107739",
+  "container-title": "Mechanical Systems and Signal Processing",
+  "publisher": "Elsevier BV",
+  "volume": "158",
+  "page": "107739",
+  "DOI": "10.1016/j.ymssp.2021.107739"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Mechanical Systems and Signal Processing",
+  "DOI": "10.1016/j.ymssp.2022.109286",
+  "ISSN": "0888-3270",
+  "page": "109286",
+  "title": "Experimental modal analysis of a rotating tendon-loaded helicopter blade demonstrator",
+  "volume": "178",
+  "author": [
+   {
+    "family": "Wu",
+    "given": "Jun"
+   },
+   {
+    "family": "Ondra",
+    "given": "Vaclav"
+   },
+   {
+    "family": "Luebker",
+    "given": "Jannis"
+   },
+   {
+    "family": "Kalow",
+    "given": "Steffen"
+   },
+   {
+    "family": "Riemenschneider",
+    "given": "Johannes"
+   },
+   {
+    "family": "Titurus",
+    "given": "Brano"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022,
+     10
+    ]
+   ]
+  },
+  "id": "REF22",
+  "URL": "https://doi.org/10.1016/j.ymssp.2022.109286"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Journal of Sound and Vibration",
+  "DOI": "10.1016/j.jsv.2021.116542",
+  "page": "116542",
+  "title": "Vibration control of a rotating Timoshenko beam-tendon system via internal guiding inerter-dampers",
+  "volume": "516",
+  "author": [
+   {
+    "family": "Wu",
+    "given": "Jun"
+   },
+   {
+    "family": "Titurus",
+    "given": "Branislav"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "id": "REF23",
+  "URL": "https://doi.org/10.1016/j.jsv.2021.116542"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Journal of Sound and Vibration",
+  "DOI": "10.1016/j.jsv.2022.117509",
+  "page": "117509",
+  "title": "Tendon-inerter-damper helicopter blade augmentation for improved dynamic performance",
+  "volume": "547",
+  "author": [
+   {
+    "family": "Jayatilake",
+    "given": "Sanuja"
+   },
+   {
+    "family": "Wu",
+    "given": "Jun"
+   },
+   {
+    "family": "Titurus",
+    "given": "Branislav"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "id": "REF24",
+  "URL": "https://doi.org/10.1016/j.jsv.2022.117509"
+ },
+ {
+  "id": "REF25",
+  "type": "article-journal",
+  "container-title": "Journal of Sound and Vibration",
+  "DOI": "10.1016/j.jsv.2013.11.029",
+  "issue": "6",
+  "page": "1577-1595",
+  "title": "Tuned mass absorber on a flexible structure",
+  "URL": "https://doi.org/10.1016/j.jsv.2013.11.029",
+  "volume": "333",
+  "author": [
+   {
+    "family": "Krenk",
+    "given": "Steen"
+   },
+   {
+    "family": "Høgsberg",
+    "given": "Jan"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2014
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF26",
+  "type": "article-journal",
+  "author": [
+   {
+    "given": "Bei",
+    "family": "Chen"
+   },
+   {
+    "given": "Rui",
+    "family": "Wan"
+   },
+   {
+    "given": "Zili",
+    "family": "Zhang"
+   },
+   {
+    "given": "Xugang",
+    "family": "Hua"
+   },
+   {
+    "given": "Faming",
+    "family": "Wu"
+   },
+   {
+    "given": "Tao",
+    "family": "Luo"
+   }
+  ],
+  "title": "Closed‐Form Optimal Calibration of the Flexible Wind Turbine Blade–Mounted Tuned Mass Damper (TMD)",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://doi.org/10.1155/stc/7923270",
+  "container-title": "Structural Control and Health Monitoring",
+  "publisher": "Wiley",
+  "volume": "2026",
+  "issue": "1",
+  "page": "7923270",
+  "DOI": "10.1155/stc/7923270"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Journal of Building Engineering",
+  "DOI": "10.1016/j.jobe.2023.106554",
+  "page": "106554",
+  "title": "Closed-form optimization of tuned mass-damper-inerter (TMDI) in flexible structures",
+  "volume": "72",
+  "author": [
+   {
+    "family": "Zhang",
+    "given": "Zili"
+   },
+   {
+    "family": "Chen",
+    "given": "Bei"
+   },
+   {
+    "family": "Hua",
+    "given": "Xugang"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "id": "REF27",
+  "URL": "https://doi.org/10.1016/j.jobe.2023.106554"
+ },
+ {
+  "id": "REF28",
+  "type": "article-journal",
+  "author": [
+   {
+    "given": "Steen",
+    "family": "Krenk"
+   }
+  ],
+  "title": "Explicit background flexibility correction for a resonant inerter vibration absorber",
+  "issued": {
+   "date-parts": [
+    [
+     2027
+    ]
+   ]
+  },
+  "URL": "https://doi.org/10.1016/j.jsv.2026.120260",
+  "container-title": "Journal of Sound and Vibration",
+  "publisher": "Elsevier BV",
+  "volume": "650",
+  "page": "120260",
+  "DOI": "10.1016/j.jsv.2026.120260"
+ },
+ {
+  "id": "REF29",
+  "type": "article-journal",
+  "author": [
+   {
+    "given": "Steen",
+    "family": "Krenk"
+   },
+   {
+    "given": "Jan",
+    "family": "Høgsberg"
+   }
+  ],
+  "title": "Tuned resonant mass or inerter-based absorbers: unified calibration with quasi-dynamic flexibility and inertia correction",
+  "issued": {
+   "date-parts": [
+    [
+     2016
+    ]
+   ]
+  },
+  "URL": "https://doi.org/10.1098/rspa.2015.0718",
+  "container-title": "Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences",
+  "publisher": "The Royal Society",
+  "volume": "472",
+  "issue": "2185",
+  "page": "20150718",
+  "DOI": "10.1098/rspa.2015.0718"
+ },
+ {
+  "id": "REF30",
+  "type": "article-journal",
+  "container-title": "Journal of the Franklin Institute",
+  "DOI": "10.1016/j.jfranklin.2018.11.038",
+  "issue": "14",
+  "page": "7704-7730",
+  "title": "Resonant inerter based vibration absorbers on flexible structures",
+  "URL": "https://doi.org/10.1016/j.jfranklin.2018.11.038",
+  "volume": "356",
+  "author": [
+   {
+    "family": "Krenk",
+    "given": "Steen"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  }
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Energies",
+  "DOI": "10.3390/en16031036",
+  "issue": "3",
+  "page": "1036",
+  "title": "Study on the Rotation Effect on the Modal Performance of Wind Turbine Blades",
+  "volume": "16",
+  "author": [
+   {
+    "family": "Chen",
+    "given": "Yewen"
+   },
+   {
+    "family": "Zhou",
+    "given": "Shuni"
+   },
+   {
+    "family": "Cai",
+    "given": "Chang"
+   },
+   {
+    "family": "Wang",
+    "given": "Weilong"
+   },
+   {
+    "family": "Hao",
+    "given": "Yuheng"
+   },
+   {
+    "family": "Zhou",
+    "given": "Teng"
+   },
+   {
+    "family": "Wang",
+    "given": "Xinbao"
+   },
+   {
+    "family": "Li",
+    "given": "Qingan"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "id": "REF31",
+  "URL": "https://doi.org/10.3390/en16031036"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Journal of Physics: Conference Series",
+  "DOI": "10.1088/1742-6596/2767/5/052015",
+  "ISSN": "1742-6588",
+  "issue": "5",
+  "page": "052015",
+  "title": "Comprehensive analysis of rotor edgewise whirling mode interaction with rotor speed harmonics",
+  "volume": "2767",
+  "author": [
+   {
+    "family": "Torres",
+    "given": "Antonio"
+   },
+   {
+    "family": "Gil",
+    "given": "Javier"
+   },
+   {
+    "family": "Plaza",
+    "given": "Aitor"
+   },
+   {
+    "family": "Aginaga",
+    "given": "Jokin"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024,
+     6,
+     1
+    ]
+   ]
+  },
+  "id": "REF32",
+  "URL": "https://doi.org/10.1088/1742-6596/2767/5/052015"
+ },
+ {
+  "id": "REF33",
+  "type": "article-journal",
+  "container-title": "IEEE Transactions on Automatic Control",
+  "DOI": "10.1109/tac.2005.860294",
+  "issue": "12",
+  "page": "1971-1983",
+  "title": "Frequency-domain analysis of linear time-periodic systems",
+  "URL": "https://doi.org/10.1109/tac.2005.860294",
+  "volume": "50",
+  "author": [
+   {
+    "family": "Sandberg",
+    "given": "Henrik"
+   },
+   {
+    "family": "Möllerstedt",
+    "given": "Erik"
+   },
+   {
+    "family": "Bernhardsson",
+    "given": "Bo"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2005
+    ]
+   ]
+  }
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Mechanical Systems and Signal Processing",
+  "DOI": "10.1016/j.ymssp.2024.111157",
+  "page": "111157",
+  "title": "Linear time periodic system approximation based on Floquet and Fourier transformations for operational modal analysis and damage detection of wind turbine",
+  "volume": "212",
+  "author": [
+   {
+    "family": "Cadoret",
+    "given": "Ambroise"
+   },
+   {
+    "family": "Goy",
+    "given": "Enora Denimal"
+   },
+   {
+    "family": "Leroy",
+    "given": "Jean-Marc"
+   },
+   {
+    "family": "Pfister",
+    "given": "Jean-Lou"
+   },
+   {
+    "family": "Mevel",
+    "given": "Laurent"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "id": "REF34",
+  "URL": "https://doi.org/10.1016/j.ymssp.2024.111157"
+ },
+ {
+  "id": "REF35",
+  "type": "article-journal",
+  "container-title": "Journal of Vibration and Acoustics",
+  "DOI": "10.1115/1.1500335",
+  "issue": "4",
+  "page": "576-582",
+  "title": "Closed-Form Solutions to the Exact Optimizations of Dynamic Vibration Absorbers (Minimizations of the Maximum Amplitude Magnification Factors)",
+  "URL": "https://doi.org/10.1115/1.1500335",
+  "volume": "124",
+  "author": [
+   {
+    "family": "Nishihara",
+    "given": "Osamu"
+   },
+   {
+    "family": "Asami",
+    "given": "Toshihiko"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2002
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF36",
+  "type": "article-journal",
+  "container-title": "Applied Mathematical Modelling",
+  "DOI": "10.1016/j.apm.2024.115812",
+  "page": "115812",
+  "title": "Exact H∞ optimization of dynamic vibration absorbers: Univariate-polynomial-based algorithm and operability analysis",
+  "URL": "https://doi.org/10.1016/j.apm.2024.115812",
+  "volume": "139",
+  "author": [
+   {
+    "family": "Liu",
+    "given": "Yifan"
+   },
+   {
+    "family": "Cheng",
+    "given": "Li"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF37",
+  "type": "article-journal",
+  "container-title": "Journal of Sound and Vibration",
+  "DOI": "10.1016/j.jsv.2017.10.038",
+  "page": "97-109",
+  "title": "A robust equal-peak method for uncertain mechanical systems",
+  "URL": "https://doi.org/10.1016/j.jsv.2017.10.038",
+  "volume": "414",
+  "author": [
+   {
+    "family": "Dell'Elce",
+    "given": "L."
+   },
+   {
+    "family": "Gourc",
+    "given": "E."
+   },
+   {
+    "family": "Kerschen",
+    "given": "G."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018,
+     2
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF38",
+  "type": "article-journal",
+  "container-title": "Buildings",
+  "DOI": "10.3390/buildings12060781",
+  "issue": "6",
+  "page": "781",
+  "title": "Optimal Design of Tuned Mass-Damper-Inerter for Structure with Uncertain-but-Bounded Parameter",
+  "URL": "https://doi.org/10.3390/buildings12060781",
+  "volume": "12",
+  "author": [
+   {
+    "family": "Zhou",
+    "given": "Shaoyi"
+   },
+   {
+    "family": "Huang",
+    "given": "Jungang"
+   },
+   {
+    "family": "Yuan",
+    "given": "Quan"
+   },
+   {
+    "family": "Ma",
+    "given": "Dong"
+   },
+   {
+    "family": "Peng",
+    "given": "Shuangling"
+   },
+   {
+    "family": "Chesne",
+    "given": "Simon"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022,
+     6,
+     7
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF39",
+  "type": "article-journal",
+  "container-title": "Journal of Sound and Vibration",
+  "DOI": "10.1016/j.jsv.2024.118777",
+  "page": "118777",
+  "title": "A lever-enhanced tuned inerter damper for controlling vibrations due to rotary unbalance and bounded parametric uncertainty: Classic and robust equal-peak optimization",
+  "URL": "https://doi.org/10.1016/j.jsv.2024.118777",
+  "volume": "596",
+  "author": [
+   {
+    "family": "Zhou",
+    "given": "Shaoyi"
+   },
+   {
+    "family": "Bao",
+    "given": "Bin"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025,
+     2
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF40",
+  "type": "article-journal",
+  "author": [
+   {
+    "given": "Pierre",
+    "family": "Apkarian"
+   },
+   {
+    "given": "Minh Ngoc",
+    "family": "Dao"
+   },
+   {
+    "given": "Dominikus",
+    "family": "Noll"
+   }
+  ],
+  "title": "Parametric Robust Structured Control Design",
+  "issued": {
+   "date-parts": [
+    [
+     2015,
+     7
+    ]
+   ]
+  },
+  "URL": "https://doi.org/10.1109/tac.2015.2396644",
+  "container-title": "IEEE Transactions on Automatic Control",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "volume": "60",
+  "issue": "7",
+  "page": "1857-1869",
+  "DOI": "10.1109/tac.2015.2396644"
+ },
+ {
+  "id": "REF41",
+  "type": "article-journal",
+  "author": [
+   {
+    "given": "Sudip",
+    "family": "Chowdhury"
+   },
+   {
+    "given": "Sondipon",
+    "family": "Adhikari"
+   }
+  ],
+  "title": "In-sample versus ensemble optimisation of tuned mass dampers for structures with uncertainties",
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     7
+    ]
+   ]
+  },
+  "URL": "https://doi.org/10.1016/j.probengmech.2026.103982",
+  "container-title": "Probabilistic Engineering Mechanics",
+  "publisher": "Elsevier BV",
+  "volume": "85",
+  "page": "103982",
+  "DOI": "10.1016/j.probengmech.2026.103982"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Wind Energy Science",
+  "DOI": "10.5194/wes-7-105-2022",
+  "ISSN": "2366-7451",
+  "issue": "1",
+  "page": "105-127",
+  "title": "Validation of a modeling methodology for wind turbine rotor blades based on a full-scale blade test",
+  "volume": "7",
+  "author": [
+   {
+    "family": "Noever-Castelos",
+    "given": "Pablo"
+   },
+   {
+    "family": "Haller",
+    "given": "Bernd"
+   },
+   {
+    "family": "Balzani",
+    "given": "Claudio"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022,
+     1,
+     21
+    ]
+   ]
+  },
+  "id": "REF42",
+  "URL": "https://doi.org/10.5194/wes-7-105-2022"
+ },
+ {
+  "type": "article-journal",
+  "container-title": "Structures",
+  "DOI": "10.1016/j.istruc.2025.110366",
+  "ISSN": "2352-0124",
+  "page": "110366",
+  "title": "Shape sensing and strain field reconstruction of full-scale wind turbine blade in static tests based on the inverse finite element method",
+  "volume": "81",
+  "author": [
+   {
+    "family": "Sheng",
+    "given": "Fangyuan"
+   },
+   {
+    "family": "Liang",
+    "given": "Xu"
+   },
+   {
+    "family": "Li",
+    "given": "Fu"
+   },
+   {
+    "family": "Wang",
+    "given": "Baoxuan"
+   },
+   {
+    "family": "Chen",
+    "given": "Yue"
+   },
+   {
+    "family": "Wang",
+    "given": "Zhenyu"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025,
+     11
+    ]
+   ]
+  },
+  "id": "REF43",
+  "URL": "https://doi.org/10.1016/j.istruc.2025.110366"
+ },
+ {
+  "id": "REF44",
+  "type": "article-journal",
+  "author": [
+   {
+    "given": "Lorenzo",
+    "family": "Schena"
+   },
+   {
+    "given": "Wim",
+    "family": "Munters"
+   },
+   {
+    "given": "Jan",
+    "family": "Helsen"
+   },
+   {
+    "given": "Miguel A.",
+    "family": "Mendez"
+   }
+  ],
+  "title": "POD-based sparse stochastic estimation of dynamic wind turbine blade deflections",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "URL": "https://doi.org/10.1016/j.jsv.2026.119738",
+  "container-title": "Journal of Sound and Vibration",
+  "volume": "633",
+  "page": "119738",
+  "DOI": "10.1016/j.jsv.2026.119738"
+ },
+ {
+  "id": "REF45",
+  "type": "article-journal",
+  "container-title": "Sensors",
+  "DOI": "10.3390/s17122904",
+  "issue": "12",
+  "page": "2904",
+  "title": "Optimal Multi-Type Sensor Placement for Structural Identification by Static-Load Testing",
+  "URL": "https://doi.org/10.3390/s17122904",
+  "volume": "17",
+  "author": [
+   {
+    "family": "Bertola",
+    "given": "Numa"
+   },
+   {
+    "family": "Papadopoulou",
+    "given": "Maria"
+   },
+   {
+    "family": "Vernay",
+    "given": "Didier"
+   },
+   {
+    "family": "Smith",
+    "given": "Ian"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF46",
+  "type": "article-journal",
+  "container-title": "Journal of Civil Structural Health Monitoring",
+  "DOI": "10.1007/s13349-020-00454-9",
+  "issue": "2",
+  "page": "315-336",
+  "title": "A methodology to design measurement systems when multiple model classes are plausible",
+  "URL": "https://doi.org/10.1007/s13349-020-00454-9",
+  "volume": "11",
+  "author": [
+   {
+    "family": "Bertola",
+    "given": "Numa J."
+   },
+   {
+    "family": "Pai",
+    "given": "Sai G. S."
+   },
+   {
+    "family": "Smith",
+    "given": "Ian F. C."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF47",
+  "type": "article-journal",
+  "author": [
+   {
+    "given": "Seunggyun",
+    "family": "Cheong"
+   },
+   {
+    "given": "Ian R.",
+    "family": "Manchester"
+   }
+  ],
+  "title": "Input design for discrimination between classes of LTI models",
+  "issued": {
+   "date-parts": [
+    [
+     2015
+    ]
+   ]
+  },
+  "URL": "https://doi.org/10.1016/j.automatica.2014.12.005",
+  "container-title": "Automatica",
+  "volume": "53",
+  "page": "103-110",
+  "DOI": "10.1016/j.automatica.2014.12.005"
+ },
+ {
+  "id": "REF48",
+  "type": "article-journal",
+  "author": [
+   {
+    "given": "Henk J.",
+    "family": "van Waarde"
+   },
+   {
+    "given": "Jaap",
+    "family": "Eising"
+   },
+   {
+    "given": "Harry L.",
+    "family": "Trentelman"
+   },
+   {
+    "given": "M. Kanat",
+    "family": "Camlibel"
+   }
+  ],
+  "title": "Data Informativity: A New Perspective on Data-Driven Analysis and Control",
+  "issued": {
+   "date-parts": [
+    [
+     2020,
+     11
+    ]
+   ]
+  },
+  "URL": "https://doi.org/10.1109/tac.2020.2966717",
+  "container-title": "IEEE Transactions on Automatic Control",
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "volume": "65",
+  "issue": "11",
+  "page": "4753-4768",
+  "DOI": "10.1109/tac.2020.2966717"
+ },
+ {
+  "id": "REF49",
+  "type": "report",
+  "DOI": "10.2172/947422",
+  "number": "NREL/TP-500-38060",
+  "publisher": "National Renewable Energy Laboratory",
+  "publisher-place": "Golden, CO",
+  "title": "Definition of a 5-MW Reference Wind Turbine for Offshore System Development",
+  "URL": "https://doi.org/10.2172/947422",
+  "author": [
+   {
+    "family": "Jonkman",
+    "given": "J."
+   },
+   {
+    "family": "Butterfield",
+    "given": "S."
+   },
+   {
+    "family": "Musial",
+    "given": "W."
+   },
+   {
+    "family": "Scott",
+    "given": "G."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2009
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF50",
+  "type": "report",
+  "number": "DTU Wind Energy Report-I-0092",
+  "publisher": "DTU Wind Energy",
+  "publisher-place": "Roskilde, Denmark",
+  "title": "Description of the DTU 10 MW Reference Wind Turbine",
+  "URL": "https://www.hawc2.dk/Models/DTU-10-MW",
+  "author": [
+   {
+    "family": "Bak",
+    "given": "Christian"
+   },
+   {
+    "family": "Zahle",
+    "given": "Frederik"
+   },
+   {
+    "family": "Bitsche",
+    "given": "Robert"
+   },
+   {
+    "family": "Kim",
+    "given": "Taeseong"
+   },
+   {
+    "family": "Yde",
+    "given": "Anders"
+   },
+   {
+    "family": "Henriksen",
+    "given": "Lars Christian"
+   },
+   {
+    "family": "Natarajan",
+    "given": "Anand"
+   },
+   {
+    "family": "Hansen",
+    "given": "Morten Hartvig"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2013,
+     7
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF51",
+  "type": "report",
+  "number": "DTU Wind Energy E-101, LIFES50+ Deliverable D1.2",
+  "publisher": "DTU Wind Energy",
+  "title": "Wind turbine models for the design",
+  "URL": "https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e5a42d82db",
+  "author": [
+   {
+    "family": "Borg",
+    "given": "Michael"
+   },
+   {
+    "family": "Mirzaei",
+    "given": "Mahmood"
+   },
+   {
+    "family": "Bredmose",
+    "given": "Henrik"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2015,
+     12,
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF52",
+  "type": "article-journal",
+  "author": [
+   {
+    "given": "Lokanna",
+    "family": "Hoskoti"
+   },
+   {
+    "given": "Shakti S.",
+    "family": "Gupta"
+   },
+   {
+    "given": "Mahesh M.",
+    "family": "Sucheendran"
+   }
+  ],
+  "title": "Modeling of geometrical stiffening in a rotating blade—A review",
+  "issued": {
+   "date-parts": [
+    [
+     2023
+    ]
+   ]
+  },
+  "URL": "https://doi.org/10.1016/j.jsv.2022.117526",
+  "container-title": "Journal of Sound and Vibration",
+  "volume": "548",
+  "page": "117526",
+  "DOI": "10.1016/j.jsv.2022.117526"
+ },
+ {
+  "id": "REF53",
+  "type": "article-journal",
+  "container-title": "Automatica",
+  "DOI": "10.1016/s0005-1098(02)00038-9",
+  "issue": "8",
+  "page": "1381-1387",
+  "title": "H2 and H∞ norm computations of linear continuous-time periodic systems via the skew analysis of frequency response operators",
+  "URL": "https://doi.org/10.1016/s0005-1098(02)00038-9",
+  "volume": "38",
+  "author": [
+   {
+    "family": "Zhou",
+    "given": "Jun"
+   },
+   {
+    "family": "Hagiwara",
+    "given": "Tomomichi"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2002
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF54",
+  "type": "paper-conference",
+  "container-title": "46th AIAA Aerospace Sciences Meeting and Exhibit",
+  "DOI": "10.2514/6.2008-1300",
+  "publisher": "American Institute of Aeronautics and Astronautics",
+  "title": "Multi-Blade Coordinate Transformation and its Application to Wind Turbine Analysis",
+  "URL": "https://doi.org/10.2514/6.2008-1300",
+  "author": [
+   {
+    "family": "Bir",
+    "given": "Gunjit"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2008
+    ]
+   ]
+  },
+  "number": "AIAA 2008-1300"
+ },
+ {
+  "id": "REF55",
+  "type": "article-journal",
+  "container-title": "Wind Energy",
+  "DOI": "10.1002/we.2618",
+  "issue": "10",
+  "page": "1083-1094",
+  "title": "Mode localization in linear and periodically time‐varying mistuned wind rotor",
+  "URL": "https://doi.org/10.1002/we.2618",
+  "volume": "24",
+  "author": [
+   {
+    "family": "Guo",
+    "given": "Xin"
+   },
+   {
+    "family": "Li",
+    "given": "Dongsheng"
+   },
+   {
+    "family": "Guo",
+    "given": "Peng"
+   },
+   {
+    "family": "Kraemer",
+    "given": "Peter"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF56",
+  "type": "article-journal",
+  "container-title": "Earthquake Engineering & Structural Dynamics",
+  "DOI": "10.1002/eqe.4290070502",
+  "issue": "5",
+  "page": "405-411",
+  "title": "On the accuracy of mode superposition analysis in structural dynamics",
+  "URL": "https://doi.org/10.1002/eqe.4290070502",
+  "volume": "7",
+  "author": [
+   {
+    "family": "Hansteen",
+    "given": "Ole Edvard"
+   },
+   {
+    "family": "Bell",
+    "given": "Kolbein"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1979
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF57",
+  "type": "article-journal",
+  "container-title": "Earthquake Engineering & Structural Dynamics",
+  "DOI": "10.1002/eqe.4290100606",
+  "issue": "6",
+  "page": "813-821",
+  "title": "Dynamic analysis by direct superposition of Ritz vectors",
+  "URL": "https://doi.org/10.1002/eqe.4290100606",
+  "volume": "10",
+  "author": [
+   {
+    "family": "Wilson",
+    "given": "Edward L."
+   },
+   {
+    "family": "Yuan",
+    "given": "Ming‐Wu"
+   },
+   {
+    "family": "Dickens",
+    "given": "John M."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1982
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF58",
+  "type": "article-journal",
+  "container-title": "Computing",
+  "DOI": "10.1007/s00607-003-1471-7",
+  "issue": "2",
+  "page": "111-119",
+  "title": "Inclusion Isotonicity of Convex-Concave Extensions for Polynomials Based on Bernstein Expansion",
+  "URL": "https://doi.org/10.1007/s00607-003-1471-7",
+  "volume": "70",
+  "author": [
+   {
+    "family": "Garloff",
+    "given": "J."
+   },
+   {
+    "family": "Jansson",
+    "given": "C."
+   },
+   {
+    "family": "Smith",
+    "given": "A. P."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2003
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF59",
+  "type": "article-journal",
+  "author": [
+   {
+    "given": "Bogdan",
+    "family": "Pamfil"
+   },
+   {
+    "given": "Henrik",
+    "family": "Bredmose"
+   },
+   {
+    "given": "Taeseong",
+    "family": "Kim"
+   }
+  ],
+  "title": "Coleman-free aero-elastic stability methods for three- and two-bladed floating wind turbines",
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  },
+  "URL": "https://doi.org/10.5194/wes-10-827-2025",
+  "container-title": "Wind Energy Science",
+  "volume": "10",
+  "issue": "4",
+  "page": "827-856",
+  "DOI": "10.5194/wes-10-827-2025"
+ },
+ {
+  "id": "REF60",
+  "type": "article-journal",
+  "container-title": "Automatica",
+  "DOI": "10.1016/j.automatica.2023.111423",
+  "page": "111423",
+  "title": "Modular model reduction of interconnected systems: A robust performance analysis perspective",
+  "URL": "https://doi.org/10.1016/j.automatica.2023.111423",
+  "volume": "160",
+  "author": [
+   {
+    "family": "Janssen",
+    "given": "Lars A.L."
+   },
+   {
+    "family": "Besselink",
+    "given": "Bart"
+   },
+   {
+    "family": "Fey",
+    "given": "Rob H.B."
+   },
+   {
+    "family": "Wouw",
+    "given": "Nathan",
+    "non-dropping-particle": "van de"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF61",
+  "type": "article-journal",
+  "container-title": "ZAMM - Journal of Applied Mathematics and Mechanics / Zeitschrift für Angewandte Mathematik und Mechanik",
+  "DOI": "10.1002/zamm.201900186",
+  "issue": "8",
+  "page": "e201900186",
+  "title": "Well‐scaled, a‐posteriori error estimation for model order reduction of large second‐order mechanical systems",
+  "URL": "https://doi.org/10.1002/zamm.201900186",
+  "volume": "100",
+  "author": [
+   {
+    "family": "Grunert",
+    "given": "Dennis"
+   },
+   {
+    "family": "Fehr",
+    "given": "Jörg"
+   },
+   {
+    "family": "Haasdonk",
+    "given": "Bernard"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF62",
+  "type": "article-journal",
+  "author": [
+   {
+    "given": "Joseph K.",
+    "family": "Scott"
+   },
+   {
+    "given": "Rolf",
+    "family": "Findeisen"
+   },
+   {
+    "given": "Richard D.",
+    "family": "Braatz"
+   },
+   {
+    "given": "Davide M.",
+    "family": "Raimondo"
+   }
+  ],
+  "title": "Input design for guaranteed fault diagnosis using zonotopes",
+  "issued": {
+   "date-parts": [
+    [
+     2014
+    ]
+   ]
+  },
+  "URL": "https://doi.org/10.1016/j.automatica.2014.03.016",
+  "container-title": "Automatica",
+  "publisher": "Elsevier BV",
+  "volume": "50",
+  "issue": "6",
+  "page": "1580-1589",
+  "DOI": "10.1016/j.automatica.2014.03.016"
+ },
+ {
+  "id": "REF63",
+  "type": "article-journal",
+  "container-title": "Frontiers in Robotics and AI",
+  "DOI": "10.3389/frobt.2020.630245",
+  "page": "630245",
+  "title": "How to Model Tendon-Driven Continuum Robots and Benchmark Modelling Performance",
+  "URL": "https://doi.org/10.3389/frobt.2020.630245",
+  "volume": "7",
+  "author": [
+   {
+    "family": "Rao",
+    "given": "Priyanka"
+   },
+   {
+    "family": "Peyron",
+    "given": "Quentin"
+   },
+   {
+    "family": "Lilge",
+    "given": "Sven"
+   },
+   {
+    "family": "Burgner-Kahrs",
+    "given": "Jessica"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF64",
+  "type": "article-journal",
+  "container-title": "Complex Engineering Systems",
+  "DOI": "10.20517/ces.2022.13",
+  "issue": "2",
+  "page": "10",
+  "title": "Guaranteed consistency between measurements and parameter systems with correlated additive and multiplicative uncertainties",
+  "URL": "https://doi.org/10.20517/ces.2022.13",
+  "volume": "2",
+  "author": [
+   {
+    "family": "Ragot",
+    "given": "José"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF65",
+  "type": "report",
+  "DOI": "10.59161/jcgm100-2008e",
+  "number": "JCGM 100:2008",
+  "publisher": "Bureau International des Poids et Mesures",
+  "publisher-place": "Sèvres",
+  "title": "Evaluation of measurement data — Guide to the expression of uncertainty in measurement",
+  "URL": "https://doi.org/10.59161/jcgm100-2008e",
+  "author": [
+   {
+    "literal": "Joint Committee for Guides in Metrology"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2008
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF66",
+  "type": "article-journal",
+  "author": [
+   {
+    "given": "D. Caleb",
+    "family": "Rucker"
+   },
+   {
+    "given": "Robert J.",
+    "family": "Webster III"
+   }
+  ],
+  "title": "Statics and Dynamics of Continuum Robots With General Tendon Routing and External Loading",
+  "issued": {
+   "date-parts": [
+    [
+     2011
+    ]
+   ]
+  },
+  "URL": "https://doi.org/10.1109/tro.2011.2160469",
+  "container-title": "IEEE Transactions on Robotics",
+  "volume": "27",
+  "issue": "6",
+  "page": "1033-1044",
+  "DOI": "10.1109/tro.2011.2160469"
+ },
+ {
+  "id": "REF67",
+  "type": "article-journal",
+  "container-title": "Acta Numerica",
+  "DOI": "10.1017/S096249291000005X",
+  "page": "287-449",
+  "title": "Verification methods: Rigorous results using floating-point arithmetic",
+  "URL": "https://doi.org/10.1017/S096249291000005X",
+  "volume": "19",
+  "author": [
+   {
+    "family": "Rump",
+    "given": "S. M."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2010
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF68",
+  "type": "article-journal",
+  "author": [
+   {
+    "given": "Jun",
+    "family": "Wu"
+   },
+   {
+    "given": "Branislav",
+    "family": "Titurus"
+   }
+  ],
+  "title": "Modal analysis of a rotating pre-twisted beam axially loaded by an internally guided tendon",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "URL": "https://doi.org/10.1016/j.jsv.2021.115980",
+  "container-title": "Journal of Sound and Vibration",
+  "publisher": "Elsevier BV",
+  "volume": "498",
+  "page": "115980",
+  "DOI": "10.1016/j.jsv.2021.115980"
+ },
+ {
+  "id": "REF69",
+  "type": "article-journal",
+  "container-title": "Buildings",
+  "DOI": "10.3390/buildings16152931",
+  "issue": "15",
+  "page": "2931",
+  "title": "Robust Design of Tuned Viscous Mass Dampers for Wind-Induced Vibration Control of High-Rise Buildings: An Info-Gap Decision Theory Approach to Manufacturing Uncertainty",
+  "URL": "https://doi.org/10.3390/buildings16152931",
+  "volume": "16",
+  "author": [
+   {
+    "family": "Li",
+    "given": "Jinyu"
+   },
+   {
+    "family": "Huang",
+    "given": "Peng"
+   },
+   {
+    "family": "Geng",
+    "given": "Hongyin"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     7,
+     23
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF70",
+  "type": "article-journal",
+  "container-title": "International Journal for Numerical Methods in Engineering",
+  "DOI": "10.1002/nme.1159",
+  "issue": "14",
+  "page": "2480-2507",
+  "title": "An interval finite element approach for the calculation of envelope frequency response functions",
+  "URL": "https://doi.org/10.1002/nme.1159",
+  "volume": "61",
+  "author": [
+   {
+    "family": "Moens",
+    "given": "David"
+   },
+   {
+    "family": "Vandepitte",
+    "given": "Dirk"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2004,
+     12,
+     14
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF71",
+  "type": "article-journal",
+  "container-title": "IEEE Transactions on Automatic Control",
+  "DOI": "10.1109/tac.2022.3229943",
+  "issue": "10",
+  "page": "5938-5953",
+  "title": "Solving Infinite-Dimensional Harmonic Lyapunov and Riccati Equations",
+  "URL": "https://doi.org/10.1109/tac.2022.3229943",
+  "volume": "68",
+  "author": [
+   {
+    "family": "Riedinger",
+    "given": "Pierre"
+   },
+   {
+    "family": "Daafouz",
+    "given": "Jamal"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023,
+     10
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF72",
+  "type": "paper-conference",
+  "author": [
+   {
+    "given": "Zili",
+    "family": "Zhang"
+   }
+  ],
+  "title": "INERTER-BASED VIBRATION ABSORBERS FOR ROTATING WIND TURBINE BLADES",
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  },
+  "URL": "https://doi.org/10.47964/1120.9127.20261",
+  "container-title": "Proceedings of the XI International Conference on Structural Dynamics",
+  "publisher": "European Association for Structural Dynamics",
+  "volume": "I",
+  "page": "1568-1575",
+  "DOI": "10.47964/1120.9127.20261",
+  "event-title": "XI International Conference on Structural Dynamics",
+  "event-place": "Athens, Greece",
+  "editor": [
+   {
+    "family": "Papadrakakis",
+    "given": "M."
+   },
+   {
+    "family": "Fragiadakis",
+    "given": "M."
+   },
+   {
+    "family": "Papadimitriou",
+    "given": "C."
+   }
+  ]
+ },
+ {
+  "id": "REF73",
+  "type": "article-journal",
+  "container-title": "Reliable Computing",
+  "page": "34-39",
+  "title": "Bounding the Range of a Rational Function over a Box",
+  "URL": "https://www.reliable-computing.org/reliable-computing-17-pp-034-039.pdf",
+  "volume": "17",
+  "author": [
+   {
+    "family": "Narkawicz",
+    "given": "A."
+   },
+   {
+    "family": "Garloff",
+    "given": "J."
+   },
+   {
+    "family": "Smith",
+    "given": "A. P."
+   },
+   {
+    "family": "Muñoz",
+    "given": "C. A."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2012
+    ]
+   ]
+  },
+  "issue": "1"
+ },
+ {
+  "id": "REF74",
+  "type": "article-journal",
+  "container-title": "PAMM",
+  "DOI": "10.1002/pamm.201210313",
+  "issue": "1",
+  "language": "en",
+  "page": "649-650",
+  "title": "Bounds on the Range of Multivariate Rational Functions",
+  "URL": "https://doi.org/10.1002/pamm.201210313",
+  "volume": "12",
+  "author": [
+   {
+    "family": "Garloff",
+    "given": "Jürgen"
+   },
+   {
+    "family": "Schabert",
+    "given": "Antek"
+   },
+   {
+    "family": "Smith",
+    "given": "Andrew P."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2012
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF75",
+  "type": "article-journal",
+  "container-title": "Renewable Energy",
+  "DOI": "10.1016/j.renene.2025.123520",
+  "page": "123520",
+  "title": "Modal analysis of mistuned wind turbine induced by blade local damage using continuum mathematical model",
+  "URL": "https://doi.org/10.1016/j.renene.2025.123520",
+  "volume": "252",
+  "author": [
+   {
+    "family": "Peng",
+    "given": "Mengyao"
+   },
+   {
+    "family": "Hui",
+    "given": "Yi"
+   },
+   {
+    "family": "Yang",
+    "given": "Qingshan"
+   },
+   {
+    "family": "Liu",
+    "given": "Gang"
+   },
+   {
+    "family": "Law",
+    "given": "Siu-Seong"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2025
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF76",
+  "type": "article-journal",
+  "container-title": "SIAM Review",
+  "DOI": "10.1137/19m124784x",
+  "issue": "2",
+  "page": "463-482",
+  "title": "First-Order Perturbation Theory for Eigenvalues and Eigenvectors",
+  "URL": "https://doi.org/10.1137/19m124784x",
+  "volume": "62",
+  "author": [
+   {
+    "family": "Greenbaum",
+    "given": "Anne"
+   },
+   {
+    "family": "Li",
+    "given": "Ren-Cang"
+   },
+   {
+    "family": "Overton",
+    "given": "Michael L."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF77",
+  "type": "book",
+  "collection-title": "Classics in Mathematics",
+  "DOI": "10.1007/978-3-642-66282-9",
+  "publisher": "Springer Berlin Heidelberg",
+  "title": "Perturbation Theory for Linear Operators",
+  "URL": "https://doi.org/10.1007/978-3-642-66282-9",
+  "author": [
+   {
+    "family": "Kato",
+    "given": "Tosio"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1995
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF78",
+  "type": "article-journal",
+  "container-title": "Journal of Sound and Vibration",
+  "DOI": "10.1016/j.jsv.2013.03.025",
+  "issue": "19",
+  "page": "4403-4422",
+  "title": "A comparison of model reduction techniques from structural dynamics, numerical mathematics and systems and control",
+  "URL": "https://doi.org/10.1016/j.jsv.2013.03.025",
+  "volume": "332",
+  "author": [
+   {
+    "family": "Besselink",
+    "given": "B."
+   },
+   {
+    "family": "Tabak",
+    "given": "U."
+   },
+   {
+    "family": "Lutowska",
+    "given": "A."
+   },
+   {
+    "family": "Wouw",
+    "given": "N.",
+    "non-dropping-particle": "van de"
+   },
+   {
+    "family": "Nijmeijer",
+    "given": "H."
+   },
+   {
+    "family": "Rixen",
+    "given": "D.J."
+   },
+   {
+    "family": "Hochstenbach",
+    "given": "M.E."
+   },
+   {
+    "family": "Schilders",
+    "given": "W.H.A."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2013
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF79",
+  "type": "article-journal",
+  "container-title": "IEEE Transactions on Robotics",
+  "DOI": "10.1109/tro.2022.3232273",
+  "issue": "3",
+  "page": "2308-2324",
+  "title": "Lie Group Formulation and Sensitivity Analysis for Shape Sensing of Variable Curvature Continuum Robots With General String Encoder Routing",
+  "URL": "https://doi.org/10.1109/tro.2022.3232273",
+  "volume": "39",
+  "author": [
+   {
+    "family": "Orekhov",
+    "given": "Andrew L."
+   },
+   {
+    "family": "Ahronovich",
+    "given": "Elan Z."
+   },
+   {
+    "family": "Simaan",
+    "given": "Nabil"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023,
+     6
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF80",
+  "type": "article-journal",
+  "container-title": "Journal of Global Optimization",
+  "DOI": "10.1007/s10898-026-01651-4",
+  "title": "An angle-based algorithmic framework for the interval discretizable distance geometry problem",
+  "URL": "https://doi.org/10.1007/s10898-026-01651-4",
+  "author": [
+   {
+    "family": "Rocha",
+    "given": "Wagner",
+    "non-dropping-particle": "da"
+   },
+   {
+    "family": "Lavor",
+    "given": "Carlile"
+   },
+   {
+    "family": "Liberti",
+    "given": "Leo"
+   },
+   {
+    "family": "Melo Costa",
+    "given": "Letícia",
+    "non-dropping-particle": "de"
+   },
+   {
+    "family": "Secchin",
+    "given": "Leonardo D."
+   },
+   {
+    "family": "Malliavin",
+    "given": "Thérèse E."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF81",
+  "type": "paper-conference",
+  "container-title": "AIAA SCITECH 2022 Forum",
+  "DOI": "10.2514/6.2022-0174",
+  "publisher": "American Institute of Aeronautics and Astronautics",
+  "title": "Aeroelastic characteristics of a rotating blade axially loaded by an internally guided tendon",
+  "URL": "https://doi.org/10.2514/6.2022-0174",
+  "author": [
+   {
+    "family": "Wu",
+    "given": "Jun"
+   },
+   {
+    "family": "Woods",
+    "given": "Benjamin"
+   },
+   {
+    "family": "Titurus",
+    "given": "Branislav"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022
+    ]
+   ]
+  },
+  "number": "AIAA 2022-0174"
+ },
+ {
+  "id": "REF82",
+  "type": "article-journal",
+  "container-title": "Journal of Sound and Vibration",
+  "DOI": "10.1016/j.jsv.2019.114912",
+  "page": "114912",
+  "title": "Free vibration analysis of a rotating pre-twisted beam subjected to tendon-induced axial loading",
+  "URL": "https://doi.org/10.1016/j.jsv.2019.114912",
+  "volume": "461",
+  "author": [
+   {
+    "family": "Ondra",
+    "given": "V."
+   },
+   {
+    "family": "Titurus",
+    "given": "B."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF83",
+  "type": "article-journal",
+  "container-title": "Systems & Control Letters",
+  "DOI": "10.1016/j.sysconle.2004.11.016",
+  "issue": "1",
+  "page": "81-85",
+  "title": "Robust stability of time varying polytopic systems",
+  "URL": "https://doi.org/10.1016/j.sysconle.2004.11.016",
+  "volume": "55",
+  "author": [
+   {
+    "family": "Geromel",
+    "given": "José C."
+   },
+   {
+    "family": "Colaneri",
+    "given": "Patrizio"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2006,
+     1
+    ]
+   ]
+  }
+ },
+ {
+  "id": "REF84",
+  "type": "article-journal",
+  "container-title": "Mathematical Programming",
+  "DOI": "10.1007/s10107-021-01691-6",
+  "issue": "1-2",
+  "page": "89-118",
+  "title": "On generalized surrogate duality in mixed-integer nonlinear programming",
+  "URL": "https://doi.org/10.1007/s10107-021-01691-6",
+  "volume": "192",
+  "author": [
+   {
+    "family": "Müller",
+    "given": "Benjamin"
+   },
+   {
+    "family": "Muñoz",
+    "given": "Gonzalo"
+   },
+   {
+    "family": "Gasse",
+    "given": "Maxime"
+   },
+   {
+    "family": "Gleixner",
+    "given": "Ambros"
+   },
+   {
+    "family": "Lodi",
+    "given": "Andrea"
+   },
+   {
+    "family": "Serrano",
+    "given": "Felipe"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022,
+     3
+    ]
+   ]
+  }
+ }
+]

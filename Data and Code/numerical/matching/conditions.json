@@ -1,0 +1,24 @@
+{
+  "description": "Matched first-mode transfer and cable compliance on the 5 MW beam",
+  "beta_source": "beta in ports.py",
+  "case_names": [
+    "late",
+    "chord"
+  ],
+  "case_onsets": [
+    0.9,
+    -1
+  ],
+  "ratio": 1.07,
+  "primary_divisions": 8,
+  "pilot_divisions": 2,
+  "harmonic_halfwidth": 6,
+  "harmonic_check": 8,
+  "check_divisions": 12,
+  "anchor_order": 4,
+  "proposal_samples": 401,
+  "full_band_rel_tol": 0.000002,
+  "peak_objective_rel_tol": 0.000025,
+  "threshold_pct": 0.1,
+  "seed": 215021
+}

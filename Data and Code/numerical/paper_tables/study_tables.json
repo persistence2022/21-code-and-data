@@ -1,0 +1,2521 @@
+[
+ {
+  "id": "1",
+  "section": "2.1",
+  "title": "Mechanical references and nominal cable parameters for the two rotors",
+  "headers": [
+   "Quantity",
+   "Unit",
+   "5 MW",
+   "10 MW"
+  ],
+  "widths": [
+   57,
+   29,
+   44,
+   40
+  ],
+  "data": [
+   [
+    "Blade span",
+    "m",
+    "61.5",
+    "86.4"
+   ],
+   [
+    "Integrated blade mass",
+    "kg",
+    "17608.7809",
+    "41738.7925"
+   ],
+   [
+    "Generalized mass",
+    "kg",
+    "1416.0739",
+    "2087.2830"
+   ],
+   [
+    "Generalized stiffness",
+    "kN/m",
+    "67.1288",
+    "78.4500"
+   ],
+   [
+    "First bending frequency",
+    "Hz",
+    "1.0958",
+    "0.9757"
+   ],
+   [
+    "Tower mass parameter",
+    "kg",
+    "403748.0000",
+    "762154.1461"
+   ],
+   [
+    "Tower stiffness",
+    "MN/m",
+    "1.83999",
+    "2.17071"
+   ],
+   [
+    "Tower damping",
+    "kN s/m",
+    "17.2382",
+    "48.8771"
+   ],
+   [
+    "Inertance scale",
+    "t",
+    "82.9121",
+    "122.2118"
+   ],
+   [
+    "Cable mass coefficient",
+    "kg",
+    "101.1122",
+    "233.2194"
+   ],
+   [
+    "Cable stiffness",
+    "kN/m",
+    "4290.9558",
+    "5014.6196"
+   ],
+   [
+    "Carrier interval",
+    "rad/s",
+    "5 to 9",
+    "4.4521 to 8.0138"
+   ],
+   [
+    "Rotor speeds",
+    "rad/s or rpm",
+    "0.75, 1.00, 1.27 rad/s",
+    "6, 7.8, 9.6 rpm"
+   ]
+  ],
+  "note": "Blade mass follows linear interpolation of the distributed data. The 5 MW mass factor is 1.04536. Generalized quantities and the frequency use the reference polynomial. The distributed calculations use beam modes. The cable entries use the span. Actual path length replaces it in fixed section comparisons. The 10 MW device is a scaled comparison design.",
+  "right": 2,
+  "origins": [
+   [
+    "results/rotors.csv",
+    2,
+    "dafea1c4a0d9043a21ae3cb622ab0b08d207e2047afee27141ff917e0f2a685f"
+   ],
+   [
+    "config/study.json",
+    "",
+    "522a4fb4f12b5b2e75e4f963a774d6597fa87951a70493c111c27c341230cf75"
+   ]
+  ]
+ },
+ {
+  "id": "2",
+  "section": "4.1",
+  "title": "Coordinates and loads per unit tension for the reflected paths on the 5 MW blade",
+  "headers": [
+   "Point",
+   "$x$\n(m)",
+   "P offset\n(m)",
+   "Q offset\n(m)",
+   "P force\n(1)",
+   "Q force\n(1)",
+   "P arm\n(m)",
+   "Q arm\n(m)"
+  ],
+  "widths": [
+   16,
+   21,
+   22,
+   22,
+   23,
+   23,
+   21,
+   22
+  ],
+  "data": [
+   [
+    "Root",
+    "0",
+    "0.758106",
+    "0.758106",
+    "0",
+    "0",
+    "-0.758106",
+    "-0.758106"
+   ],
+   [
+    "1",
+    "1.3667",
+    "0.758106",
+    "0.758106",
+    "-0.128089",
+    "0.128089",
+    "0.006245",
+    "0.006245"
+   ],
+   [
+    "2",
+    "6.8333",
+    "0.052081",
+    "1.464130",
+    "0.188205",
+    "-0.188205",
+    "-0.000335",
+    "-0.009412"
+   ],
+   [
+    "3",
+    "30.7500",
+    "1.492481",
+    "0.023730",
+    "-0.138185",
+    "0.138185",
+    "0.001856",
+    "0.000030"
+   ],
+   [
+    "4",
+    "47.1500",
+    "0.208245",
+    "1.307966",
+    "0.183081",
+    "-0.183081",
+    "0.000516",
+    "0.003240"
+   ],
+   [
+    "5",
+    "55.3500",
+    "1.074137",
+    "0.442074",
+    "-0.257375",
+    "0.257375",
+    "0.006602",
+    "0.002717"
+   ],
+   [
+    "6",
+    "57.4000",
+    "0.758106",
+    "0.758106",
+    "0.041320",
+    "-0.263404",
+    "-0.004163",
+    "-0.004163"
+   ],
+   [
+    "Tip",
+    "61.5000",
+    "0.300000",
+    "0.300000",
+    "0.111042",
+    "0.111042",
+    "0.298145",
+    "0.298145"
+   ]
+  ],
+  "note": "The transverse component of the force exerted on the blade is positive in the direction of increasing offset. The signed moment divided by tension gives the arm. The two terminal segments coincide. Coordinates are rounded to display the geometry. Load components and matching residuals use the unrounded paths.",
+  "right": 1,
+  "origins": [
+   [
+    "anchor_results/locked/refined/geometry.csv",
+    16,
+    "07b134c180c748bec2166359c45c0640db1bd772d3c791ce08fcd308a140e7e6"
+   ]
+  ]
+ },
+ {
+  "id": "3",
+  "section": "4.3.1",
+  "title": "Terminal constraints, static calibration and joint tuning loss on the 5 MW blade",
+  "headers": [
+   "Constraint",
+   "Elements",
+   "$H$",
+   "Largest\nmismatch",
+   "$k$\n(kN/m)",
+   "$d$\n(kN s/m)",
+   "Joint excess\n(%)"
+  ],
+  "widths": [
+   24,
+   20,
+   9,
+   33,
+   22,
+   23,
+   39
+  ],
+  "data": [
+   [
+    "Free angle",
+    "384",
+    "6",
+    "$5.2697\\times 10^{-8}$",
+    "569.2193",
+    "114.9490",
+    "[0.1549, 0.1600]"
+   ],
+   [
+    "Free angle",
+    "576",
+    "8",
+    "$2.2506\\times 10^{-8}$",
+    "569.2305",
+    "114.9484",
+    "[0.1549, 0.1600]"
+   ],
+   [
+    "Fixed ends",
+    "384",
+    "6",
+    "$5.2532\\times 10^{-8}$",
+    "568.6579",
+    "114.9779",
+    "[0.1516, 0.1567]"
+   ],
+   [
+    "Fixed ends",
+    "576",
+    "8",
+    "$2.0259\\times 10^{-8}$",
+    "568.6691",
+    "114.9773",
+    "[0.1516, 0.1567]"
+   ],
+   [
+    "Discrete",
+    "576",
+    "8",
+    "$7.4407\\times 10^{-15}$",
+    "568.6691",
+    "114.9773",
+    "[0.1516, 0.1567]"
+   ]
+  ],
+  "note": "Free angle permits a change of cable direction at a clamped blade root. The fixed cases preserve both end directions. These four cases match compliances by integration. Discrete matches the finite element readings with both directions fixed. The mismatch is the largest relative difference across the three finite element readings. The displayed spring and damping values specify feasible settings. Intervals bound the minimax excess at 1.20 m.",
+  "right": 1,
+  "origins": [
+   [
+    "anchor_results/primary/match.csv",
+    1,
+    "6f4b47d5f788cf0ffa13c831d4683f2357ed49b6bf70a0414ed18c11eb1eb3b2"
+   ],
+   [
+    "anchor_results/primary/optimum.csv",
+    3,
+    "dc5f779a7b70d0007a9ce61f0135f0f8fcfc3fceb452ad98056c1af568005cee"
+   ],
+   [
+    "anchor_results/primary/static.csv",
+    2,
+    "43c36299af0a4107227b0ca300d47aa799d19b62006047c46c1337e80f827d3c"
+   ],
+   [
+    "anchor_results/refined/match.csv",
+    1,
+    "c7ed9c9d1fac1379d52d6be93a6d3a151180ebb254c72feadff1061c32e0b6be"
+   ],
+   [
+    "anchor_results/refined/optimum.csv",
+    3,
+    "754364ac64c9eb426424a0d74eeede860b9c159650ac83734b9e4234d0abd8c3"
+   ],
+   [
+    "anchor_results/refined/static.csv",
+    2,
+    "fbe212a3f5a5b75c5647851b8d2c7de56be985408e7017c73c1add02082f626b"
+   ],
+   [
+    "anchor_results/locked/primary/match.csv",
+    1,
+    "60981bfc21d6874647c0e798e81bf68eb67b352e1a84da774e22a09d5b35acc2"
+   ],
+   [
+    "anchor_results/locked/primary/optimum.csv",
+    3,
+    "16643b9ff6d7e148f82f0b95833bd405956b16ceec59171afee009b803347f89"
+   ],
+   [
+    "anchor_results/locked/primary/static.csv",
+    2,
+    "de057c919725ef1b182f0a4ccc0e0c9f3551884cb21e66f7beb59d47361104a9"
+   ],
+   [
+    "anchor_results/locked/refined/match.csv",
+    1,
+    "8a8bdaa59e13febd29000df5f624c423259cd35d012a135c3c15039677c10f71"
+   ],
+   [
+    "anchor_results/locked/refined/optimum.csv",
+    3,
+    "8d75a57d5618d380b488b8555553dbb158eda3ea52bdcd9275abc78a56ec8694"
+   ],
+   [
+    "anchor_results/locked/refined/static.csv",
+    2,
+    "c7e4f33620888637d3cabed6b7b20c398f924df8ba994a0dd25b7af0b3bfbbb6"
+   ],
+   [
+    "anchor_results/discrete/refined/match.csv",
+    1,
+    "fccdaf327656afe129a67d9308104d6b43044d19b91bb7a6492f418afd096931"
+   ],
+   [
+    "anchor_results/discrete/refined/optimum.csv",
+    3,
+    "e4e22897321bf7ae3828e24a92be335d8ff3363084674460292c9c933a8a7d06"
+   ],
+   [
+    "anchor_results/discrete/refined/static.csv",
+    2,
+    "9d87a7509bc05270abf45ca7ce60b994a0f51bb88236de0604cb3648de50d46d"
+   ]
+  ]
+ },
+ {
+  "id": "4",
+  "section": "4.4",
+  "title": "Feasibility of a shared setting and transfer across discretizations of the 5 MW blade",
+  "headers": [
+   "$a$\n(m)",
+   "Elements",
+   "$H$",
+   "Path",
+   "Modal\nmismatch",
+   "Optimized\n(%)",
+   "Retained\n(%)"
+  ],
+  "widths": [
+   19,
+   19,
+   8,
+   17,
+   31,
+   38,
+   38
+  ],
+  "data": [
+   [
+    "0.76",
+    "384",
+    "6",
+    "Frozen",
+    "$5.2697\\times 10^{-10}$",
+    "[0.09889, 0.09930]",
+    "[0.10041, 0.10063]"
+   ],
+   [
+    "0.77",
+    "384",
+    "6",
+    "Frozen",
+    "$5.3330\\times 10^{-10}$",
+    "[0.10032, 0.10063]",
+    "[0.10158, 0.10180]"
+   ],
+   [
+    "0.76",
+    "576",
+    "8",
+    "Frozen",
+    "$3.3307\\times 10^{-16}$",
+    "[0.09884, 0.09925]",
+    "[0.09904, 0.09925]"
+   ],
+   [
+    "0.77",
+    "576",
+    "8",
+    "Frozen",
+    "$1.9984\\times 10^{-15}$",
+    "[0.10028, 0.10069]",
+    "[0.10047, 0.10069]"
+   ],
+   [
+    "0.76",
+    "576",
+    "10",
+    "Frozen",
+    "$3.3307\\times 10^{-16}$",
+    "[0.09884, 0.09925]",
+    "[0.09904, 0.09925]"
+   ],
+   [
+    "0.77",
+    "576",
+    "10",
+    "Frozen",
+    "$1.9984\\times 10^{-15}$",
+    "[0.10028, 0.10069]",
+    "[0.10047, 0.10069]"
+   ],
+   [
+    "0.76",
+    "768",
+    "10",
+    "Frozen",
+    "$7.5086\\times 10^{-11}$",
+    "[0.09903, 0.09944]",
+    "[0.09932, 0.09954]"
+   ],
+   [
+    "0.77",
+    "768",
+    "10",
+    "Frozen",
+    "$7.6226\\times 10^{-11}$",
+    "[0.10022, 0.10053]",
+    "[0.10062, 0.10084]"
+   ],
+   [
+    "0.76",
+    "768",
+    "10",
+    "Refit",
+    "$3.1086\\times 10^{-14}$",
+    "[0.09903, 0.09944]",
+    "[0.09932, 0.09954]"
+   ],
+   [
+    "0.77",
+    "768",
+    "10",
+    "Refit",
+    "$3.2196\\times 10^{-14}$",
+    "[0.10022, 0.10053]",
+    "[0.10062, 0.10084]"
+   ]
+  ],
+  "note": "The amplitude $a$ specifies the reflected pair. Frozen uses the 576-element offsets on each mesh. Refit restores the prescribed modal reading on 768 elements. Modal mismatch is the relative difference between paths. The last column uses the shared setting from the original 576-element calculation at the same amplitude. All denominators are retuned. A loss of 0.1% serves as a numerical comparison level.",
+  "right": 4,
+  "origins": [
+   [
+    "threshold_results/sensitivity.csv",
+    10,
+    "767225255ee970b033724064caabf5738f688bf0e08a3b4096350a02207d2645"
+   ]
+  ]
+ },
+ {
+  "id": "5",
+  "section": "6.1.2",
+  "title": "Sensor location and strict displacement error threshold for alternative force references",
+  "headers": [
+   "Reference",
+   "Error (%)",
+   "Station (m)",
+   "Larger",
+   "Best (nm/N)",
+   "Fixed (nm/N)"
+  ],
+  "widths": [
+   30,
+   23,
+   26,
+   22,
+   33,
+   36
+  ],
+  "data": [
+   [
+    "Same load",
+    "0",
+    "47.1977",
+    "P",
+    "12.84400",
+    "11.45152"
+   ],
+   [
+    "Same load",
+    "0.50",
+    "47.1056",
+    "P",
+    "12.04441",
+    "11.33552"
+   ],
+   [
+    "Same load",
+    "1.00",
+    "28.0584",
+    "Q",
+    "11.27631",
+    "11.21834"
+   ],
+   [
+    "Same load",
+    "2.00",
+    "27.8529",
+    "Q",
+    "11.01326",
+    "10.98041"
+   ],
+   [
+    "Same load",
+    "5.00",
+    "27.2298",
+    "Q",
+    "10.23654",
+    "10.23654"
+   ],
+   [
+    "Same load",
+    "10.00",
+    "27.2298",
+    "Q",
+    "10.23654",
+    "10.23654"
+   ],
+   [
+    "Absent",
+    "N/A",
+    "27.2298",
+    "Q",
+    "10.23654",
+    "10.23654"
+   ],
+   [
+    "Independent",
+    "0",
+    "27.2298",
+    "Q",
+    "10.23654",
+    "10.23654"
+   ]
+  ],
+  "note": "The force indication has a 5% error bound. The reference error is relative to the true reference signal. Error thresholds use indicated force and are strict. The fixed station is 27.2298 m. The two optimal locations are 47.0182 and 28.0636 m at a reference error of about 0.97488%. An independent load provides no constraint on the original scale.",
+  "right": 1,
+  "origins": [
+   [
+    "resolution_results/readout/12/reference.csv",
+    8,
+    "2beefbc8d86a0d67567e443b992c6fdb0365a7c4bbbcdc638cb99b304bd9f814"
+   ],
+   [
+    "resolution_results/readout/12/switch.csv",
+    1,
+    "267673bc3ab43471f13a5b6daaaade14d1dfa49155a7aab4e12ee95ae163bf30"
+   ]
+  ]
+ },
+ {
+  "id": "6",
+  "section": "6.6",
+  "title": "Largest integer error radii for simultaneous stiffness and damping variations at 1.20 m",
+  "headers": [
+   "Tension\n(kN)",
+   "Model or\nrule",
+   "$k$\n(kN/m)",
+   "$d$\n(kN s/m)",
+   "Pass\n(ppm)",
+   "Fail\n(ppm)",
+   "Excess\nupper (%)"
+  ],
+  "widths": [
+   22,
+   25,
+   25,
+   26,
+   21,
+   21,
+   30
+  ],
+  "data": [
+   [
+    "0",
+    "Fixed",
+    "569.7934",
+    "114.8688",
+    "920",
+    "921",
+    "0.099985"
+   ],
+   [
+    "0",
+    "576",
+    "569.7933",
+    "114.8688",
+    "923",
+    "924",
+    "0.099964"
+   ],
+   [
+    "0",
+    "768",
+    "569.7958",
+    "114.8688",
+    "923",
+    "924",
+    "0.099977"
+   ],
+   [
+    "0",
+    "Joint",
+    "569.7947",
+    "114.8689",
+    "921",
+    "922",
+    "0.099951"
+   ],
+   [
+    "26.3894",
+    "Fixed",
+    "568.9214",
+    "114.8822",
+    "921",
+    "922",
+    "0.099987"
+   ],
+   [
+    "26.3894",
+    "576",
+    "568.9214",
+    "114.8822",
+    "924",
+    "925",
+    "0.099961"
+   ],
+   [
+    "26.3894",
+    "768",
+    "568.9239",
+    "114.8821",
+    "924",
+    "925",
+    "0.099966"
+   ],
+   [
+    "26.3894",
+    "Joint",
+    "568.9228",
+    "114.8822",
+    "922",
+    "923",
+    "0.099943"
+   ],
+   [
+    "131.9469",
+    "Fixed",
+    "565.4319",
+    "114.9359",
+    "925",
+    "926",
+    "0.099973"
+   ],
+   [
+    "131.9469",
+    "576",
+    "565.4318",
+    "114.9359",
+    "928",
+    "929",
+    "0.099951"
+   ],
+   [
+    "131.9469",
+    "768",
+    "565.4343",
+    "114.9358",
+    "928",
+    "929",
+    "0.099948"
+   ],
+   [
+    "131.9469",
+    "Joint",
+    "565.4332",
+    "114.9359",
+    "927",
+    "928",
+    "0.099998"
+   ]
+  ],
+  "note": "Each command serves both paths at 1.20 m on the 5 MW rotor. The error radius applies independently to stiffness and damping. Fixed retains the initial command on both grids. Rows 576 and 768 allow separate tuning for each grid with eight and ten orders per side, respectively. Joint uses one new command on both grids. Each grid has a cap of 1.001 times its larger nominal optimum. Pass gives a feasible radius and the last column bounds the excess there. Fail excludes the fixed setting for Fixed and all settings in the command domain otherwise.",
+  "right": 0,
+  "origins": [
+   [
+    "radius_results/cases.csv",
+    18,
+    "b180c2b556009d1655aad42e43acf4fc3b4de34d9c7306c93306f17b5900516f"
+   ],
+   [
+    "mesh_results/cases.csv",
+    6,
+    "540acf75b056c5f6432c743f196e32e55dacc5ec7ef605d6bcdf687a26fc083b"
+   ],
+   [
+    "border_results/cases.csv",
+    6,
+    "7f26ef568b57a8f332a370dbe547b296eef0a7c5e7e515c54fc48600a33e5272"
+   ],
+   [
+    "cross_results/comparison.csv",
+    12,
+    "fea40508d1eb24b8e8451aa4b608ced2fa561956eb5af10e880ddee1ef3849ce"
+   ],
+   [
+    "radius_results/n576_H8_load0/reassembled.csv",
+    2,
+    "d292d587de5beca58bd31ce142828f44a5168e55d373486861a466b9c0bf5588"
+   ],
+   [
+    "radius_results/n576_H8_load100/reassembled.csv",
+    2,
+    "597cb3bd74f17eb0012682966ae4972ca5db98b2539c3320a3414b5d2ef66cd7"
+   ],
+   [
+    "radius_results/n576_H8_load500/reassembled.csv",
+    2,
+    "07373e03107a3066a014c8283f6df6f862149c90f40ef8333da7768e2851c8d2"
+   ]
+  ]
+ },
+ {
+  "id": "S1",
+  "section": "S1.2",
+  "title": "A straight competitor at first contact with a guided path",
+  "headers": [
+   "Turn",
+   "Readings",
+   "Error (%)",
+   "Guided\n(nm/N)",
+   "Straight\n(nm/N)",
+   "Joint loss (%)"
+  ],
+  "widths": [
+   24,
+   31,
+   22,
+   25,
+   25,
+   43
+  ],
+  "data": [
+   [
+    "Apex",
+    "Shared",
+    "0.2470",
+    "467.9817",
+    "463.3801",
+    "[0.0232, 0.0283]"
+   ],
+   [
+    "Stations",
+    "Shared",
+    "0.7055",
+    "481.9817",
+    "468.5706",
+    "[0.1015, 0.1018]"
+   ],
+   [
+    "Late turn",
+    "Shared",
+    "2.4052",
+    "535.5076",
+    "486.3792",
+    "[0.3721, 0.3772]"
+   ],
+   [
+    "Apex",
+    "Reported",
+    "0.3604",
+    "467.9817",
+    "464.6205",
+    "[0.1123, 0.1126]"
+   ],
+   [
+    "Stations",
+    "Reported",
+    "1.0292",
+    "481.9817",
+    "472.1617",
+    "[0.3549, 0.3600]"
+   ],
+   [
+    "Late turn",
+    "Reported",
+    "3.5080",
+    "535.5076",
+    "499.2102",
+    "[1.3628, 1.3680]"
+   ],
+   [
+    "Apex",
+    "Independent",
+    "0.2220",
+    "467.9817",
+    "463.8437",
+    "[0.1700, 0.1751]"
+   ],
+   [
+    "Stations",
+    "Independent",
+    "0.6340",
+    "481.9817",
+    "469.9125",
+    "[0.5314, 0.5366]"
+   ],
+   [
+    "Late turn",
+    "Independent",
+    "2.1604",
+    "535.5076",
+    "491.1674",
+    "[2.0016, 2.0068]"
+   ]
+  ],
+  "note": "Reported denotes an error applied directly to the three derived readings. Shared and Independent use bounds on modal and raw readings with one or two force denominators. Compliance is the tip displacement per unit cable force. All nine cases use the 384-element blade. For 17 guides and a shared force indication, refinement resolved an interval spanning 0.1%. The apex case with reported readings was also refined.",
+  "right": 2,
+  "origins": [
+   [
+    "postanalysis/tables/contacts.csv",
+    12,
+    "5633eca180ec0f3ff4d32b6f347232638d90b849b7c8182f96d22dc1fdeb8da9"
+   ]
+  ]
+ },
+ {
+  "id": "S2",
+  "section": "S2.2",
+  "title": "Effect of the length correction on the decision",
+  "headers": [
+   "Coefficients",
+   "0.15 m",
+   "0.30 m",
+   "0.45 m",
+   "0.60 m"
+  ],
+  "widths": [
+   26,
+   36,
+   36,
+   36,
+   36
+  ],
+  "data": [
+   [
+    "Span",
+    "[0.1433, 0.1484]",
+    "[0.0443, 0.0494]",
+    "[0.0805, 0.0856]",
+    "[0.0898, 0.0949]"
+   ],
+   [
+    "Fixed section",
+    "[0.2609, 0.2660]",
+    "[0.3650, 0.3702]",
+    "[0.3136, 0.3187]",
+    "[0.0984, 0.0987]"
+   ],
+   [
+    "Stiffness",
+    "[0.2606, 0.2657]",
+    "[0.3641, 0.3692]",
+    "[0.3125, 0.3176]",
+    "[0.0977, 0.0980]"
+   ],
+   [
+    "Mass",
+    "[0.1436, 0.1487]",
+    "[0.0433, 0.0484]",
+    "[0.0794, 0.0845]",
+    "[0.0891, 0.0942]"
+   ],
+   [
+    "Restored",
+    "[0.1438, 0.1489]",
+    "[0.0418, 0.0469]",
+    "[0.0783, 0.0834]",
+    "[0.0885, 0.0936]"
+   ]
+  ],
+  "note": "Cells give bounds on the shared loss in percent. Each column is labelled by the projected tip offset of its straight cable. Stiffness and mass vary one coefficient at a time. Restored uses the area required for the nominal axial stiffness. The 576-element models use integral matching and eight orders per side.",
+  "right": 1,
+  "origins": [
+   [
+    "postanalysis/tables/selected_bounds.csv",
+    46,
+    "c6ac2f3929f8a827dca9c9c8e690d396144f54965d651db7a6b694b512d13919"
+   ]
+  ]
+ },
+ {
+  "id": "S3",
+  "section": "S3.1",
+  "title": "Checks on the connected family for the two coefficient sets",
+  "headers": [
+   "Matching",
+   "Arithmetic",
+   "Slabs",
+   "Contraction",
+   "Image ratio",
+   "Join",
+   "Moment per m"
+  ],
+  "widths": [
+   23,
+   23,
+   13,
+   24,
+   22,
+   23,
+   42
+  ],
+  "data": [
+   [
+    "Integral",
+    "Interval",
+    "128",
+    "0.019938",
+    "0.438814",
+    "0.0004281",
+    "[0.02851, 0.05742]"
+   ],
+   [
+    "Integral",
+    "Integer",
+    "128",
+    "0.019938",
+    "0.438814",
+    "0.0004281",
+    "[0.02851, 0.05742]"
+   ],
+   [
+    "Discrete",
+    "Interval",
+    "128",
+    "0.019938",
+    "0.438817",
+    "0.0004281",
+    "[0.02851, 0.05742]"
+   ],
+   [
+    "Discrete",
+    "Integer",
+    "128",
+    "0.019938",
+    "0.438817",
+    "0.0004281",
+    "[0.02851, 0.05742]"
+   ]
+  ],
+  "note": "The image ratio divides the maximum change from the box centre by its radius. Join is the smallest lower bound on the margin of inclusion in the next box, using metres for the mean height and unit components for direction. The last column is in $\\mathrm{nm}\\,\\mathrm{s}^2/(\\mathrm{N}\\,\\mathrm{m})$. Both arithmetic methods use the same rounded physical coefficients. The integer check encloses operations with a decimal scale of 30 places.",
+  "right": 2,
+  "origins": [
+   [
+    "family_results/inclusion/summary.csv",
+    2,
+    "669194c0730136adf4fa53f6c82ac6cd8e8f0e5381e7cd03856469249976af7f"
+   ],
+   [
+    "family_results/replay/integer_replay.csv",
+    256,
+    "587c87acfa88e2dd7424d2e30110ef35e3b2480186bb2008a093446b9404e6b3"
+   ]
+  ]
+ },
+ {
+  "id": "S4",
+  "section": "S3.2",
+  "title": "Change in the three readings and the design cost after applying initial tension",
+  "headers": [
+   "Force\n(kN)",
+   "Elements",
+   "$\\beta$\n(ppm)",
+   "$A$\n(ppm)",
+   "$R$\n(ppm)",
+   "Retained (%)",
+   "Optimized (%)"
+  ],
+  "widths": [
+   18,
+   18,
+   20,
+   20,
+   18,
+   38,
+   38
+  ],
+  "data": [
+   [
+    "26.3894",
+    "384",
+    "36.7306",
+    "-19.1494",
+    "4.9808",
+    "[0.2416, 0.2442]",
+    "[0.1495, 0.1546]"
+   ],
+   [
+    "131.9469",
+    "384",
+    "183.6682",
+    "-96.0075",
+    "24.8722",
+    "[0.6018, 0.6046]",
+    "[0.1482, 0.1533]"
+   ],
+   [
+    "26.3894",
+    "576",
+    "36.7306",
+    "-19.2217",
+    "4.9802",
+    "[0.2414, 0.2440]",
+    "[0.1494, 0.1545]"
+   ],
+   [
+    "131.9469",
+    "576",
+    "183.6682",
+    "-96.0779",
+    "24.8716",
+    "[0.6024, 0.6052]",
+    "[0.1475, 0.1526]"
+   ]
+  ],
+  "note": "Reading differences use the ratio on P to that on Q minus one, in parts per million. The 384-element model uses six orders per side and the 576-element model uses eight. Retained uses the common setting selected without initial tension. Balancing dead loads maintain the original paths.",
+  "right": 1,
+  "origins": [
+   [
+    "resolution_results/preload/preload.csv",
+    4,
+    "f8da208a44e8218b29ee36f530db7ad8f43cc007f5158f031c87b333be1b51fe"
+   ]
+  ]
+ },
+ {
+  "id": "S5",
+  "section": "S4.2",
+  "title": "A single station for the necessary binary decisions",
+  "headers": [
+   "Design rule",
+   "Pairs (cm)",
+   "Force (%)",
+   "Station (m)",
+   "Limit (nm/N)",
+   "Check (nm/N)"
+  ],
+  "widths": [
+   27,
+   34,
+   20,
+   24,
+   30,
+   35
+  ],
+  "data": [
+   [
+    "All",
+    "15, 30, 45, 60",
+    "0",
+    "53.8148",
+    "10.57485",
+    "$3.9044\\times 10^{-12}$"
+   ],
+   [
+    "Nominal",
+    "15",
+    "0",
+    "54.2237",
+    "11.58159",
+    "$8.1712\\times 10^{-14}$"
+   ],
+   [
+    "Real length",
+    "15, 30, 45",
+    "0",
+    "52.6764",
+    "11.24018",
+    "$4.2988\\times 10^{-13}$"
+   ],
+   [
+    "All",
+    "15, 30, 45, 60",
+    "1.0",
+    "53.8897",
+    "7.78357",
+    "$1.2133\\times 10^{-12}$"
+   ],
+   [
+    "Nominal",
+    "15",
+    "1.0",
+    "53.6907",
+    "8.67915",
+    "$1.1013\\times 10^{-13}$"
+   ],
+   [
+    "Real length",
+    "15, 30, 45",
+    "1.0",
+    "52.9273",
+    "8.59524",
+    "$5.7554\\times 10^{-13}$"
+   ],
+   [
+    "All",
+    "15, 30, 45, 60",
+    "5.0",
+    "28.0960",
+    "2.79258",
+    "$8.8818\\times 10^{-15}$"
+   ],
+   [
+    "Nominal",
+    "15",
+    "5.0",
+    "28.5103",
+    "5.43164",
+    "$5.3291\\times 10^{-15}$"
+   ],
+   [
+    "Real length",
+    "15, 30, 45",
+    "5.0",
+    "28.0960",
+    "2.79258",
+    "$8.8818\\times 10^{-15}$"
+   ]
+  ],
+  "note": "The projected straight tip offsets identify the pairs. The force column is a relative error bound. Limits are rounded to the nearest displayed digit. Separation requires a displacement error per unit indicated force strictly below the unrounded limit in Eq. (S6). Check is the discrepancy of the two searches for the full gap. The nominal and actual length rules retain pairs whose common setting cannot meet 0.1%.",
+  "right": 2,
+  "origins": [
+   [
+    "anchor_results/policy/designs.csv",
+    153,
+    "5e2d07353eb1ab73086d21a2a6a6f5496d6e4d032ac462ada8d1679c3c91e020"
+   ]
+  ]
+ },
+ {
+  "id": "S6",
+  "section": "S5.2",
+  "title": "Direct and iterative solutions at fixed carrier frequencies",
+  "headers": [
+   "Elements",
+   "$H$",
+   "$\\Omega$\n(rad/s)",
+   "Block",
+   "Direct\n(s)",
+   "Iterative\n(s)",
+   "Ratio",
+   "Gain error",
+   "Residual"
+  ],
+  "widths": [
+   18.5,
+   7,
+   15.5,
+   13,
+   17,
+   17,
+   14,
+   34,
+   34
+  ],
+  "data": [
+   [
+    "96",
+    "3",
+    "1.27",
+    "4",
+    "0.0392",
+    "0.0075",
+    "5.26",
+    "$1.5543\\times 10^{-15}$",
+    "$6.7945\\times 10^{-15}$"
+   ],
+   [
+    "96",
+    "3",
+    "1.27",
+    "8",
+    "0.0392",
+    "0.0077",
+    "5.09",
+    "$2.2204\\times 10^{-16}$",
+    "$1.0668\\times 10^{-16}$"
+   ],
+   [
+    "384",
+    "6",
+    "1.00",
+    "4",
+    "4.0434",
+    "0.2188",
+    "18.48",
+    "$1.1990\\times 10^{-14}$",
+    "$1.8447\\times 10^{-13}$"
+   ],
+   [
+    "384",
+    "6",
+    "1.00",
+    "8",
+    "4.0434",
+    "0.2140",
+    "18.89",
+    "$2.2204\\times 10^{-15}$",
+    "$1.6543\\times 10^{-16}$"
+   ],
+   [
+    "576",
+    "8",
+    "0.75",
+    "4",
+    "14.9051",
+    "0.6377",
+    "23.37",
+    "$6.7724\\times 10^{-15}$",
+    "$2.5798\\times 10^{-14}$"
+   ],
+   [
+    "576",
+    "8",
+    "0.75",
+    "8",
+    "14.9051",
+    "0.6471",
+    "23.03",
+    "$2.2204\\times 10^{-16}$",
+    "$1.5324\\times 10^{-16}$"
+   ],
+   [
+    "576",
+    "8",
+    "1.27",
+    "4",
+    "15.0066",
+    "0.8999",
+    "16.68",
+    "$1.3323\\times 10^{-15}$",
+    "$7.4293\\times 10^{-15}$"
+   ],
+   [
+    "576",
+    "8",
+    "1.27",
+    "8",
+    "15.0066",
+    "0.6489",
+    "23.13",
+    "$2.2204\\times 10^{-16}$",
+    "$1.3091\\times 10^{-16}$"
+   ]
+  ],
+  "note": "Block counts modes in the coupled part of the preconditioner. Each pair uses one direct timing. The ratio divides it by the iterative time. Gain error is the largest relative difference for three sectors and three settings. Speeds of 0.75, 1.00 and 1.27 rad/s use carriers near 6.5293, 6.9500 and 7.3271 rad/s. In a separate check of 948 stored cases the largest difference from a multiblade solution at the same carrier is 7.3375 ppm.",
+  "right": 1,
+  "origins": [
+   [
+    "resolution_results/verification/witness_summary.csv",
+    3,
+    "aca21665ee01b50581032e21be385eb1b2d664fdb414c16173ddd7c8b62a7928"
+   ],
+   [
+    "resolution_results/tests/operators/operator_tests.csv",
+    8,
+    "d4da61f9fb72b4b74639644ea77a3262ccce4f3f04d75a7887f2b4e215829467"
+   ]
+  ]
+ },
+ {
+  "id": "S7",
+  "section": "S5.3",
+  "title": "Separation between the upper and collective peaks at the two common speeds",
+  "headers": [
+   "Elements",
+   "$H$",
+   "$\\Omega$\n(rad/s)",
+   "P difference\n(μm/N)",
+   "Q difference\n(μm/N)",
+   "Lead\n(μm/N)"
+  ],
+  "widths": [
+   20,
+   11,
+   23,
+   46,
+   46,
+   24
+  ],
+  "data": [
+   [
+    "384",
+    "6",
+    "1.0425",
+    "[0.14589, 0.14593]",
+    "[-0.34264, -0.34260]",
+    "0.14589"
+   ],
+   [
+    "384",
+    "6",
+    "1.050625",
+    "[0.33862, 0.33864]",
+    "[-0.15130, -0.15126]",
+    "0.15126"
+   ],
+   [
+    "576",
+    "8",
+    "1.0425",
+    "[0.14907, 0.14911]",
+    "[-0.33945, -0.33941]",
+    "0.14907"
+   ],
+   [
+    "576",
+    "8",
+    "1.050625",
+    "[0.34180, 0.34183]",
+    "[-0.14812, -0.14807]",
+    "0.14807"
+   ],
+   [
+    "576",
+    "10",
+    "1.0425",
+    "[0.14907, 0.14911]",
+    "[-0.33945, -0.33941]",
+    "0.14907"
+   ],
+   [
+    "576",
+    "10",
+    "1.050625",
+    "[0.34180, 0.34183]",
+    "[-0.14812, -0.14807]",
+    "0.14807"
+   ],
+   [
+    "768",
+    "10",
+    "1.0425",
+    "[0.14976, 0.14980]",
+    "[-0.33877, -0.33873]",
+    "0.14976"
+   ],
+   [
+    "768",
+    "10",
+    "1.050625",
+    "[0.34249, 0.34251]",
+    "[-0.14743, -0.14739]",
+    "0.14739"
+   ]
+  ],
+  "note": "Each difference subtracts the collective peak from the upper travelling peak. Lead is the smaller margin over both competitors on the two paths. Geometry and the shared setting remain fixed. Each bound covers carriers from 5 to 9 rad/s.",
+  "right": 1,
+  "origins": [
+   [
+    "transition/full/ranking.csv",
+    64,
+    "130f9b150ff48b53d4d911402e8517c312e095abadb73570a508a336182539ea"
+   ]
+  ]
+ },
+ {
+  "id": "S8",
+  "section": "S6.3",
+  "title": "Performance and evaluation counts of twelve tuning models",
+  "headers": [
+   "ID",
+   "Selection model",
+   "Met",
+   "Missed",
+   "Worst loss (%)",
+   "Calls",
+   "Per task"
+  ],
+  "widths": [
+   12,
+   48,
+   11,
+   17,
+   39,
+   17,
+   26
+  ],
+  "data": [
+   [
+    "1",
+    "One mode",
+    "2",
+    "16",
+    "[128.8366, 128.8517]",
+    "5733",
+    "203 to 535"
+   ],
+   [
+    "2",
+    "Cable",
+    "2",
+    "16",
+    "[22.1790, 22.1798]",
+    "7533",
+    "202 to 534"
+   ],
+   [
+    "3",
+    "Diagonal",
+    "2",
+    "16",
+    "[19.2504, 19.2511]",
+    "7601",
+    "203 to 570"
+   ],
+   [
+    "4",
+    "Tip and cable",
+    "8",
+    "10",
+    "[0.4363, 0.4432]",
+    "7603",
+    "200 to 557"
+   ],
+   [
+    "5",
+    "Static",
+    "11",
+    "7",
+    "[0.4736, 0.4803]",
+    "7707",
+    "200 to 583"
+   ],
+   [
+    "6",
+    "Tip and cable with slope",
+    "17",
+    "1",
+    "[0.1190, 0.1258]",
+    "7638",
+    "204 to 559"
+   ],
+   [
+    "7",
+    "First moment",
+    "18",
+    "0",
+    "[0.0870, 0.0939]",
+    "7776",
+    "204 to 571"
+   ],
+   [
+    "8",
+    "Local constant",
+    "18",
+    "0",
+    "[0.0732, 0.0800]",
+    "7818",
+    "201 to 577"
+   ],
+   [
+    "9",
+    "Local slope",
+    "18",
+    "0",
+    "[0.0611, 0.0680]",
+    "7751",
+    "201 to 571"
+   ],
+   [
+    "10",
+    "Ritz",
+    "18",
+    "0",
+    "[0.0620, 0.0689]",
+    "7723",
+    "202 to 570"
+   ],
+   [
+    "11",
+    "Full without gravity",
+    "18",
+    "0",
+    "[0.0609, 0.0677]",
+    "7747",
+    "203 to 569"
+   ],
+   [
+    "12",
+    "Pair and base diagonal",
+    "7",
+    "11",
+    "[0.4427, 0.4495]",
+    "7619",
+    "200 to 584"
+   ]
+  ],
+  "note": "Counts use 18 tasks and a comparison level of 0.1%. The worst loss is bounded against continuous selection on the receiving periodic beam. Calls count objective evaluations during selection. The arithmetic per call depends on the model. The search uses the same parameter domain within a task.",
+  "right": 2,
+  "origins": [
+   [
+    "tables/port_summary.csv",
+    12,
+    "f7d41caaf5a852a84814607cd42d55b45eeba2616f6023162c4d537cc00a5983"
+   ]
+  ]
+ },
+ {
+  "id": "S9",
+  "section": "S7.3",
+  "title": "Restriction of spring stiffness and spacing of discrete settings",
+  "headers": [
+   "MW",
+   "Ratio",
+   "Spring (kN/m)",
+   "Range (%)",
+   "Spacing (%)",
+   "Combined (%)"
+  ],
+  "widths": [
+   13,
+   15,
+   32,
+   36,
+   36,
+   38
+  ],
+  "data": [
+   [
+    "10",
+    "0.95",
+    "962.8650",
+    "[18.3805, 18.3943]",
+    "[0.1779, 0.1832]",
+    "[18.5972, 18.6051]"
+   ],
+   [
+    "10",
+    "1.00",
+    "1191.4621",
+    "[27.7161, 27.7281]",
+    "[0.0479, 0.0509]",
+    "[27.7810, 27.7895]"
+   ],
+   [
+    "10",
+    "1.07",
+    "1511.7844",
+    "[37.2771, 37.2940]",
+    "[0.0258, 0.0318]",
+    "[37.3205, 37.3298]"
+   ],
+   [
+    "10",
+    "1.14",
+    "1832.1211",
+    "[43.8357, 43.8526]",
+    "[0.0378, 0.0434]",
+    "[43.8977, 43.9074]"
+   ],
+   [
+    "5",
+    "0.95",
+    "524.7803",
+    "[1.9947, 2.0076]",
+    "[0.8907, 0.8970]",
+    "[2.9095, 2.9163]"
+   ],
+   [
+    "5",
+    "1.00",
+    "727.0508",
+    "[27.7070, 27.7230]",
+    "[0.0461, 0.0524]",
+    "[27.7735, 27.7822]"
+   ],
+   [
+    "5",
+    "1.07",
+    "1010.7422",
+    "[64.6143, 64.6352]",
+    "[0.1787, 0.1851]",
+    "[64.9187, 64.9297]"
+   ],
+   [
+    "5",
+    "1.14",
+    "1293.5791",
+    "[99.2252, 99.2497]",
+    "[0.1246, 0.1304]",
+    "[99.4849, 99.4980]"
+   ]
+  ],
+  "note": "These cases use constant offset. Spring denotes the feasible design in the expanded box. Range compares the smaller and larger continuous domains. Spacing compares the best library choice with the continuous optimum in the smaller box. Combined compares that choice with the optimum in the larger box. The two penalties combine through ratios.",
+  "right": 1,
+  "origins": [
+   [
+    "tables/design_ranges.csv",
+    16,
+    "33e682f69304acd1e20b189f1ef44fab32f09ae935352d3dbdffbeae4c65cc9b"
+   ]
+  ]
+ },
+ {
+  "id": "S10",
+  "section": "S10",
+  "title": "Independent structural objectives for the 5 MW blade",
+  "headers": [
+   "Offset",
+   "Selection",
+   "ID",
+   "Tip (μm/N)",
+   "Support (m)",
+   "Beam (m)",
+   "Worst (%)"
+  ],
+  "widths": [
+   22,
+   24,
+   12,
+   27,
+   29,
+   27,
+   29
+  ],
+  "data": [
+   [
+    "Taper",
+    "Tip",
+    "11",
+    "122.6125",
+    "803.6545",
+    "755.4512",
+    "11.8255"
+   ],
+   [
+    "Taper",
+    "Support",
+    "28",
+    "134.8279",
+    "718.6682",
+    "736.4151",
+    "9.9626"
+   ],
+   [
+    "Taper",
+    "Beam",
+    "19",
+    "128.0963",
+    "768.5241",
+    "723.1911",
+    "6.9373"
+   ],
+   [
+    "Taper",
+    "Balanced",
+    "20",
+    "124.6559",
+    "767.8093",
+    "729.3087",
+    "6.8378"
+   ],
+   [
+    "Midpoint",
+    "Tip",
+    "43",
+    "131.7164",
+    "865.3342",
+    "831.0470",
+    "10.8152"
+   ],
+   [
+    "Midpoint",
+    "Support",
+    "51",
+    "149.3480",
+    "780.8802",
+    "798.7901",
+    "13.3860"
+   ],
+   [
+    "Midpoint",
+    "Beam",
+    "52",
+    "146.5211",
+    "788.2733",
+    "798.2018",
+    "11.2398"
+   ],
+   [
+    "Midpoint",
+    "Balanced",
+    "43",
+    "131.7164",
+    "865.3342",
+    "831.0470",
+    "10.8152"
+   ],
+   [
+    "Constant",
+    "Tip",
+    "52",
+    "255.8534",
+    "1634.6891",
+    "1598.8022",
+    "0"
+   ],
+   [
+    "Constant",
+    "Support",
+    "52",
+    "255.8534",
+    "1634.6891",
+    "1598.8022",
+    "0"
+   ],
+   [
+    "Constant",
+    "Beam",
+    "52",
+    "255.8534",
+    "1634.6891",
+    "1598.8022",
+    "0"
+   ],
+   [
+    "Constant",
+    "Balanced",
+    "52",
+    "255.8534",
+    "1634.6891",
+    "1598.8022",
+    "0"
+   ]
+  ],
+  "note": "Moments divided by input force have units of length. The support moment includes the cable action at the root. The beam moment excludes it. The balanced choice minimizes the largest percentage penalty relative to the three separate minima among 64 settings. All four choices use an inertance ratio of 1.07.",
+  "right": 2,
+  "origins": [
+   [
+    "tables/compromise.csv",
+    48,
+    "2ec002abbf656ed18fd9574f383140fb07e8a2a956c67dc5c076045021acf4e1"
+   ]
+  ]
+ },
+ {
+  "id": "S11",
+  "section": "S11.2",
+  "title": "Effect of retaining each static load direction",
+  "headers": [
+   "Modes",
+   "Loads",
+   "Size",
+   "Static\nCC",
+   "Static\nTC",
+   "Moment\nTC",
+   "Gain error",
+   "Lower"
+  ],
+  "widths": [
+   14,
+   14,
+   11,
+   29,
+   29,
+   29,
+   29,
+   15
+  ],
+  "data": [
+   [
+    "12",
+    "None",
+    "12",
+    "$2.3799\\times 10^{-1}$",
+    "$1.2612\\times 10^{-2}$",
+    "$2.9901\\times 10^{-7}$",
+    "$1.5075\\times 10^{-1}$",
+    ""
+   ],
+   [
+    "24",
+    "None",
+    "24",
+    "$1.8333\\times 10^{-1}$",
+    "$6.0030\\times 10^{-3}$",
+    "$9.4072\\times 10^{-9}$",
+    "$1.1908\\times 10^{-1}$",
+    ""
+   ],
+   [
+    "25",
+    "None",
+    "25",
+    "$1.8021\\times 10^{-1}$",
+    "$5.7328\\times 10^{-3}$",
+    "$7.8463\\times 10^{-9}$",
+    "$1.1721\\times 10^{-1}$",
+    ""
+   ],
+   [
+    "26",
+    "None",
+    "26",
+    "$1.7734\\times 10^{-1}$",
+    "$5.4910\\times 10^{-3}$",
+    "$6.6542\\times 10^{-9}$",
+    "$1.1548\\times 10^{-1}$",
+    ""
+   ],
+   [
+    "27",
+    "None",
+    "27",
+    "$1.7446\\times 10^{-1}$",
+    "$5.2641\\times 10^{-3}$",
+    "$5.6935\\times 10^{-9}$",
+    "$1.1374\\times 10^{-1}$",
+    ""
+   ],
+   [
+    "48",
+    "None",
+    "48",
+    "$1.1239\\times 10^{-1}$",
+    "$1.9190\\times 10^{-3}$",
+    "$2.8368\\times 10^{-10}$",
+    "$7.4922\\times 10^{-2}$",
+    ""
+   ],
+   [
+    "24",
+    "T",
+    "25",
+    "$6.1912\\times 10^{-2}$",
+    "$7.4518\\times 10^{-16}$",
+    "$4.0502\\times 10^{-9}$",
+    "$4.2085\\times 10^{-2}$",
+    "80"
+   ],
+   [
+    "24",
+    "C",
+    "25",
+    "$1.1501\\times 10^{-15}$",
+    "$7.4518\\times 10^{-16}$",
+    "$4.6659\\times 10^{-9}$",
+    "$6.0876\\times 10^{-6}$",
+    "80"
+   ],
+   [
+    "24",
+    "B",
+    "25",
+    "$1.8315\\times 10^{-1}$",
+    "$5.9875\\times 10^{-3}$",
+    "$9.3526\\times 10^{-9}$",
+    "$1.1898\\times 10^{-1}$",
+    "0"
+   ],
+   [
+    "24",
+    "TC",
+    "26",
+    "$9.8583\\times 10^{-16}$",
+    "$7.4518\\times 10^{-16}$",
+    "$1.1898\\times 10^{-15}$",
+    "$2.5437\\times 10^{-10}$",
+    "80"
+   ],
+   [
+    "24",
+    "TB",
+    "26",
+    "$6.1787\\times 10^{-2}$",
+    "$7.4518\\times 10^{-16}$",
+    "$3.9982\\times 10^{-9}$",
+    "$4.2002\\times 10^{-2}$",
+    "80"
+   ],
+   [
+    "24",
+    "CB",
+    "26",
+    "$1.1501\\times 10^{-15}$",
+    "$7.4518\\times 10^{-16}$",
+    "$4.6143\\times 10^{-9}$",
+    "$6.0418\\times 10^{-6}$",
+    "80"
+   ],
+   [
+    "24",
+    "TCB",
+    "27",
+    "$9.8583\\times 10^{-16}$",
+    "$7.4518\\times 10^{-16}$",
+    "$1.1898\\times 10^{-15}$",
+    "$7.8049\\times 10^{-14}$",
+    "80"
+   ],
+   [
+    "12",
+    "TCB",
+    "15",
+    "$6.5722\\times 10^{-16}$",
+    "$6.2098\\times 10^{-16}$",
+    "$1.0708\\times 10^{-15}$",
+    "$1.8924\\times 10^{-11}$",
+    ""
+   ],
+   [
+    "48",
+    "TCB",
+    "51",
+    "$1.4787\\times 10^{-15}$",
+    "$8.6937\\times 10^{-16}$",
+    "$1.0482\\times 10^{-15}$",
+    "$1.3767\\times 10^{-14}$",
+    ""
+   ]
+  ],
+  "note": "T, C and B denote the tip, cable and base loads. Size counts the directions per blade. Static and first moment errors are maxima over 33 path and speed records. Each entry is divided by the geometric mean of its two full diagonal entries. Gain error is the largest absolute relative difference in a periodic response over 88 records at the same carriers. The 80 distinct combinations retain the group, path, setting and excitation. Lower counts smaller errors than a pure modal basis of equal size in these 80 combinations for the seven additions to 24 modes. A blank denotes a reference or an unpaired size. All comparisons use three layers on either side in multiblade coordinates.",
+  "right": 2,
+  "origins": [
+   [
+    "moment_results/full/summary.csv",
+    15,
+    "3cf35d29535fac4da0a4059763a2674c6acaff2472e7d7a09a405c95edbebae9"
+   ]
+  ]
+ },
+ {
+  "id": "S12",
+  "section": "S16.3",
+  "title": "Peak excess after rounding the commanded stiffness and damping",
+  "headers": [
+   "Tension\n(kN)",
+   "Rule",
+   "$k$\n(kN/m)",
+   "$d$\n(kN s/m)",
+   "Initial bounds\n(%)",
+   "Tighter bounds\n(%)"
+  ],
+  "widths": [
+   18,
+   16,
+   20,
+   22,
+   47,
+   47
+  ],
+  "data": [
+   [
+    "0",
+    "Cap",
+    "569.8272",
+    "114.8583",
+    "[0.030083, 0.030189]",
+    ""
+   ],
+   [
+    "0",
+    "Share",
+    "569.1419",
+    "114.9072",
+    "[0.099896, 0.100002]",
+    "[0.099896, 0.099952]"
+   ],
+   [
+    "0",
+    "Share",
+    "569.1",
+    "114.9",
+    "[0.1024, 0.1026]",
+    ""
+   ],
+   [
+    "0",
+    "Share",
+    "569",
+    "115",
+    "[0.1282, 0.1284]",
+    ""
+   ],
+   [
+    "26.3894",
+    "Cap",
+    "568.9747",
+    "114.8821",
+    "[0.030038, 0.030140]",
+    ""
+   ],
+   [
+    "26.3894",
+    "Share",
+    "568.2220",
+    "114.8949",
+    "[0.099905, 0.100012]",
+    "[0.099905, 0.099962]"
+   ],
+   [
+    "26.3894",
+    "Share",
+    "568.2",
+    "114.9",
+    "[0.1027, 0.1029]",
+    ""
+   ],
+   [
+    "26.3894",
+    "Share",
+    "568",
+    "115",
+    "[0.1374, 0.1376]",
+    ""
+   ],
+   [
+    "131.9469",
+    "Cap",
+    "565.5246",
+    "114.9569",
+    "[0.029982, 0.030187]",
+    ""
+   ],
+   [
+    "131.9469",
+    "Share",
+    "564.7371",
+    "114.9509",
+    "[0.099790, 0.099996]",
+    "[0.099790, 0.099876]"
+   ],
+   [
+    "131.9469",
+    "Share",
+    "564.7",
+    "115.0",
+    "[0.1113, 0.1116]",
+    ""
+   ],
+   [
+    "131.9469",
+    "Share",
+    "565",
+    "115",
+    "[0.1176, 0.1179]",
+    ""
+   ]
+  ],
+  "note": "The 5 MW rotor uses a reflection amplitude of 1.20 m, 576 elements and eight orders on each side. Each row uses the coefficients as printed. Cap sets the higher individual optimum as the reference for both paths. Share uses the feasible end of each transition interval in Fig. 16(d) of the main article. The corresponding shares rounded upward are 43.6954%, 43.6766% and 43.7828% in order of increasing tension. The calculations use the unrounded shares. The target is a worst excess of at most 0.1%. The last column tightens only the two reference intervals at the four-place Share settings. Blank cells retain the initial test. Every interval is rounded outward.",
+  "right": 2,
+  "origins": [
+   [
+    "setpoint_results/cases.csv",
+    60,
+    "23a88a5449f6d3b4db94ec5efbd3be812f04c36e7e5aba0e8b12678406e82748"
+   ],
+   [
+    "sharpen_results/cases.csv",
+    3,
+    "79e47f594a30ad82f1980bae711e7e4f5da4fb81697901c6c68d10dc68953fe3"
+   ],
+   [
+    "setpoint_results/n576_H8_load0/reassembled.csv",
+    2,
+    "d292d587de5beca58bd31ce142828f44a5168e55d373486861a466b9c0bf5588"
+   ],
+   [
+    "setpoint_results/n576_H8_load100/reassembled.csv",
+    2,
+    "597cb3bd74f17eb0012682966ae4972ca5db98b2539c3320a3414b5d2ef66cd7"
+   ],
+   [
+    "setpoint_results/n576_H8_load500/reassembled.csv",
+    2,
+    "07373e03107a3066a014c8283f6df6f862149c90f40ef8333da7768e2851c8d2"
+   ]
+  ]
+ },
+ {
+  "id": "S13",
+  "section": "S16.3",
+  "title": "Value of identifying the path under nine implementation states",
+  "headers": [
+   "Tension\n(kN)",
+   "P carrier\n(rad/s)",
+   "Q carrier\n(rad/s)",
+   "Shared minimum\n(%)",
+   "Separate\nupper (%)",
+   "Gap floor\n(ppm)",
+   "Gain saved\n(μm/N)"
+  ],
+  "widths": [
+   18,
+   20,
+   20,
+   40,
+   24,
+   22,
+   26
+  ],
+  "data": [
+   [
+    "0",
+    "7.32690",
+    "6.52856",
+    "[0.10560, 0.11196]",
+    "0.08182",
+    "237.9405",
+    "0.03267"
+   ],
+   [
+    "26.3894",
+    "7.32617",
+    "6.52759",
+    "[0.10554, 0.11182]",
+    "0.08171",
+    "238.3157",
+    "0.03273"
+   ],
+   [
+    "131.9469",
+    "7.32300",
+    "6.52441",
+    "[0.10503, 0.11151]",
+    "0.08134",
+    "236.9731",
+    "0.03255"
+   ]
+  ],
+  "note": "The reference is the larger nominal optimum at each tension. The two carriers provide lower bounds at rotor speeds of 1.27 rad/s on P and 0.75 rad/s on Q. Separate commands retain the nominal settings for each path. The last two columns give lower bounds on the saving from knowing the path. Every allowance of at least 0.08182% and less than 0.10503% admits these separate settings and excludes all shared commands at each tension. The nine states combine changes of $-0.1$%, 0 and $+0.1$% in both coefficients.",
+  "right": 0,
+  "origins": [
+   [
+    "implementation_results/cases.csv",
+    108,
+    "016d9bee628d04b55d2804a63ed6229d17eeb3717c164c5488c2f7c5c3d134e1"
+   ],
+   [
+    "implementation_results/n576_H8_load0/constraints.csv",
+    2,
+    "9dbd3fb72a0b2222688773f718d77eeb83aacbd74f19d19eaa435faa3928357f"
+   ],
+   [
+    "peak_results/n576_H8_load0/denominators.csv",
+    2,
+    "b782be59d28126422c5cbae68dd8e83ead16ef238752128180115a0fa94b09b4"
+   ],
+   [
+    "setpoint_results/n576_H8_load0/reassembled.csv",
+    2,
+    "d292d587de5beca58bd31ce142828f44a5168e55d373486861a466b9c0bf5588"
+   ],
+   [
+    "implementation_results/n576_H8_load100/constraints.csv",
+    2,
+    "d6d72039318310a4f6c8a467e8edbd7a4ec453bb1b4e7b1daa8be32384a0e2e9"
+   ],
+   [
+    "peak_results/n576_H8_load100/denominators.csv",
+    2,
+    "59c4d53e99f1ca8eb1ee120bdc21713f04755821e8eeee7777a24dfc4c6caf9c"
+   ],
+   [
+    "setpoint_results/n576_H8_load100/reassembled.csv",
+    2,
+    "597cb3bd74f17eb0012682966ae4972ca5db98b2539c3320a3414b5d2ef66cd7"
+   ],
+   [
+    "implementation_results/n576_H8_load500/constraints.csv",
+    2,
+    "7777566715427bde6d681e8f809403c09dfe9fed167172fb89cf8c5bf4250fa0"
+   ],
+   [
+    "peak_results/n576_H8_load500/denominators.csv",
+    2,
+    "78a2c1e2ac22293c5e28ca2fc5e3ab3ee18911f9c4a416a3b3b72e0e5f4e61f1"
+   ],
+   [
+    "setpoint_results/n576_H8_load500/reassembled.csv",
+    2,
+    "07373e03107a3066a014c8283f6df6f862149c90f40ef8333da7768e2851c8d2"
+   ]
+  ]
+ },
+ {
+  "id": "S14",
+  "section": "S16.6.2",
+  "title": "Uniform response and stability checks across continuous command errors",
+  "headers": [
+   "Policy",
+   "Slabs",
+   "Remainder\n(pm/N)",
+   "Gap ratio",
+   "Metric\nfloor",
+   "Decay\nfloor",
+   "Multiplier\nceiling"
+  ],
+  "widths": [
+   28,
+   16,
+   28,
+   22,
+   21,
+   23,
+   32
+  ],
+  "data": [
+   [
+    "Separate",
+    "1962",
+    "206.0467",
+    "18.2187",
+    "0.8203",
+    "0.9932",
+    "0.9995195"
+   ],
+   [
+    "Original",
+    "1970",
+    "205.9888",
+    "64.1087",
+    "0.8212",
+    "0.9932",
+    "0.9995195"
+   ],
+   [
+    "Retuned",
+    "1970",
+    "205.9900",
+    "59.0957",
+    "0.8214",
+    "0.9932",
+    "0.9995195"
+   ],
+   [
+    "Transfer",
+    "2041",
+    "205.9908",
+    "59.0950",
+    "0.8214",
+    "0.9932",
+    "0.9995195"
+   ]
+  ],
+  "note": "Each row covers two paths, three initial tensions and three speeds. The 54 frequency channels each span 5 to 9 rad/s. The remainder column bounds vector interpolation error. The gap ratio divides the smallest certified lead on each path by four times its largest remainder and reports the minimum ratio. A value above one suffices for strict dominance. Separate and Original use the individual and shared nominal settings at 1000 ppm. Retuned uses the Fixed settings of Table 6 in the main article at the initial 576-element test radii of 921, 923 and 926 ppm. Transfer uses the same commands and radii at 768 elements. The stability test covers 1000 ppm with 24 and 48 modes plus three static directions. The two floors refer to the scaled state metric and its dissipation. The last column bounds the spectral radius over a revolution.",
+  "right": 1,
+  "origins": [
+   [
+    "error_results/n576_H8_load0/slabs.csv",
+    656,
+    "573b9b53411598b960426acb093b4b9a675a3db7920772adb446f811c863ca95"
+   ],
+   [
+    "error_results/n576_H8_load0/metric.csv",
+    12,
+    "22e6f2ad5c10948342f531294373c2ad12bdea7019c56702de69ff34109ee430"
+   ],
+   [
+    "error_results/n576_H8_load100/slabs.csv",
+    656,
+    "38a969d67e4c45b6ba6596c762d8bea249c3abccfc2f4f96fabeb597cf695ea3"
+   ],
+   [
+    "error_results/n576_H8_load100/metric.csv",
+    12,
+    "6125ea492bf838f940678e4cec044425068739f5729cfc9c2877aab435c722a6"
+   ],
+   [
+    "error_results/n576_H8_load500/slabs.csv",
+    650,
+    "7efe3c0362b8040867cac8ddb58ce5d0e61a1e3a1c7d9d934c1171bf510d90c8"
+   ],
+   [
+    "error_results/n576_H8_load500/metric.csv",
+    12,
+    "49e8e234c24a53d86ea92de6a70aebc38a871ae4efb4bf96dda1ddd49965ad8a"
+   ],
+   [
+    "radius_results/n576_H8_load0/slabs.csv",
+    1316,
+    "3365f1599358ecb1926e3ca855f6199e2a1ccb26b1b1af2b14bee71589f4f9df"
+   ],
+   [
+    "radius_results/n576_H8_load0/metric.csv",
+    24,
+    "898c70ba3eed7561c28248dffa716edd5af299cfd30d42b99e68152cb6a5f13f"
+   ],
+   [
+    "radius_results/n576_H8_load100/slabs.csv",
+    1316,
+    "929abed21b99bf01e711a20f39f81abc13fac72eaf3c808c079661e904a03103"
+   ],
+   [
+    "radius_results/n576_H8_load100/metric.csv",
+    24,
+    "67af76dd2317fe901a642b64dfdb93f12889cd25e5050aef176f5ac269cd999e"
+   ],
+   [
+    "radius_results/n576_H8_load500/slabs.csv",
+    1308,
+    "4441ee0eafd304befcd702a8052c665e0698819193f02ef9b2601bc669e24ac6"
+   ],
+   [
+    "radius_results/n576_H8_load500/metric.csv",
+    24,
+    "236c96647c8c637c8bad853ee5aee033ad7a913f480e3715ec5ab2ad479a97df"
+   ],
+   [
+    "mesh_results/n576_H8_load0/slabs.csv",
+    681,
+    "7ccf53e9e10d458db3f9e33a9a92bb0d8f0d2730ed610a7b5677d63a4af1f44f"
+   ],
+   [
+    "mesh_results/n576_H8_load0/metric.csv",
+    12,
+    "5b5288d7b7adfc29e166e260dc971662c11d577895d7079c14f0e08786442e98"
+   ],
+   [
+    "mesh_results/n576_H8_load100/slabs.csv",
+    681,
+    "e9f2f1abc117fe239883ad68b1005c21f8b96fbdaa14cc0639e327a91a1a06a7"
+   ],
+   [
+    "mesh_results/n576_H8_load100/metric.csv",
+    12,
+    "cb737a89378fda9284db19d2c6367e12d3ebca458b2c43a28cdcf2a2a27d07c1"
+   ],
+   [
+    "mesh_results/n576_H8_load500/slabs.csv",
+    679,
+    "abfa8cfdba864835f14e1fce52ed83b4c6953e835da47ad0196ee656bc6abd23"
+   ],
+   [
+    "mesh_results/n576_H8_load500/metric.csv",
+    12,
+    "6fe212283f014f8384b9439aaec56a0a8cd530bfed0b1f4bd87cd1061444de47"
+   ]
+  ]
+ },
+ {
+  "id": "S15",
+  "section": "S16.9.4",
+  "title": "Rectangles visited to exclude shared commands at fixed carrier pairs",
+  "headers": [
+   "Tension\n(kN)",
+   "Elements",
+   "Radius\n(ppm)",
+   "Target\n(ppm)",
+   "Single",
+   "Equal",
+   "Slope",
+   "Envelope"
+  ],
+  "widths": [
+   24,
+   21,
+   20,
+   24,
+   19,
+   19,
+   19,
+   24
+  ],
+  "data": [
+   [
+    "0",
+    "576",
+    "1000",
+    "1056.0595",
+    "35537",
+    "5009",
+    "249",
+    "181"
+   ],
+   [
+    "0",
+    "576",
+    "926",
+    "1000.0003",
+    "35685",
+    "4961",
+    "249",
+    "185"
+   ],
+   [
+    "0",
+    "768",
+    "926",
+    "1000.0003",
+    "35677",
+    "5009",
+    "249",
+    "185"
+   ],
+   [
+    "26.3894",
+    "576",
+    "1000",
+    "1055.4043",
+    "59921",
+    "8329",
+    "269",
+    "193"
+   ],
+   [
+    "26.3894",
+    "576",
+    "928",
+    "1000.0003",
+    "32797",
+    "4525",
+    "233",
+    "185"
+   ],
+   [
+    "26.3894",
+    "768",
+    "928",
+    "1000.0003",
+    "30749",
+    "4253",
+    "237",
+    "189"
+   ],
+   [
+    "131.9469",
+    "576",
+    "1000",
+    "1050.3456",
+    "39225",
+    "5513",
+    "245",
+    "201"
+   ],
+   [
+    "131.9469",
+    "576",
+    "931",
+    "1000.0003",
+    "50061",
+    "7033",
+    "265",
+    "205"
+   ],
+   [
+    "131.9469",
+    "768",
+    "931",
+    "1000.0003",
+    "41409",
+    "5809",
+    "253",
+    "197"
+   ]
+  ],
+  "note": "Each row uses two carriers, one per path at opposite error corners. The radius is the relative half-width on both commands. The target is the excess over the upper reference for the larger optimum. The 1000 ppm rows test the earlier lower bounds. Other rows check the initial exclusion radii of 926, 928 and 931 ppm. The calculation adds 0.0002 ppm to each unrounded target. Single uses the better path bound in each rectangle. Equal also tries equal weights. Slope adds weights that cancel a linear term. Envelope optimizes over all weights. Counts include the root and each child visited under four-way subdivision. The models use eight orders per side at 576 elements and ten at 768 elements.",
+  "right": 0,
+  "origins": [
+   [
+    "coupling_results/formal/summary.csv",
+    36,
+    "06dc9f61c632f76d30b288e66984e25cccc1ea7fd94de478b8585ad41859d409"
+   ]
+  ]
+ }
+]

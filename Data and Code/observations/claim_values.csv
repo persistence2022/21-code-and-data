@@ -1,0 +1,78 @@
+﻿claim,metric,group,source,rows_from_one,fields,operation,n,lower_or_value,upper_or_value,unit
+H4e,inverse error,straight,numerical/guided_routes/inverse/all/inversion.csv,1-816,normalized_error,max abs,816,3.6560180995541505E-16,3.6560180995541505E-16,1
+R1,other directions,reflected,numerical/resolution_results/geometry/closure.csv,2,min_exclusion_m,minimum remaining gap,1,0.312328491942917,0.312328491942917,m
+R1,closure radius,reflected,numerical/closure_checks/radii.csv,9,low_m high_m,interval x 1000,1,5.78348567642000,5.78348567643000,mm
+R1,screen radius,reflected,numerical/closure_checks/radii.csv,16,low_m high_m,interval x 1000,1,20.74746883664000,20.74746883665000,mm
+R1,best guide,unit tension,numerical/resolution_results/geometry/locked/refined/reaction.csv,6,x_m,station,1,55.35,55.35,m
+R1,signed reaction half gap,unit tension,numerical/resolution_results/geometry/locked/refined/reaction.csv,6,fy_P fy_Q,absolute half difference,1,0.25737457504741432,0.25737457504741432,1
+R2,inclusion contraction,integral and discrete,numerical/family_results/inclusion/summary.csv,1-2,contraction,maximum,2,0.019937643285250717,0.019937643285250717,1
+R2,inclusion ratio,integral and discrete,numerical/family_results/inclusion/summary.csv,1-2,ratio,maximum,2,0.4388164773764864,0.4388164773764864,1
+R10,moment change per amplitude,stationary beam,numerical/order_results/full/fine.csv,1-1024,rate_a_low rate_a_high,envelope x 1000,1024,42.327291779273336949398875885000,43.200095275095846268607555792000,pm s^2/(N m)
+R10,cosine cancellation,stationary beam,numerical/order_results/full/fine.csv,1-1024,compensation_low compensation_high,envelope x 100,1024,90.510092718589892696589996990500,91.273571391475758765080400314700,%
+R2,lowest adjacent margin,eight amplitudes,numerical/family_results/amplitude.csv,1-8,lower_pct upper_pct,min next lower minus previous upper,8,0.00902333633070462,0.00902333633070462,percentage points
+R8,retuned 0.76 m,resolution pairs,numerical/threshold_results/sensitivity.csv,"1,3,5,7,9",upper_pct,max upper,5,0.09943349420826753,0.09943349420826753,%
+R8,retuned 0.77 m,resolution pairs,numerical/threshold_results/sensitivity.csv,"2,4,6,8,10",lower_pct,min lower,5,0.10022798069111438,0.10022798069111438,%
+R8,retained 384 elements 0.76 m,resolution pairs,numerical/threshold_results/sensitivity.csv,1,retained_low_pct retained_high_pct,interval,1,0.10041708344001865,0.10062257774927641,%
+R3,P minus Q at sector 3,same carrier,numerical/resolution_results/ports/port_witness.csv,1,A_um_N C_um_N,sum,1,0.7644159997423220,0.7644159997423220,um/N
+R3,cancellation at sector 3,same carrier,numerical/resolution_results/ports/port_witness.csv,1,A_um_N C_um_N,absolute terms cancelled,1,53.0384623915308952096419193929939630196836583279314700655533030148558364,53.0384623915308952096419193929939630196836583279314700655533030148558364,%
+R3,P minus Q at sector 1,same carrier,numerical/resolution_results/ports/port_witness.csv,2,A_um_N C_um_N,sum,1,-0.08854244029032312,-0.08854244029032312,um/N
+R3,cancellation at sector 1,same carrier,numerical/resolution_results/ports/port_witness.csv,2,A_um_N C_um_N,absolute terms cancelled,1,0,0,%
+R4,retuned with tower motion,gravity present,numerical/resolution_results/coupling/effects.csv,4,lower_pp upper_pp,interval,1,-0.06951142033249091,-0.056995335666698566,percentage points
+R4,transfer versus retuning,gravity present,numerical/resolution_results/transfer/matrix.csv,15,extra_low_pp extra_high_pp,interval,1,3.829085352437156,3.836839361880262,percentage points
+R5,location reference absent,force error 5 percent,numerical/resolution_results/readout/12/reference.csv,7,position_m,station,1,27.229837757873618,27.229837757873618,m
+R5,strict limit reference absent,force error 5 percent,numerical/resolution_results/readout/12/reference.csv,7,strict_half_nm_N,strict upper threshold,1,10.236536808887324,10.236536808887324,nm/N
+R5,location reference same,force error 5 percent,numerical/resolution_results/readout/12/reference.csv,1,position_m,station,1,47.19769043495017,47.19769043495017,m
+R5,strict limit reference same,force error 5 percent,numerical/resolution_results/readout/12/reference.csv,1,strict_half_nm_N,strict upper threshold,1,12.844000363311352,12.844000363311352,nm/N
+R5,reference error at switch,same load,numerical/resolution_results/readout/12/switch.csv,1,delta,x 100,1,0.974877726310215500,0.974877726310215500,%
+R5,location at switch P,same load,numerical/resolution_results/readout/12/switch.csv,1,position_P_m,station,1,47.01822772966848,47.01822772966848,m
+R5,location at switch Q,same load,numerical/resolution_results/readout/12/switch.csv,1,position_Q_m,station,1,28.06355493995949,28.06355493995949,m
+R11,least excluded loss,matched at positive tension,numerical/balance_results/summary.csv,1-5,low_pct,min lower,5,0.15403604061965392,0.15403604061965392,%
+R13,different conclusions,unchanged underlying cases,numerical/peak_results/comparison.csv,1-25,P_admits individual reversal,count joint admissions with individual exclusion,25,15,15,cases
+R13,individual benchmark,zero tension,numerical/peak_results/summary.csv,1,individual_low_pct individual_high_pct,interval,1,0.154087273611192,0.15428751106751903,%
+R13,absolute benchmark,zero tension,numerical/peak_results/summary.csv,1,absolute_low_pct absolute_high_pct,interval,1,0.02997938715108006,0.030179335287017217,%
+R13,transition share,zero tension,numerical/peak_results/summary.csv,1,share_low share_high,lower excluded and upper accepted x 100,1,43.6053676565490700,43.6953676565490700,%
+R13,Q loss at the common setting,common reference at zero tension,numerical/peak_results/n576_H8_load0/transfer.csv,6,gain_low gain_high best_lo best_hi,100 x (Q peak / Q minimum - 1) at one command,1,0.29813289584450937549075215095408133722260244583901488367969564416372900,0.29823769924509247597803236228761919096682649164885690880261355117292800,%
+R13,Q allowance under the common cap,common reference at zero tension,numerical/peak_results/n576_H8_load0/transfer.csv,5-6,best_lo best_hi,100 x (1.001 x P minimum / Q minimum - 1),2,0.36814513254102963498898603242498190244227970357012914481394497817314500,0.36834580954799040048780518173120513757048835291496368413858569065856100,%
+R14,lower switch,relative gain scale,numerical/scale_results/summary.csv,1,switch_left_feasible switch_left_excluded,accept then exclude,1,1.00150650966836650497,1.00151004932103297218,1
+R14,upper switch,relative gain scale,numerical/scale_results/summary.csv,1,switch_right_excluded switch_right_feasible,exclude then accept,1,1.0036913317089566,1.0036934567089566,1
+R14,lower switch,relative gain scale,numerical/scale_results/summary.csv,2,switch_left_feasible switch_left_excluded,accept then exclude,1,1.00150745077163564639,1.00151099167202035066,1
+R14,upper switch,relative gain scale,numerical/scale_results/summary.csv,2,switch_right_excluded switch_right_feasible,exclude then accept,1,1.00369193951754,1.0036940418465918,1
+R14,lower switch,relative gain scale,numerical/scale_results/summary.csv,3,switch_left_feasible switch_left_excluded,accept then exclude,1,1.00150597270137494478,1.00151305776803088753,1
+R14,upper switch,relative gain scale,numerical/scale_results/summary.csv,3,switch_right_excluded switch_right_feasible,exclude then accept,1,1.0036969547979666,1.0037011799967064,1
+R16,achievable separate commands,common reference and nine states,numerical/implementation_results/cases.csv,"36,72,108",high_pct,max upper,3,0.081811897414279166734556648950585857,0.081811897414279166734556648950585857,%
+R16,uniform joint exclusion,common reference and nine states,numerical/implementation_results/cases.csv,"18,36,54,72,90,108",robust_lower_pct,min lower,6,0.10503456033646,0.10503456033646,%
+R16,n576_H8_load0 guaranteed separation,common reference and nine states,numerical/implementation_results/cases.csv,36,robust_lower_pct high_pct,paired lower minus upper x 10000,1,237.940566988108332654433510494141430000,237.940566988108332654433510494141430000,ppm
+R16,n576_H8_load100 guaranteed separation,common reference and nine states,numerical/implementation_results/cases.csv,72,robust_lower_pct high_pct,paired lower minus upper x 10000,1,238.315710345068727891771949553992320000,238.315710345068727891771949553992320000,ppm
+R16,n576_H8_load500 guaranteed separation,common reference and nine states,numerical/implementation_results/cases.csv,108,robust_lower_pct high_pct,paired lower minus upper x 10000,1,236.973135805650244657874620427971450000,236.973135805650244657874620427971450000,ppm
+R17,same channel mixed increment,matched finite difference,numerical/channel_results/cases.csv,1-24,fixed_low_ppm fixed_high_ppm,max absolute endpoint,24,0.57747598507010078815737333514405378,0.57747598507010078815737333514405378,ppm
+R18,separate plus residual,continuous command square,numerical/error_results/cases.csv,1-6,upper_pct,max upper,6,0.081961384796219679163422780050117615,0.081961384796219679163422780050117615,%
+R18,shared command exclusion,continuous command square,numerical/error_results/cases.csv,1-6,shared_lower_pct,min lower,6,0.10503456033646,0.10503456033646,%
+R19,separate exact corner,continuous command square,numerical/radius_results/cases.csv,"1,2,7,8,13,14",upper_pct,max upper,6,0.081811897414279166734556648950585857,0.081811897414279166734556648950585857,%
+R23,single rectangles,four rules,numerical/coupling_results/formal/summary.csv,"1,5,9,13,17,21,25,29,33",boxes,sum,9,361061,361061,nodes
+R23,equal rectangles,four rules,numerical/coupling_results/formal/summary.csv,"2,6,10,14,18,22,26,30,34",boxes,sum,9,50441,50441,nodes
+R23,slope rectangles,four rules,numerical/coupling_results/formal/summary.csv,"3,7,11,15,19,23,27,31,35",boxes,sum,9,2249,2249,nodes
+R23,envelope rectangles,four rules,numerical/coupling_results/formal/summary.csv,"4,8,12,16,20,24,28,32,36",boxes,sum,9,1721,1721,nodes
+R24,n576_H8_load0 retained,grid policies,numerical/cross_results/comparison.csv,4-6,fixed,retained value,3,920,920,ppm
+R24,n576_H8_load0 shared,grid policies,numerical/cross_results/comparison.csv,6,feasible_ppm,largest accepted integer,1,921,921,ppm
+R24,n576_H8_load0 separate,grid policies,numerical/cross_results/comparison.csv,4-5,feasible_ppm,min of two optima,2,923,923,ppm
+R24,n576_H8_load0 benefit,grid policies,numerical/cross_results/comparison.csv,4-6,fixed feasible_ppm,shared minus retained,3,1,1,ppm
+R24,n576_H8_load0 transfer cost,grid policies,numerical/cross_results/comparison.csv,4-6,feasible_ppm,separate minus shared,3,2,2,ppm
+R24,n576_H8_load100 retained,grid policies,numerical/cross_results/comparison.csv,7-9,fixed,retained value,3,921,921,ppm
+R24,n576_H8_load100 shared,grid policies,numerical/cross_results/comparison.csv,9,feasible_ppm,largest accepted integer,1,922,922,ppm
+R24,n576_H8_load100 separate,grid policies,numerical/cross_results/comparison.csv,7-8,feasible_ppm,min of two optima,2,924,924,ppm
+R24,n576_H8_load100 benefit,grid policies,numerical/cross_results/comparison.csv,7-9,fixed feasible_ppm,shared minus retained,3,1,1,ppm
+R24,n576_H8_load100 transfer cost,grid policies,numerical/cross_results/comparison.csv,7-9,feasible_ppm,separate minus shared,3,2,2,ppm
+R24,n576_H8_load500 retained,grid policies,numerical/cross_results/comparison.csv,10-12,fixed,retained value,3,925,925,ppm
+R24,n576_H8_load500 shared,grid policies,numerical/cross_results/comparison.csv,12,feasible_ppm,largest accepted integer,1,927,927,ppm
+R24,n576_H8_load500 separate,grid policies,numerical/cross_results/comparison.csv,10-11,feasible_ppm,min of two optima,2,928,928,ppm
+R24,n576_H8_load500 benefit,grid policies,numerical/cross_results/comparison.csv,10-12,fixed feasible_ppm,shared minus retained,3,2,2,ppm
+R24,n576_H8_load500 transfer cost,grid policies,numerical/cross_results/comparison.csv,10-12,feasible_ppm,separate minus shared,3,1,1,ppm
+D3,n576_H8_load0 at 922,decision at each demand,observations/policy_slice.csv,4,policy,retain 1 reset 2 separate 3 exclude 4,1,3,3,option rank
+D3,n576_H8_load100 at 922,decision at each demand,observations/policy_slice.csv,15,policy,retain 1 reset 2 separate 3 exclude 4,1,2,2,option rank
+D3,n576_H8_load500 at 922,decision at each demand,observations/policy_slice.csv,26,policy,retain 1 reset 2 separate 3 exclude 4,1,1,1,option rank
+R25,source point exclusions,fixed carrier comparison,observations/point_factors.csv,"1,5,9,13,17,21,25,29,33,37,41,45,49,53,57,61,65,69,73,77,81,85,89,93,97,101,105,109,113,117,121,125,129,133,137,141,145,149,153,157,161,165,169,173,177,181,185,189,193,197,201,205,209,213",lower_ppm,number strictly positive,54,0,0,cases
+R25,gain point exclusions,fixed carrier comparison,observations/point_factors.csv,"3,7,11,15,19,23,27,31,35,39,43,47,51,55,59,63,67,71,75,79,83,87,91,95,99,103,107,111,115,119,123,127,131,135,139,143,147,151,155,159,163,167,171,175,179,183,187,191,195,199,203,207,211,215",lower_ppm,number strictly positive,54,9,9,cases
+R25,reference point exclusions,fixed carrier comparison,observations/point_factors.csv,"2,6,10,14,18,22,26,30,34,38,42,46,50,54,58,62,66,70,74,78,82,86,90,94,98,102,106,110,114,118,122,126,130,134,138,142,146,150,154,158,162,166,170,174,178,182,186,190,194,198,202,206,210,214",lower_ppm,number strictly positive,54,6,6,cases
+R25,both point exclusions,fixed carrier comparison,observations/point_factors.csv,"4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84,88,92,96,100,104,108,112,116,120,124,128,132,136,140,144,148,152,156,160,164,168,172,176,180,184,188,192,196,200,204,208,212,216",lower_ppm,number strictly positive,54,6,6,cases
+R26,fewer interval calls,unprimed and primed totals,observations/peak_cost.csv,"3,6,9",unprimed_calls primed_calls,100 x difference / initial total,3,68.8205152312899586310643098909364422715306506205340353516359533659270402,68.8205152312899586310643098909364422715306506205340353516359533659270402,%
+R26,peak endpoint shift,unprimed and primed totals,observations/peak_cost.csv,"3,6,9",max_endpoint_shift_ppm,max over formal cases,3,0.0087182852,0.0087182852,ppm

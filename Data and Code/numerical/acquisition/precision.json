@@ -1,0 +1,23 @@
+{
+ "precision_primary_common_stations": {
+  "target_pct": 0.1,
+  "margin_pp": 0.01,
+  "band": 8e-08,
+  "rectangle": 1e-06,
+  "anchor_order": 10
+ },
+ "precision_primary_reported_apex": {
+  "target_pct": 0.1,
+  "margin_pp": 0.01,
+  "band": 8e-08,
+  "rectangle": 1e-06,
+  "anchor_order": 10
+ },
+ "precision_refined_common_stations": {
+  "target_pct": 0.1,
+  "margin_pp": 0.01,
+  "band": 8e-08,
+  "rectangle": 1e-06,
+  "anchor_order": 10
+ }
+}

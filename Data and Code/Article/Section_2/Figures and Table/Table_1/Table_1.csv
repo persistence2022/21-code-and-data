@@ -1,0 +1,14 @@
+﻿Quantity,Unit,5 MW,10 MW
+Blade span,m,61.5,86.4
+Integrated blade mass,kg,17608.7809,41738.7925
+Generalized blade mass,kg,1416.0739,2087.2830
+Generalized blade stiffness,kN/m,67.1288,78.4500
+Reference bending frequency,Hz,1.0958,0.9757
+Effective tower mass,kg,403748,762154.1461
+Tower stiffness,MN/m,1.83999,2.17071
+Tower damping,kN s/m,17.2382,48.8771
+Inertance scale,t,82.9121,122.2118
+Cable mass coefficient,kg,101.1122,233.2194
+Cable stiffness,kN/m,4290.9558,5014.6196
+Carrier frequency band,rad/s,5 to 9,4.4521 to 8.0138
+Rotor speeds,rad/s or rpm,"0.75, 1.00, 1.27 rad/s","6, 7.8, 9.6 rpm"

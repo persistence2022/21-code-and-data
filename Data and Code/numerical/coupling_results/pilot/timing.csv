@@ -1,0 +1,13 @@
+﻿group,case,rule,order,seconds
+implementation,pilot,single,1,0.3320118000265211
+implementation,pilot,equal,2,0.05034149996936321
+implementation,pilot,slope,3,0.005283399950712919
+implementation,pilot,envelope,4,0.007425100076943636
+radius,pilot,equal,1,0.056971300044097006
+radius,pilot,slope,2,0.005210199975408614
+radius,pilot,envelope,3,0.0075601000571623445
+radius,pilot,single,4,0.4048496999312192
+mesh,pilot,slope,1,0.005889899912290275
+mesh,pilot,envelope,2,0.007623399957083166
+mesh,pilot,single,3,0.4921737000113353
+mesh,pilot,equal,4,0.08288120001088828

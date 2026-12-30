@@ -1,0 +1,62 @@
+{
+  "problem": "Straight or guided transfer in a fixed rotating beam. Incremental, frictionless and planar.",
+  "cases": [
+    "turn",
+    "apex",
+    "stations"
+  ],
+  "mw": 5,
+  "turn_fraction": 0.9,
+  "baseline_ratio": 1.07,
+  "beta": "ports.beta",
+  "speeds_rad_s": [
+    0.75,
+    1,
+    1.27
+  ],
+  "carrier_rad_s": [
+    5,
+    9
+  ],
+  "spring_kN_m": [
+    0,
+    2000
+  ],
+  "damper_kNs_m": [
+    80,
+    210
+  ],
+  "pilot": [
+    2,
+    3
+  ],
+  "primary": [
+    8,
+    6
+  ],
+  "refine": [
+    12,
+    8
+  ],
+  "starts": "extension/design.json",
+  "anchor_order": 4,
+  "full_band_rel_tol": 0.000002,
+  "peak_relative_tolerance": 0.000025,
+  "analysis_loss_pct": 0.1,
+  "classification_error_pct": [
+    0.1,
+    0.25,
+    0.5,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "length_case": "kc times span over path length and mc times path length over span for a fixed section",
+  "seed": 215021,
+  "map_tolerance": 1e-10,
+  "derivative_tolerance": 2e-7,
+  "static_rel_tolerance": 0.0002,
+  "mesh_peak_fraction": 0.0002
+}

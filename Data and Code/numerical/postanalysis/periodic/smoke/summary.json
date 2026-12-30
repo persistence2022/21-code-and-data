@@ -1,0 +1,15 @@
+{
+  "rho": 0.9050303842865149,
+  "mode_change": 0.0004317684917574116,
+  "step_change": 1.9272028417560705e-11,
+  "rel_gain_change": 6.679263719888695e-06,
+  "static_error": 1.2332699502579017e-15,
+  "branch_count": 3,
+  "settings": 18,
+  "checks": 54,
+  "runs": 108,
+  "exceptions": 0,
+  "elapsed_s": 8.760872699989704,
+  "workers": 7,
+  "utc": "2026-12-25T14:55:47.804562+00:00"
+}

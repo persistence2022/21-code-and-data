@@ -1,0 +1,9 @@
+﻿Policy,Slabs,"Remainder
+(pm/N)",Gap ratio,"Metric
+floor","Decay
+floor","Multiplier
+ceiling"
+Separate,1962,206.0467,18.2187,0.8203,0.9932,0.9995195
+Original,1970,205.9888,64.1087,0.8212,0.9932,0.9995195
+Retuned,1970,205.9900,59.0957,0.8214,0.9932,0.9995195
+Transfer,2041,205.9908,59.0950,0.8214,0.9932,0.9995195

@@ -1,0 +1,10 @@
+{
+  "orders": [8,16,32,48],
+  "cases": ["locked/primary","locked/refined","discrete/refined"],
+  "modal_tolerance": 2.0e-14,
+  "integration_tolerance": 1.0e-9,
+  "fit_tolerance": 1.0e-10,
+  "relative_geometry_trigger": 1.0e-6,
+  "max_iterations": 100,
+  "peak_scale_check": "Stationary calibration only. No alteration to the periodic design bounds."
+}

@@ -1,0 +1,2 @@
+n_el,H,geometry,amplitude_m,offset_change_m,rel_beta,rel_A_FE,rel_R_FE,rel_A_integral,rel_R_integral,lower_pct,upper_pct,status,k_kNm,d_kNsm,retained_low_pct,retained_high_pct,rho_max,max_check,scans
+768,10,fixed,0.76,0.0,7.50862705345412e-11,2.713117508434948e-09,3.2401414884475344e-11,0.0,0.0,0.09903316264643358,0.09943345701985962,below,529.9072265625,116.038818359375,0.09932977430646694,0.09953502133002168,0.9002618732007264,2.0160226481547028e-06,65

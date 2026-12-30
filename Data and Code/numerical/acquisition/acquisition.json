@@ -1,0 +1,27 @@
+{
+  "scope": "Nominal cable parameters and inertance, 5 MW only. Coupled force uncertainty and the loss at the first common observation.",
+  "models": [
+    "reported",
+    "common",
+    "separate"
+  ],
+  "cases": [
+    "apex",
+    "stations",
+    "turn"
+  ],
+  "states": [
+    "pilot",
+    "primary",
+    "refined"
+  ],
+  "fine_model": "common",
+  "single_force_reading_N": 1,
+  "seed": 215021,
+  "maximum_error_trial": 0.095,
+  "analytic_tolerance": 1e-10,
+  "crosscheck_tolerance": 1e-8,
+  "peak_loss_pct": 0.1,
+  "base_settings": "guides/protocol.json",
+  "check_diagnosis": "Readout errors are deterministic relative bounds. Force is observed rather than prescribed exactly."
+}

@@ -1,0 +1,39 @@
+{
+  "purpose": "Additional numerical check after tuning. No retuning or removal of cases.",
+  "groups": [
+    "guided_routes",
+    "acquisition_results",
+    "precision_results",
+    "equal_observations",
+    "exact_control",
+    "length_effect"
+  ],
+  "selection": "Every row in each non-pilot transfer table including own, cross and shared settings and the two approximations where recorded. Repeated parameter sets remain labelled. They do not define independent samples.",
+  "speeds": [
+    0.75,
+    1,
+    1.27
+  ],
+  "modes": [
+    12,
+    24,
+    48,
+    64
+  ],
+  "steps": [
+    128,
+    256,
+    512,
+    1024
+  ],
+  "mode_limit": 0.0005,
+  "step_limit": 0.00005,
+  "relative_gain_limit": 0.00002,
+  "criterion": "Terminal radius plus the last time and mode increments below unity, increments inside thresholds and gain change at the reported controlling carrier within tolerance. Numerical consistency check only. Any exception remains in the table.",
+  "gain": "Three upper and lower 3P layers. Compare to the stored achieved ordinate, not its optimisation upper bound. SI forces. Micrometres per newton.",
+  "trial": [
+    "guided_routes/primary/stations",
+    "exact_control/length/30",
+    "precision_results/primary/common/stations"
+  ]
+}

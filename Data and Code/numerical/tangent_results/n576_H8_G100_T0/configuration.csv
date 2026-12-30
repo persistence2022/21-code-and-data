@@ -1,0 +1,2 @@
+n_el,H,shape_micro,micro,tension_N,min_stiffness,length_m,max_span_error_m,max_end_error,max_angle_deg,max_fraction,min_m,separation_m,beta_relative,beta_touch,Caa_relative,Caa_touch,Cta_relative,Cta_touch,touch
+576,8,100,0,0.0,1.0,61.73426257511109,0.0,0.0,8.763951108468486,0.4760579862697034,0.023712534849438804,2.4,3.673564699724352e-05,1.8368160881760917e-05,1.920100385377488e-05,9.60040975814267e-06,4.982828892940994e-06,2.4914206536535438e-06,1.8368160881760917e-05

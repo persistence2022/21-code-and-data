@@ -1,0 +1,6 @@
+pywin32
+python-pptx
+Pillow
+lxml
+PyMuPDF
+psutil

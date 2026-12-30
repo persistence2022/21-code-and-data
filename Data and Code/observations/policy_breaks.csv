@@ -1,0 +1,4 @@
+﻿case,tension_N,retained_ppm,joint_ppm,coarse_ppm,fine_ppm,reset_benefit_ppm,transfer_cost_ppm,policy_at_922
+n576_H8_load0,0.0,920,921,923,923,1,2,separate
+n576_H8_load100,26389.37829015426,921,922,924,924,1,2,reset
+n576_H8_load500,131946.8914507713,925,927,928,928,2,1,retain

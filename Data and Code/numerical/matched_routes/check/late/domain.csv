@@ -1,0 +1,3 @@
+case,cuts,covered,lower,area,leaves,depth,boxes,trials
+fine_rematch,2,1,1.0010639415854352,260000,87,14,173,295
+analytic_match,2,1,1.0010640661083734,260000,87,14,173,295

@@ -1,0 +1,5 @@
+﻿Matching,Arithmetic,Slabs,Contraction,Image ratio,Join,Moment per m
+Integral,Interval,128,0.019938,0.438814,0.0004281,"[0.02851, 0.05742]"
+Integral,Integer,128,0.019938,0.438814,0.0004281,"[0.02851, 0.05742]"
+Discrete,Interval,128,0.019938,0.438817,0.0004281,"[0.02851, 0.05742]"
+Discrete,Integer,128,0.019938,0.438817,0.0004281,"[0.02851, 0.05742]"

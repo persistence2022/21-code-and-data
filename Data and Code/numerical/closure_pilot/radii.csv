@@ -1,0 +1,9 @@
+calibration,floor,roof,tilt,boundary,low_m,high_m,new_signs,n_before,n_after
+locked/primary,0,0,0,closure,0.00578348579472,0.00578348579473,mmppm ppmmp,2,4
+locked/primary,0,0,1,closure,0.00578348579472,0.00578348579473,mmppm ppmmp,2,4
+locked/primary,0,1,0,closure,0.00578348579472,0.00578348579473,mmppm,2,3
+locked/primary,0,1,1,closure,0.00578348579472,0.00578348579473,mmppm,2,3
+locked/primary,1,0,0,closure,0.00578348579472,0.00578348579473,ppmmp,2,3
+locked/primary,1,0,1,closure,0.00578348579472,0.00578348579473,ppmmp,2,3
+locked/primary,1,1,0,screen,0.02074746852618,0.02074746852619,mpmpp,2,3
+locked/primary,1,1,1,screen,0.02074746852618,0.02074746852619,mpmpp,2,3

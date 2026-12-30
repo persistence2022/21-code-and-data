@@ -1,0 +1,12 @@
+{
+  "5 MW rotor speeds in rad/s": [
+    0.75,
+    1,
+    1.27
+  ],
+  "10 MW rotor speeds in rpm": [
+    6,
+    7.8,
+    9.6
+  ]
+}

@@ -1,0 +1,10 @@
+branch,Omega,checks,runs,cpu_wall_s
+guided_routes/primary/stations,0.75,6,12,2.1689127999998163
+guided_routes/primary/stations,1,6,12,2.285042900010012
+guided_routes/primary/stations,1.27,6,12,2.0486364999960642
+exact_control/length/30,0.75,6,12,2.715805999992881
+exact_control/length/30,1,6,12,2.7080552999977954
+exact_control/length/30,1.27,6,12,2.672560400009388
+precision_results/primary/common/stations,0.75,6,12,2.229514799983008
+precision_results/primary/common/stations,1,6,12,1.6786398999975063
+precision_results/primary/common/stations,1.27,6,12,1.9610516000248026

@@ -1,0 +1,2 @@
+calibration,maximum_floor_m,floor_num,floor_den,rounding_Q_m,low_m,high_m,minimum_roof_slack_m,excluded_others
+locked/primary,0.02373017557997654,1186508778998827,50000000000000000,8e-17,0.02150697368943,0.02150697368944,0.28489448982107846,29

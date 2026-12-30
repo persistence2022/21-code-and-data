@@ -1,0 +1,33 @@
+{
+  "description": "Exploratory deterministic reading of existing full-band peak bounds. All percentages refer to peak ratios, not observations or confidence levels.",
+  "loss_limits_pct": [
+    "0.1",
+    "0.25",
+    "0.5",
+    "1"
+  ],
+  "setting_errors_pct": [
+    "0",
+    "0.001",
+    "0.01",
+    "0.025",
+    "0.03",
+    "0.05",
+    "0.10",
+    "0.25",
+    "0.50"
+  ],
+  "required_control": [
+    "primary",
+    "refined",
+    "locked/primary",
+    "locked/refined",
+    "discrete/refined"
+  ],
+  "smoke": [
+    "guided_routes/primary/apex",
+    "precision_results/refined/common/stations",
+    "anchor_results/locked/refined"
+  ],
+  "bisection_iterations": 120
+}

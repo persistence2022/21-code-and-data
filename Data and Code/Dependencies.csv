@@ -1,0 +1,33 @@
+﻿Environment,Use,Distribution,Release,Notice,Project
+numerical,Dependency,contourpy,1.4.0,BSD-3-Clause,https://pypi.org/project/contourpy/1.4.0/
+numerical,Dependency,cycler,0.12.1,BSD 3-Clause,https://pypi.org/project/cycler/0.12.1/
+numerical,Direct,fonttools,4.69.1,MIT,https://pypi.org/project/fonttools/4.69.1/
+numerical,Dependency,kiwisolver,1.5.1,BSD 3-Clause,https://pypi.org/project/kiwisolver/1.5.1/
+numerical,Direct,matplotlib,3.11.2,Matplotlib license agreement,https://pypi.org/project/matplotlib/3.11.2/
+numerical,Direct,mpmath,1.3.0,BSD,https://pypi.org/project/mpmath/1.3.0/
+numerical,Direct,numpy,2.5.5,NumPy license expression in the distribution and notices for bundled libraries,https://pypi.org/project/numpy/2.5.5/
+numerical,Dependency,packaging,26.4,Apache-2.0 OR BSD-2-Clause,https://pypi.org/project/packaging/26.4/
+numerical,Direct,pandas,3.1.2,BSD-3-Clause,https://pypi.org/project/pandas/3.1.2/
+numerical,Dependency,pillow,13.0.0,MIT-CMU,https://pypi.org/project/pillow/13.0.0/
+numerical,Dependency,pyparsing,3.3.4,MIT,https://pypi.org/project/pyparsing/3.3.4/
+numerical,Dependency,python-dateutil,4.0.0,BSD-3-Clause,https://pypi.org/project/python-dateutil/4.0.0/
+numerical,Direct,scipy,1.18.1,BSD 3-Clause with additional bundled-library notices,https://pypi.org/project/scipy/1.18.1/
+numerical,Dependency,tzdata,2026.6,Apache-2.0,https://pypi.org/project/tzdata/2026.6/
+office,Dependency,flatbuffers,26.12.11,Apache 2.0,https://pypi.org/project/flatbuffers/26.12.11/
+office,Direct,lxml,6.2.1,BSD-3-Clause,https://pypi.org/project/lxml/6.2.1/
+office,Dependency,networkx,3.7,BSD-3-Clause,https://pypi.org/project/networkx/3.7/
+office,Dependency,numpy,2.5.5,NumPy license expression in the distribution and notices for bundled libraries,https://pypi.org/project/numpy/2.5.5/
+office,Dependency,onnxruntime,1.32.0,MIT License,https://pypi.org/project/onnxruntime/1.32.0/
+office,Dependency,packaging,26.4,Apache-2.0 OR BSD-2-Clause,https://pypi.org/project/packaging/26.4/
+office,Direct,pillow,13.0.0,MIT-CMU,https://pypi.org/project/pillow/13.0.0/
+office,Dependency,protobuf,7.37.0,BSD-3-Clause,https://pypi.org/project/protobuf/7.37.0/
+office,Direct,psutil,7.2.2,BSD-3-Clause,https://pypi.org/project/psutil/7.2.2/
+office,Direct,pymupdf,2.2,GNU AGPL 3.0 or Artifex commercial license,https://pypi.org/project/pymupdf/2.2/
+office,Dependency,pymupdf4llm,2.2,Empty compatibility distribution for PyMuPDF,https://pypi.org/project/pymupdf4llm/2.2/
+office,Dependency,pymupdf_layout,2.2,Empty compatibility distribution for PyMuPDF,https://pypi.org/project/pymupdf-layout/2.2/
+office,Direct,python-pptx,1.0.2,MIT,https://pypi.org/project/python-pptx/1.0.2/
+office,Direct,pywin32,312,See component license files for COM and Windows extensions,https://pypi.org/project/pywin32/312/
+office,Dependency,PyYAML,6.0.4,MIT,https://pypi.org/project/PyYAML/6.0.4/
+office,Dependency,tabulate,0.10.0,MIT,https://pypi.org/project/tabulate/0.10.0/
+office,Dependency,typing_extensions,4.16.0,PSF-2.0,https://pypi.org/project/typing-extensions/4.16.0/
+office,Dependency,xlsxwriter,3.3.6,BSD-2-Clause,https://pypi.org/project/xlsxwriter/3.3.6/
