@@ -207,7 +207,7 @@ For a matching tree, use `Invoke-CableStudy --task run-step --step NAME --work $
 | cross-grid | Recompute the three policy comparisons for each tension and audit the fixed-weight lower bounds. Run after implementation. | cross_results |
 | coupling | Compare four rules on a common command and the same carrier pair after implementation. | coupling_results |
 | review-figures | Use the complete set of base and additional results to draw the additional quantitative figures. | run/figures |
-| method | Use the drawing interpreter to rebuild the editable overview from the complete reference pair. | run/figures/Figure_1 |
+| method | Build the solver diagnostic diagram from the complete reference pair. Use the article task for manuscript Figure 1. | run/figures/Figure_1 |
 | arrange | Read all source drawings, caption specifications and data. Validate each recorded source and data digest before assembling the final figures. | figures and figure_manifest.csv |
 
 ## Integrity, runtime and interpretation
@@ -406,7 +406,7 @@ The exports cover nine feasibility boundaries, 24 groups of corners, 54 conditio
 
 ## Plot assignment check
 
-The [solver plot ledger](checks/plot_links.csv) fixes the panel, plotted file, scientific input, row count and field order. The [value check](checks/figure_values.py) requires every association exactly once. Figure S45 needs both the threshold records and the nominal inertance. Projected tables use a multiset comparison so that a repeated row cannot use the same source occurrence twice. The relative serialization tolerance is 2e-13 with zero absolute tolerance. Plot files, scientific inputs and source metadata also carry content digests. The separate figure manifest checks the registered placement, native format, caption, PDF and EMF. For the manuscript layout, the [artwork workflow](README.md) reads the adjacent Figures directory. The article_data entries in [Drawing.json](Drawing.json) map 454 links to their panels, input paths and data fields. The check uses the tables emitted by each drawing program, including all six panels of Fig. S63. It compares numerical values under the same tolerance as the solver plots. The 83 quantitative metafiles are also checked for physical size and device coordinates.
+The [solver plot ledger](checks/plot_links.csv) fixes the panel, plotted file, scientific input, row count and field order. The [value check](checks/figure_values.py) requires every association exactly once. Figure S45 needs both the threshold records and the nominal inertance. Projected tables use a multiset comparison so that a repeated row cannot use the same source occurrence twice. The relative serialization tolerance is 2e-13 with zero absolute tolerance. Plot files, scientific inputs and source metadata also carry content digests. The separate figure manifest checks the registered placement, native format, caption, PDF and EMF. For the manuscript layout, the [artwork workflow](README.md) reads the adjacent Figures directory. The article_data entries in [Drawing.json](Drawing.json) map 462 links to their panels, input paths and data fields. The check uses the tables emitted by each drawing program, including all six panels of Fig. S63. It compares numerical values under the same tolerance as the solver plots. The 83 quantitative metafiles are also checked for physical size and device coordinates.
 
 ## Cross checks at common and separately selected carriers
 

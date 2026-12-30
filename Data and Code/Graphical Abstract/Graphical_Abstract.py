@@ -1,139 +1,65 @@
-"""Create the editable graphical abstract and its PDF with desktop Microsoft PowerPoint."""
-from pathlib import Path
-from importlib.util import spec_from_file_location, module_from_spec
-import sys
-sys.dont_write_bytecode = True
-import argparse
-import hashlib
-import gc
-from properties import finish
-import zipfile
-import time
-import pythoncom
-import win32com.client as com
-import psutil
-from lxml import etree as ET
-from objects import build_objects, NS
-from evidence import read_inputs, require, DATA
-from layout import draw_scene
-
-
-def sha(file):
-    return hashlib.sha256(file.read_bytes()).hexdigest()
-
-
-def state(deck):
-    shapes = deck.Slides.Item(1).Shapes
-    return dict(windows=deck.Windows.Count, slides=deck.Slides.Count,
-                points=[deck.PageSetup.SlideWidth, deck.PageSetup.SlideHeight],
-                shapes=shapes.Count, charts=sum(bool(f.HasChart) for f in shapes),
-                groups=sum(f.Type == 6 for f in shapes), read_only=bool(deck.ReadOnly))
-
-
-def inspect(file):
-    with zipfile.ZipFile(file) as z:
-        require(z.testzip() is None, 'Package CRC')
-        xml = ET.fromstring(z.read('ppt/slides/slide1.xml'))
-        for k in z.namelist():
-            if k.endswith('.rels'):
-                require(all(r.get('TargetMode') != 'External' for r in ET.fromstring(z.read(k))),
-                        'External resource in ' + k)
-        totals = {k: len(xml.xpath('//' + k, namespaces=dict(NS, p=
-                   'http://schemas.openxmlformats.org/presentationml/2006/main')))
-                  for k in ['p:sp', 'p:pic', 'p:grpSp', 'p:cxnSp', 'c:chart', 'm:oMath']}
-        require(totals['m:oMath'] == 1 and totals['c:chart'] == 2, 'Editable objects')
-        return totals
-
-
-def office_support():
-    source = DATA / 'plots' / 'office.py'
-    spec = spec_from_file_location('powerpoint_tools', source)
-    m = module_from_spec(spec)
-    spec.loader.exec_module(m)
-    return m
-
-
-def create(folder, review=None):
-    folder = Path(folder).resolve()
-    require(not folder.is_relative_to(DATA.parent.parent), 'Choose an output directory outside the article')
-    folder.mkdir(parents=True, exist_ok=False)
-    source = folder / 'Graphical_Abstract.pptx'
-    pdf = source.with_suffix('.pdf')
-    inputs = read_inputs()
-    build_objects(inputs, source)
-    info = dict(seed=sha(source))
-    start = time.time()
-    tools = office_support()
-    pythoncom.CoInitialize()
-    deck = app = None
-    try:
-        app, _ = tools.connect_office(com, source)
-        existing = [tools.norm(k.FullName) for k in app.Presentations]
-        require(tools.norm(source) not in existing, 'The output is already open')
-        deck = app.Presentations.Open(str(source), 0, 0, 0)
-        require(not deck.ReadOnly and tools.norm(deck.FullName) == tools.norm(source), 'Work copy')
-        require(deck.Windows.Count == 0 and deck.Slides.Count == 1, 'Slide window')
-        info.update(engine=app.Name, build=app.Build, release=app.Version, executable=app.Path,
-                    existing=len(existing), visible=bool(app.Visible), before=state(deck),
-                    pids=[k.pid for k in psutil.process_iter(['name'])
-                          if (k.info['name'] or '').lower() == 'powerpnt.exe'])
-        slide = deck.Slides.Item(1)
-        draw = draw_scene(slide, inputs)
-        info.update(illustrations=draw.groups, text=draw.boxes, after=state(deck))
-        require(not deck.Windows.Count and deck.Slides.Item(1).Shapes.Count > 9, 'Native artwork')
-        deck.Save()
-        require(deck.Saved, 'PowerPoint save')
-        info['saved'] = sha(source)
-        del slide, draw
-        deck.Close()
-        deck = None
-        if review:
-            (review / 'Saved by PowerPoint.pptx').write_bytes(source.read_bytes())
-        finish(source, inputs)
-        info['drawing'] = inspect(source)
-        info['pptx'] = sha(source)
-        app = None
-        gc.collect()
-        app, _, _, deck = tools.open_hidden_copy(com, tools.norm(source), True)
-        require(not deck.Windows.Count and deck.ReadOnly, 'Readback')
-        info.update(reopened=state(deck))
-        require(info['after']['shapes'] == info['reopened']['shapes'] and
-                info['reopened']['charts'] == 2 and info['reopened']['groups'] == len(info['illustrations']),
-                'Reopened shapes')
-        require(info['saved'] != info['seed'], 'No drawing saved')
-        deck.ExportAsFixedFormat(str(pdf), 2, 2, 0, 1, 1, 0, deck.PrintOptions.Ranges.Add(1, 1),
-                                 4, '', False, True, True, False, False)
-        if review:
-            deck.Slides.Item(1).Export(str(review / 'PowerPoint.png'), 'PNG', 2520, 1008)
-        require(info['pptx'] == sha(source), 'Read-only source')
-        import pymupdf as fitz
-        with fitz.open(pdf) as proof:
-            page = proof[0]
-            require(len(proof) == 1 and abs(page.rect.width/page.rect.height-2.5) < .0001, 'Canvas')
-            require(not page.get_image_info(), 'Bitmap on the PDF page')
-            require(all(obs['text'] in page.get_text() for obs in inputs['comparison']),
-                    'Printed tuning results')
-            for font in page.get_fonts():
-                require('TimesNewRoman' in font[3] or 'CambriaMath' in font[3], font[3])
-                require(len(proof.extract_font(font[0])[3]) > 0, 'Embedded typeface')
-        info.update(pdf=sha(pdf), elapsed=time.time()-start)
-    finally:
-        if deck is not None:
-            deck.Saved = -1
-            deck.Close()
-        deck = app = None
-        gc.collect()
-        pythoncom.CoUninitialize()
-    return info
-
-
-def main():
-    task = argparse.ArgumentParser(description='PowerPoint artwork for the cable path comparison')
-    task.add_argument('output', type=Path, help='New folder outside the article')
-    args = task.parse_args()
-    create(args.output)
-
-
-if __name__ == '__main__':
-    main()
-
+"""Build the editable graphical abstract from the supplied data and export its vector PDF."""
+from native import *
+from presentation import create,prepare
+from science import material
+def topology(sl):
+    with block(sl,'Parallel terminal','Spring, damper and inerter in parallel at the blade root.'):
+        add_terminal(sl)
+def bars(sl,o):
+    x=1195.; w=248.; lim=.165; b=x+w*.1/lim
+    t=203.;rh=85.
+    # Excel data order is bottom to top on a native horizontal category chart.
+    names=['Separate settings under errors, upper bound','Shared setting under errors, lower bound',' ','Exact shared setting, larger optimum','Exact shared setting, individual optima']
+    colors=[TEAL,ORANGE,WHITE,TEAL,ORANGE]
+    vs=o['plot_pct']
+    pts=[vs[3],vs[2],None,vs[1],vs[0]]
+    cd=CategoryChartData();cd.categories=names
+    cd.add_series('Peak gain excess in percent',pts,number_format='0.000000')
+    with block(sl,'Scale for the two comparisons','Both pairs start at zero. The dark dashed line marks an allowable excess of 0.1 percent.'):
+        for j,(ya,yb) in enumerate([(203,368),(471,616)]):
+            line(sl,'Zero excess '+str(j+1),(x,ya),(x,yb),'8FABB9',1.65,cap='flat')
+        for g in (0,1,3,4):
+            yy=t+(g+.5)*rh
+            line(sl,'Guide for excess '+str(g+1),(x,yy),(x+w,yy),'D6E3EB',1.35,cap='flat')
+    barchart=chart(sl,XL_CHART_TYPE.BAR_CLUSTERED,cd,'Excess relative to the selected optimum',(x,t,w,rh*5),(0.,lim))
+    barchart.plots[0].gap_width=144
+    barchart.plots[0].vary_by_categories=False
+    for p,c in zip(barchart.series[0].points,colors):
+        p.format.fill.solid();p.format.fill.fore_color.rgb=rgb(c)
+        p.format.line.fill.background()
+    with block(sl,'Limit on peak gain','The same relative limit applies to each comparison.'):
+        for i,(u,v) in enumerate([(197,372),(470,620)]):
+            line(sl,'Tolerance marker '+str(i+1),(b,u),(b,v),INK,2.8,'dash',cap='flat')
+        text(sl,'Allowed peak excess','0.1% limit',b,168,28.5,INK,True)
+    with block(sl,'Exact settings','For a common command selected before the path is known, the reference is either the respective minimum peak or the larger of the two.'):
+        text(sl,'Exact comparison','Exact shared tuning',976,168,31.5,INK,True,'left')
+        for j,(txt,val,clr) in enumerate([('Individual optima',o['comparison'][0]['text'],ORANGE),('Larger optimum',o['comparison'][1]['text'],TEAL)]):
+            y=t+(.5+j)*rh
+            text(sl,'Reference '+str(j+1),txt,975,y-1,28.5,INK,False,'left')
+            text(sl,'Minimax excess '+str(j+1),val,1553,y-1,36,clr,True)
+    with block(sl,'Implementation uncertainty','The reference is the larger nominal optimum. Stiffness and damping can each deviate independently by 0.1 percent.'):
+        text(sl,'Independent error condition','Independent stiffness and damping errors',976,402,31.4,INK,True,'left')
+        formula(sl,'Coefficient error bounds',['±0.1%'],1018,442,26.5,110,DIM)
+        text(sl,'Independent limits','each',1068,442,27.5,DIM,False,'left')
+        orb(sl,'Common cap separator',1146,444,3.0,3.0,STEEL)
+        text(sl,'Reference under errors','Larger optimum as reference',1168,442,27.5,DIM,False,'left')
+        for j,txt in enumerate(['Shared setting','Separate settings']):
+            text(sl,'Policy '+str(j+1),txt,975,t+rh*(3.5+j)-1,28.5,INK,False,'left')
+    for j,(msg,col) in enumerate([('≥0.1056%',ORANGE),('≤0.08182%',TEAL)]):
+        formula(sl,'Bound for '+('sharing' if not j else 'path-specific tuning'),[msg],1553,t+rh*(3.5+j)-1,30.5,193,col,bold=True)
+    text(sl,'Design consequence','Path identification restores feasibility',1306,680,35,TEAL,True)
+def render(sl,o):
+    from sources import sources
+    sources(sl)
+    create(sl,o)
+    with block(sl,'Rotation objective'):
+        text(sl,'Dynamic comparison','Inerter tuning in rotation',1399,47,42,INK,True)
+        text(sl,'Objective','Minimax excess in peak edgewise tip gain',1399,97,28.3,DIM)
+    topology(sl)
+    line(sl,'Separation of tests from choices',(949,128),(949,697),HAIR,1.4)
+    bars(sl,o)
+if __name__=='__main__':
+    from sources import tidy
+    if len(sys.argv)!=2:
+        raise ValueError('Supply an output directory')
+    prepare(sys.argv[1],render,tidy)

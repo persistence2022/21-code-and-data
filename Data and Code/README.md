@@ -2,7 +2,7 @@
 
 This directory holds the structural inputs, solver, computed responses and figure programs. The main entry point is [run_all.py](run_all.py). Keep this directory next to Figures, Tables and References. [Files.csv](Files.csv) contains the relative paths, byte counts and SHA-256 digests for these four directories except the inventory itself. Extract the complete directory tree before running the programs. Preserve UTF-8 text and CSV line endings.
 
-[Captions.csv](Captions.csv) links each figure and table to the corresponding English caption and file location. Subscripts and superscripts in the text export use underscores and carets. Use the Word equations for the typeset notation. The editable diagrams are in the numbered figure folders. [Index.csv](../Figures/Sources/Index.csv) lists the source files for the quantitative plots and the scripts they import. Run those scripts through this directory so their input paths resolve relative to the data.
+[Captions.csv](Captions.csv) links each figure and table to the corresponding English caption and file location. Subscripts and superscripts in the text export use underscores and carets. Use the Word equations for the typeset notation. The editable diagrams are in the numbered figure folders. Each Sources directory contains an Index.csv file listing the source files for the quantitative plots and the scripts they import. Run those scripts through this directory so their input paths resolve relative to the data.
 
 ## Choose the calculation
 
@@ -11,7 +11,7 @@ This directory holds the structural inputs, solver, computed responses and figur
 | Recreate the [graphical abstract](Graphical%20Abstract/README.md) | `graphical-abstract` | Draw the editable slide and export the vector PDF with desktop Microsoft PowerPoint |
 | Check the supplied evidence | `evidence` | File digests, 53 supplementary numerical checks and the geometry and coordinates in Fig. 1 |
 | Check the numerical conclusions | `audit` | Recompute bounds, record identities, equation checks, channel selections and decision tables using the supplied responses |
-| Recreate the manuscript artwork | `artwork` | Reconstruct 83 quantitative figures and 24 tables, retain five editable PowerPoint illustrations and check 454 data links |
+| Recreate the manuscript artwork | `artwork` | Reconstruct 83 quantitative figures and 24 tables, retain five editable PowerPoint illustrations and check 462 data links |
 | Select one group of displays | `article` or `supplement` | Main text or Supplementary Information, respectively |
 | Recalculate the periodic gravity comparison | `gravity` | Reduced test followed by all 108 records including the 90 distinct solutions in Fig. S39 |
 | Compare execution environments | `environment` | Match executable, package and font identities in [environment.csv](environment.csv) |

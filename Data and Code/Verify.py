@@ -62,12 +62,22 @@ def audit():
         if f.stat().st_size != int(r['Bytes']) or value != r['SHA256']:
             raise IOError(f)
     map_rows = read('numerical/Figure_map')
-    masters = base.parent / 'Figures' / 'Sources'
-    with (masters / 'Index.csv').open(encoding='utf-8-sig', newline='') as fp:
-        items = list(csv.DictReader(fp, strict=True))
-    paths = {i['Path'] for i in items}
-    if len(items) != len(paths) or paths != {f.relative_to(masters).as_posix() for f in masters.rglob('*.py')}:
-        raise ValueError('Figure source inventory')
+    figures = base.parent / 'Figures'
+    roots = [figures / 'Sources']
+    if (figures / 'Main_Manuscript').is_dir():
+        roots = [figures / part / 'Sources' for part in ('Main_Manuscript', 'Supplementary_Information')]
+    items = []
+    origin = {}
+    for masters in roots:
+        with (masters / 'Index.csv').open(encoding='utf-8-sig', newline='') as fp:
+            batch = list(csv.DictReader(fp, strict=True))
+        paths = {i['Path'] for i in batch}
+        if len(batch) != len(paths) or paths != {f.relative_to(masters).as_posix() for f in masters.rglob('*.py')}:
+            raise ValueError('Figure source inventory')
+        if set(origin).intersection(paths):
+            raise ValueError('Duplicate source paths')
+        origin.update({k: masters for k in paths})
+        items.extend(batch)
     if len({r['paper_id'] for r in map_rows}) != len(map_rows) or len(map_rows) != 88:
         raise ValueError('Figure identifiers')
     linked = {(r['paper_id'], r['program_or_slide']) for r in map_rows if r['program_or_slide'].endswith('.py')}
@@ -76,6 +86,7 @@ def audit():
         raise ValueError('Figure mapping')
     for i in items:
         source = (base / i['Path']).resolve(strict=True)
+        masters = origin[i['Path']]
         copy = (masters / i['Path']).resolve(strict=True)
         if not source.is_relative_to(base) or not copy.is_relative_to(masters):
             raise ValueError('Relative source paths')

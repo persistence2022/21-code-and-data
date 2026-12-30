@@ -11,6 +11,8 @@ from Vector_check import compare,rawhash,preserve_spacing
 base=Path(__file__).resolve().parent
 source=base/'numerical'
 art=base.parent/'Figures'
+if (art/'Supplementary_Information').is_dir():
+    art=art/'Supplementary_Information'
 rules=json.loads((base/'Drawing.json').read_text(encoding='utf-8'))
 
 def check(condition,label):

@@ -1,5 +1,5 @@
 ﻿paper_id,plot_id,location,section,program_or_slide,native_source,source_links,subject,first_topic,panels,task,source_path,data
-1,1,Main,1,../Figures/Figure_1/Figure_1.pptx,Figure_1.pptx,2,From stationary tests to device sizing,1,abc,article,Figures/Figure_1/Figure_1.pptx,Figure_1/
+1,1,Main,1,../Figures/Figure_1/Figure_1.pptx,Figure_1.pptx,10,From stationary tests to inerter tuning and device sizing,1,abcdef,article,Figures/Figure_1/Figure_1.pptx,Figure_1/
 2,2,Main,2.1,../Figures/Figure_2/Figure_2.pptx,Figure_2.pptx,0,"Rotor motion, cable attachment and tip loading",2.1,abcd,article,Figures/Figure_2/Figure_2.pptx,../Figures/Figure_2/Figure_2.pptx
 3,15,Main,2.2,../Figures/Figure_3/Figure_3.pptx,Figure_3.pptx,1,Force transmission and stationary tests on the 61.5 m blade,2.2,abcd,article,Figures/Figure_3/Figure_3.pptx,Article/Section_2/Figures and Table/Figure_3/data/
 4,6,Main,2.3,Article/Section_2/Data and Code/Figure_4.py,Figure_4.svg,3,Static flexibility of the 5 MW blade at equal first-mode coupling,2.3,abcd,article,Figures/Figure_4/Figure_4.svg,Article/Section_2/Figures and Table/Figure_4/data/

@@ -1,23 +1,16 @@
-# Figure 1 data
+# Figure 1
 
-The editable drawing is in `Figures/Figure_1/Figure_1.pptx`. The PDF and EMF use the same slide. Word embeds the SVG at the aspect ratio of the complete slide.
+The native source is Figure_1.pptx in the numbered Figure_1 directory. In the full figure collection this directory is inside Main_Manuscript. Use the slide as a single drawing and keep the embedded workbook with it. Open the chart data to inspect the response curves and the worksheets for the rotor, offsets, time comparison and tuning coordinates.
 
-## Panel a
+Run the following from Data and Code with Python and assertions enabled.
 
-The three rows show collective, lower travelling and upper travelling harmonic loads. Phase angles in blade order are (0, 0, 0), (0, 120, −120) and (0, −120, 120) degrees. Arrows show phase. The combined force norm is 1 N.
+    python -B Figure_1/check_figure.py
 
-## Panel b
+The comparison reads the actual PowerPoint drawing, chart data and embedded workbook. The panel links in Drawing.json identify each copy in this folder and its computational source. Run the artwork task to compare every copy byte for byte against those sources and the slide against the supplied master.
 
-`geometry.csv` contains eight stations for each path. Profiles 0 and 1 denote P and Q. Station numbers run from 0 at the root to 7 at the tip. The four interior stations 2 through 5 differ between paths. Each path has seven straight segments. The two terminal segments coincide.
-
-The columns `x_m`, `e_m` and `chord_m` give span position, offset and chord in metres. The span fraction is `eta`. The components `fx` and `fy` and the magnitude `resultant` are forces divided by tension. The moment per unit tension `M_m` and the projected arms `arm_left_m` and `arm_right_m` have units of metres. The drawing enlarges the transverse coordinate. The reflection amplitude is half the Euclidean distance between the two vectors of offsets.
-
-## Panel c
-
-`optimum.csv` gives three markers for a pair with a reflection amplitude of 1.20 m and zero pretension. The columns `k_kNm` and `d_kNsm` give spring stiffness in kN/m and viscous damping in kN s/m. The two individual optima have owner codes 0 and 1. Their lower and upper bounds refer to peak tip displacement per unit force in μm/N. Owner 2 denotes the common setting that minimizes the larger of the two ratios of peak gain to the corresponding individual optimum. Its bounds are dimensionless. Subtract one before converting this ratio to percentage excess.
-
-The square in the diagram illustrates tuning relative to the individual optima. A single cap based on the larger of those optima defines a different design problem. The decision bounds for the two criteria are reported in Section 6. The figure uses the settings of the matched pair in Section 4.
-
-## Checking the drawing
-
-Keep the folder structure and run `python check_figure.py` from this directory. Only the Python standard library is required. The check reads the native slide without starting PowerPoint. It tests 9 phase arrows, 16 station records, the cable polylines and 3 tuning markers. It also computes the segment lengths and forces and moments per unit tension from the station coordinates. The position tolerance is 0.002 pt. The tolerance for each numerical match is 1e-12 in the stated units. A change to a shape name, a coordinate transform or a data value can trigger a check failure. This comparison checks the drawing against the supplied numerical results. It does not solve the rotor equations.
+* In (a) the three tip forces have a combined norm of one newton. The arrow directions depict phases in blade order. The chord distribution also sets the planform in (b).
+* In (b) eight stations define seven segments on each path. The two profiles use opposite reflections. The physical coordinates and stationary readings are in geometry.csv and static.csv. The transverse scale is enlarged.
+* In (c) all three elements connect the same cable port and support. The topology comes from the model.
+* In (d) open markers compare 36 symmetric first-mode cases in cycle_checks.csv. The three stiffness and damping markers use the refined anchor search in optimum.csv. The harmonic coupling sketch shows adjacent frequency orders.
+* In (e) the regions show the existence of a common tuning for a prescribed loss cap. Their areas and shapes are schematic. Use peak_bounds.csv, command_error.csv and separate_settings.csv at zero pretension and 1.20 m reflection amplitude. The cap is 0.1 percent above the larger of the two optimal gains. The two tuning errors range independently from minus 0.1 to plus 0.1 percent.
+* In (f) select n576_H8_T500, retain and receiver 0. At each carrier take the largest response over the nine speed and loading combinations. Normalize each quantity by its own full-band peak on path P. The graph shows 57 carriers from 6.2 to 7.6 rad/s. Use envelopes.csv for the refined maxima. The design calculation uses the entire band from 5 to 9 rad/s and both paths. Elastic force and travel have separate maxima.

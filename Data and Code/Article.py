@@ -4,6 +4,8 @@ from Vector_check import compare,rawhash,preserve_spacing
 
 ROOT=Path(__file__).resolve().parent
 ART=ROOT.parent/'Figures'
+if (ART/'Main_Manuscript').is_dir():
+    ART=ART/'Main_Manuscript'
 
 def run(script,*args,env):
     subprocess.run([sys.executable,'-B','-X','utf8',str(script),*map(str,args)],check=True,env=env,cwd=script.parent)

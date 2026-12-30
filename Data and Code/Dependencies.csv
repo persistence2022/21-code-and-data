@@ -30,4 +30,4 @@ office,Direct,pywin32,312,See component license files for COM and Windows extens
 office,Dependency,PyYAML,6.0.4,MIT,https://pypi.org/project/PyYAML/6.0.4/
 office,Dependency,tabulate,0.10.0,MIT,https://pypi.org/project/tabulate/0.10.0/
 office,Dependency,typing_extensions,4.16.0,PSF-2.0,https://pypi.org/project/typing-extensions/4.16.0/
-office,Dependency,xlsxwriter,3.3.6,BSD-2-Clause,https://pypi.org/project/xlsxwriter/3.3.6/
+office,Direct,xlsxwriter,3.3.6,BSD-2-Clause,https://pypi.org/project/xlsxwriter/3.3.6/

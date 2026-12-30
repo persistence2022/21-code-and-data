@@ -174,7 +174,8 @@ def publication(root):
         for ext in ('.svg','.pdf','.emf')+(('.pptx',)if label in native else ()):
             file=target/(name+ext)
             need(file.resolve(strict=True).is_relative_to(root),'Unexpected drawing path')
-            compare(archive/name/file.name,file)
+            group=archive/('Supplementary_Information' if sub else 'Main_Manuscript')
+            compare((group if group.is_dir() else archive)/name/file.name,file)
         need(len(plate)==int(item['source_links']),'Input count',label)
         if label in native:
             for entry in plate:
@@ -239,7 +240,7 @@ def publication(root):
                     largest=max(largest,error)
             links+=1
         need(not plan,'Incomplete plot links',label)
-    need((links,len(seen),rows,fields,docs)==(454,446,140431,2141144,83),'Manuscript data coverage')
+    need((links,len(seen),rows,fields,docs)==(462,446,140431,2141144,83),'Manuscript data coverage')
     print('Manuscript figures',len(records),'quantitative mappings',docs,'data links',links,'distinct plot tables',len(seen))
     print('Selected rows',rows,'cells',fields,'largest relative deviation',largest)
 
