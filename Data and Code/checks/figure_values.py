@@ -154,8 +154,8 @@ def publication(root):
     traces=scheme['article_data']
     outputs=dict(scheme['outputs'])
     native={'1','2','3','S8','S38'}
-    expected={str(i)for i in range(1,21)}|{'S'+str(i)for i in range(1,73)}
-    need(len(records)==92 and {r['paper_id']for r in records}==set(traces)==expected,'Article order')
+    expected={str(i)for i in range(1,21)}|{'S'+str(i)for i in range(1,76)}
+    need(len(records)==95 and {r['paper_id']for r in records}==set(traces)==expected,'Article order')
     need((root/'article/Main/Figures').is_dir() and (root/'supplement/Supplement/Figures').is_dir(),
          'Supply the complete output root created by the artwork task')
     links=0
@@ -240,7 +240,7 @@ def publication(root):
                     largest=max(largest,error)
             links+=1
         need(not plan,'Incomplete plot links',label)
-    need((links,len(seen),rows,fields,docs)==(477,461,143269,2206894,87),'Manuscript data coverage')
+    need((links,len(seen),rows,fields,docs)==(489,473,151948,2362642,90),'Manuscript data coverage')
     print('Manuscript figures',len(records),'quantitative mappings',docs,'data links',links,'distinct plot tables',len(seen))
     print('Selected rows',rows,'cells',fields,'largest relative deviation',largest)
 

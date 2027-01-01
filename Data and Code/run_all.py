@@ -73,11 +73,11 @@ def main():
     if sys.flags.optimize:
         raise ValueError('Leave assertions enabled')
     p=argparse.ArgumentParser(description='Public entry for the cable path and tuning study.')
-    p.add_argument('--task',default='audit',choices=['compare-design','mechanisms','periodic-response','precision','concentration','frontier','operating','graphical-abstract','evidence','artwork','gravity','article','supplement','audit','environment','modules','smoke',
+    p.add_argument('--task',default='audit',choices=['damping-audit','damping-transfer','speed-coverage','speed-audit','information','policy-transfer','policy-controls','distance','information-audit','information-figure','compare-information','compare-design','mechanisms','periodic-response','precision','concentration','frontier','operating','graphical-abstract','evidence','artwork','gravity','article','supplement','audit','environment','modules','smoke',
         'solve','controls','compare','rebuild','tower','tables','figures','plot-values','arithmetic','run-step','demand','spectral','carrier','endpoints','blades','channels','allowance','curvature','calibration','sensitivity'])
     p.add_argument('--work',type=Path)
     p.add_argument('--caps',type=Path,help='Directory with the outputs of the concentration task')
-    p.add_argument('--inputs',type=Path,help='Directory with the outputs of the operating task')
+    p.add_argument('--inputs',type=Path,help='Directory containing upstream results for the requested task')
     p.add_argument('--matlab',default=os.getenv('MATLAB_EXE','matlab'))
     p.add_argument('--office-python',default=os.getenv('OFFICE_PYTHON',''))
     p.add_argument('--workers',type=int,default=4)
@@ -98,8 +98,66 @@ def main():
     w=None if a.work is None else a.work.resolve()
     if w is not None and (w.is_relative_to(HERE.parent) or HERE.parent.is_relative_to(w)):
         p.error('Choose an isolated work directory away from the supplied data')
+    if task in ('damping-transfer','damping-audit'):
+        area=HERE/'design'
+        if task=='damping-audit':
+            call(area/'damping_check.py',w or area/'independent')
+            return
+        if w is None or (w.exists() and any(w.iterdir())):p.error('Choose a new or empty work directory')
+        w.mkdir(parents=True,exist_ok=True)
+        call(area/'reading_reassembly.py',w/'reassembly')
+        dest=w/'calibrated'
+        dest.mkdir()
+        os.environ['ROTOR_JOBS']=str(a.workers)
+        call(area/'damping_transfer.py',area/'results',working_dir=dest)
+        call(area/'damping_check.py',w)
+        return
+    if task in ('speed-coverage','speed-audit','information','policy-transfer','policy-controls','distance','information-audit','information-figure','compare-information'):
+        area=HERE/'design'
+        if task=='compare-information':
+            if not w or not w.is_dir():p.error('Supply a completed information run')
+            call(area/'compare.py',w,'information')
+            return
+        if task=='speed-audit':
+            call(area/'speed_check.py',w or area/'results')
+            return
+        if task=='information-audit':
+            call(area/'policy_check.py',w or area/'results')
+            call(area/'distance_check.py',w or area/'results')
+            return
+        if task=='information-figure':
+            results=(a.inputs or area/'results').resolve()
+            charts={'information':('policy_ends','policy_boxes'),
+                    'policy-controls':('control_slopes',),
+                    'policy-transfer':('transfer_boxes',),
+                    'distance':('distance_channels','distance_interior','distance_information','distance_outcomes'),
+                    'speed-coverage':('speed_channels','speed_vertices')}
+            missing=[name+'.csv ('+step+')' for step,names in charts.items() for name in names if not (results/(name+'.csv')).is_file()]
+            if missing:
+                p.error('Missing plot inputs. Collect outputs from the listed tasks in one directory. '+', '.join(missing))
+        if w is None or (w.exists() and any(w.iterdir())):p.error('Choose a new or empty work directory')
+        w.mkdir(parents=True,exist_ok=True)
+        os.environ['ROTOR_JOBS']=str(a.workers)
+        if task=='information-figure':
+            call(area/'policy_plot.py',results,w,working_dir=w)
+            return
+        if task=='speed-coverage':
+            rows=(a.inputs or area/'results').resolve(strict=True)
+            call(area/'speed_coverage.py',rows,working_dir=w)
+            return
+        if task=='distance':
+            rows=(a.inputs or area/'results').resolve(strict=True)
+            call(area/'separation.py',rows,working_dir=w)
+            return
+        if task.startswith('policy-'):
+            rows=(a.inputs or area/'results').resolve(strict=True)
+            if not (rows/'policy_ends.csv').is_file():p.error('Provide information outputs')
+            call(area/'receiving.py',rows,*(['--transfer']if task=='policy-transfer'else []),working_dir=w)
+            if task=='policy-controls':call(area/'peak_derivative.py',rows,working_dir=w)
+        else:call(area/'information.py',working_dir=w)
+        return
     if task=='compare-design':
-        if w is None or not w.is_dir():p.error('Provide the parent folder of the six numerical tasks')
+        if w is None or not w.is_dir():p.error('Provide the parent folder of the eleven numerical tasks')
         verify_archive()
         call(HERE/'design'/'compare.py',w)
         return
@@ -328,6 +386,12 @@ def main():
     if task=='run-step':
         if not a.step or a.step in ('rebuild','compare','audit'):
             p.error('Specify one numerical step')
+        if a.step=='windows':
+            inputs={'margins':('decision_checks/limits.csv','decision_checks/sources.csv'),
+                    'family':('family_results/amplitude.csv','family_results/focus/focus.csv')}
+            needed=[branch for branch,paths in inputs.items() if not all((w/path).is_file() for path in paths)]
+            if needed:
+                p.error('The windows calculation requires these steps in the same work directory. Run '+', '.join('--step '+s for s in needed)+' first.')
         numerical(a.step)
     if task=='plot-values':
         if a.artwork is None:p.error('Supply --artwork for plot-values')

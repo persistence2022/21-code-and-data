@@ -59,7 +59,15 @@ def bounds():
         require(target == Decimal('0.1') and low <= high, 'Tolerance')
         require((low > float(target) if not j else high < float(target)), 'Decision')
         require(record['classification'] == ('excluded' if not j else 'feasible'), key)
-        bound = Decimal(summary[key + ('_high_pct' if j else '_low_pct')])
+        paired = one(table(DATA.parent / 'operating' / 'results' / 'targets.csv'),
+                     external=0, objective='common' if j else 'relative')
+        lo = (Decimal(paired['lower']) - 1) * 100
+        hi = (Decimal(paired['upper']) - 1) * 100
+        require(float(lo) <= high and float(hi) >= low, 'Shared tuning intervals')
+        require(int(paired['leaves']) > 0 and float(paired['area']) == 260000., 'Command domain')
+        require((lo > target if not j else hi < target) and lo <= hi, 'Full band bounds')
+        low, high = float(lo), float(hi)
+        bound = hi if j else lo
         shown = bound.quantize(Decimal('0.0001'), rounding=ROUND_CEILING if j else ROUND_FLOOR)
         require((float(shown) >= high if j else float(shown) <= low), 'Outward rounding')
         output.append(dict(low=low, high=high, value=float(bound),

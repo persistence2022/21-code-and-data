@@ -1973,7 +1973,7 @@
     ""
    ]
   ],
-  "note": "T, C and B denote tip, cable and base loads. Size counts directions per blade. CC denotes cable self-compliance and TC the tip and cable cross entry. Static and moment errors are maxima over 33 path and speed combinations, normalized by the geometric mean of the corresponding full diagonal entries. Gain error is the maximum absolute relative difference over 88 periodic responses at matched carriers. Lower counts the distinct combinations, out of 80, for which the enriched basis gives a smaller error than a purely modal basis of equal size. Blank cells denote reference or unpaired bases. All comparisons use three layers per side in multiblade coordinates.",
+  "note": "T, C and B denote tip force, cable tension and base acceleration. Size counts directions per blade. CC denotes cable self-compliance and TC the tip and cable cross entry. Static and moment errors are maxima over 33 path and speed combinations, normalized by the geometric mean of the corresponding full diagonal entries. Gain error is the maximum absolute relative difference over 88 periodic responses at matched carriers. Lower counts the distinct combinations, out of 80, for which the enriched basis gives a smaller error than a purely modal basis of equal size. Blank cells denote reference or unpaired bases. All comparisons use three layers per side in multiblade coordinates.",
   "right": 2,
   "origins": [
    [

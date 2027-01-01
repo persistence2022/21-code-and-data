@@ -32,7 +32,7 @@ def bars(sl,o):
             line(sl,'Tolerance marker '+str(i+1),(b,u),(b,v),INK,2.8,'dash',cap='flat')
         text(sl,'Allowed peak excess','0.1% limit',b,168,28.5,INK,True)
     with block(sl,'Exact settings','For a common command selected before the path is known, the reference is either the respective minimum peak or the larger of the two.'):
-        text(sl,'Exact comparison','Exact shared tuning',976,168,31.5,INK,True,'left')
+        text(sl,'Exact comparison','Shared, no errors',976,168,31.5,INK,True,'left')
         for j,(txt,val,clr) in enumerate([('Individual optima',o['comparison'][0]['text'],ORANGE),('Larger optimum',o['comparison'][1]['text'],TEAL)]):
             y=t+(.5+j)*rh
             text(sl,'Reference '+str(j+1),txt,975,y-1,28.5,INK,False,'left')

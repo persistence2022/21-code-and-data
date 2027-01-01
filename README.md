@@ -1,6 +1,6 @@
 # Cable path identifiability and the transfer of inerter tuning in rotating wind turbine blades
 
-This repository contains the inputs, numerical results, analysis programs and artwork for the study. The calculations test whether one inerter setting controls the edgewise response for two cable paths that give the same stationary readings. They also resolve the effects of hub reactions, joint errors in the terminal parameters and coherent blade loads on the design.
+This repository contains the inputs, numerical results, analysis programs and artwork for the study. The calculations test whether one inerter setting controls the edgewise response for two cable paths that give the same stationary readings. They also resolve the effects of hub reactions, joint errors in the terminal parameters and coherent blade loads on the design. For a fixed range of true inertance errors, the calculations compare the value of identifying the cable path, measuring inertance and using both measurements.
 
 ## Start here
 
@@ -33,7 +33,8 @@ The first command checks the supplementary evidence and the geometry of Fig. 1. 
 
 The results are deterministic model evaluations. [Frontier settings](Data%20and%20Code/design/results/frontier_display.csv) distinguish numerical command precision from physical error tolerances. The [load cases](Data%20and%20Code/operating/results/allocation.csv) share a common norm of the tip force amplitudes. See [amplitude bounds](Data%20and%20Code/design/results/concentration.csv) for the intermediate cases.
 
+The [measurement bounds](Data%20and%20Code/design/results/distance_information.csv) use a fixed range of true inertance deviations. The [commands](Data%20and%20Code/design/results/policy_ends.csv) give the endpoints of each interpolation rule. The [recalibrated bounds](Data%20and%20Code/design/independent/calibrated/distance_outcomes.csv) use the optimum under the same damping calibration as the evaluated response. See [Operating conditions](Data%20and%20Code/Operating.md) for the definitions of the bounds and the comparisons at additional speeds.
+
 The [input limits](Data%20and%20Code/allowance/limits.csv) distinguish agreement on the binding constraint from agreement on the admissible excitation. For the rows labelled `freq`, use `same_limit` for the former and `verdict` for the latter.
 
 The [file inventory](Data%20and%20Code/Files.csv) records paths, byte counts and SHA-256 digests for the four directories, excluding the inventory itself. Third-party software requirements and notices are in the environment guide.
-

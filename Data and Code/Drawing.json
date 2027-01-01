@@ -536,6 +536,10 @@
     [
       "design/operating_tables.py",
       "!decision_table"
+    ],
+    [
+      "design/policy_plot.py",
+      "!choices"
     ]
   ],
   "outputs": [
@@ -818,6 +822,18 @@
     [
       "Figure_S72",
       "operating/Figure_S72"
+    ],
+    [
+      "Figure_S73",
+      "choices/Figure_S73"
+    ],
+    [
+      "Figure_S74",
+      "choices/Figure_S74"
+    ],
+    [
+      "Figure_S75",
+      "choices/Figure_S75"
     ]
   ],
   "article_data": {
@@ -12695,6 +12711,311 @@
           "free_from_equal_pct_hi"
         ],
         "source": "operating/results/allocation.csv"
+      }
+    ],
+    "S73": [
+      {
+        "panels": "a",
+        "name": "policy_ends.csv",
+        "input": "design/results/policy_ends.csv",
+        "rows": 57,
+        "columns": [
+          "b",
+          "policy",
+          "path",
+          "c",
+          "proposal_k",
+          "proposal_d",
+          "k",
+          "d",
+          "indicator",
+          "omega1",
+          "omega2"
+        ],
+        "source": "design/results/policy_ends.csv"
+      },
+      {
+        "panels": "bc",
+        "name": "distance_channels.csv",
+        "input": "design/results/distance_channels.csv",
+        "rows": 1332,
+        "columns": [
+          "family",
+          "policy",
+          "b",
+          "path",
+          "n",
+          "Omega",
+          "sector",
+          "c",
+          "residual_ppm",
+          "dk",
+          "dd",
+          "omega",
+          "lower",
+          "nominal_upper",
+          "tight_upper",
+          "uniform_ratio",
+          "weighted_ratio",
+          "min_margin",
+          "uniform",
+          "weighted",
+          "reference"
+        ],
+        "source": "design/results/distance_channels.csv"
+      },
+      {
+        "panels": "c",
+        "name": "distance_interior.csv",
+        "input": "design/results/distance_interior.csv",
+        "rows": 100,
+        "columns": [
+          "family",
+          "policy",
+          "b",
+          "path",
+          "n",
+          "Omega",
+          "sector",
+          "carrier",
+          "c",
+          "residual_ppm",
+          "dk",
+          "dd",
+          "active",
+          "peak",
+          "weighted_upper",
+          "variance",
+          "error",
+          "residual",
+          "parameter_mismatch",
+          "error_bound",
+          "fraction",
+          "lead_gap"
+        ],
+        "source": "design/results/distance_interior.csv"
+      },
+      {
+        "panels": "d",
+        "name": "control_slopes.csv",
+        "input": "design/results/control_slopes.csv",
+        "rows": 20,
+        "columns": [
+          "policy",
+          "b",
+          "c",
+          "collective_share",
+          "gradient_residual",
+          "equal_error_ppm",
+          "sensitivity",
+          "slope",
+          "rebalanced",
+          "error"
+        ],
+        "source": "design/results/control_slopes.csv"
+      }
+    ],
+    "S74": [
+      {
+        "panels": "ab",
+        "name": "distance_information.csv",
+        "input": "design/results/distance_information.csv",
+        "rows": 34,
+        "columns": [
+          "grids",
+          "policy",
+          "b",
+          "lower_ppm",
+          "upper_ppm",
+          "margin_lo",
+          "margin_hi",
+          "pass_accuracy",
+          "fail_accuracy"
+        ],
+        "source": "design/results/distance_information.csv"
+      },
+      {
+        "panels": "d",
+        "name": "distance_outcomes.csv",
+        "input": "design/results/distance_outcomes.csv",
+        "rows": 37,
+        "columns": [
+          "family",
+          "policy",
+          "b",
+          "lower_at_policy",
+          "upper_ppm",
+          "uniform_upper",
+          "retained_channels",
+          "simple",
+          "weighted",
+          "weakest",
+          "n",
+          "path",
+          "Omega",
+          "sector"
+        ],
+        "source": "design/results/distance_outcomes.csv"
+      },
+      {
+        "panels": "c",
+        "name": "policy_boxes.csv",
+        "input": "design/results/policy_boxes.csv",
+        "rows": 80,
+        "columns": [
+          "b",
+          "policy",
+          "n",
+          "H",
+          "path",
+          "km",
+          "dmn",
+          "kp",
+          "dpl",
+          "dk_max",
+          "dd_max",
+          "dm_max",
+          "ref_lo",
+          "ref_hi",
+          "gain_lower",
+          "gain_upper",
+          "lower_at_policy",
+          "upper_ppm",
+          "sector",
+          "Omega",
+          "dominant",
+          "c",
+          "carrier"
+        ],
+        "source": "design/results/policy_boxes.csv"
+      },
+      {
+        "panels": "c",
+        "name": "transfer_boxes.csv",
+        "input": "design/results/transfer_boxes.csv",
+        "rows": 56,
+        "columns": [
+          "b",
+          "policy",
+          "n",
+          "H",
+          "path",
+          "km",
+          "dmn",
+          "kp",
+          "dpl",
+          "dk_max",
+          "dd_max",
+          "dm_max",
+          "ref_lo",
+          "ref_hi",
+          "gain_lower",
+          "gain_upper",
+          "lower_at_policy",
+          "upper_ppm",
+          "sector",
+          "Omega",
+          "dominant",
+          "c",
+          "carrier"
+        ],
+        "source": "design/results/transfer_boxes.csv"
+      }
+    ],
+    "S75": [
+      {
+        "panels": "ac",
+        "name": "speed_channels.csv",
+        "input": "design/results/speed_channels.csv",
+        "rows": 760,
+        "columns": [
+          "n",
+          "H",
+          "Omega",
+          "path",
+          "sector",
+          "mode",
+          "k0",
+          "d0",
+          "dk",
+          "dd",
+          "mhalf",
+          "ref_lo",
+          "ref_hi",
+          "remainder",
+          "lower",
+          "upper",
+          "excess_hi",
+          "slabs",
+          "direct",
+          "residual",
+          "omega"
+        ],
+        "source": "design/results/speed_channels.csv"
+      },
+      {
+        "panels": "b",
+        "name": "speed_vertices.csv",
+        "input": "design/results/speed_vertices.csv",
+        "rows": 6112,
+        "columns": [
+          "n",
+          "H",
+          "Omega",
+          "path",
+          "sector",
+          "mode",
+          "c",
+          "residual_ppm",
+          "sk",
+          "sd",
+          "dm",
+          "k",
+          "d",
+          "low",
+          "high",
+          "segments",
+          "omega"
+        ],
+        "source": "design/results/speed_vertices.csv"
+      },
+      {
+        "panels": "b",
+        "name": "policy_ends.csv",
+        "input": "design/results/policy_ends.csv",
+        "rows": 57,
+        "columns": [
+          "b",
+          "policy",
+          "path",
+          "c",
+          "proposal_k",
+          "proposal_d",
+          "k",
+          "d",
+          "indicator",
+          "omega1",
+          "omega2"
+        ],
+        "source": "design/results/policy_ends.csv"
+      },
+      {
+        "panels": "d",
+        "name": "distance_information.csv",
+        "input": "design/results/distance_information.csv",
+        "rows": 34,
+        "columns": [
+          "grids",
+          "policy",
+          "b",
+          "lower_ppm",
+          "upper_ppm",
+          "margin_lo",
+          "margin_hi",
+          "pass_accuracy",
+          "fail_accuracy"
+        ],
+        "source": "design/results/distance_information.csv"
       }
     ]
   }

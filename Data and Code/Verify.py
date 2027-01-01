@@ -78,11 +78,11 @@ def audit():
             raise ValueError('Duplicate source paths')
         origin.update({k: masters for k in paths})
         items.extend(batch)
-    if len({r['paper_id'] for r in map_rows}) != len(map_rows) or len(map_rows) != 92:
+    if len({r['paper_id'] for r in map_rows}) != len(map_rows) or len(map_rows) != 95:
         raise ValueError('Figure identifiers')
     linked = {(r['paper_id'], r['program_or_slide']) for r in map_rows if r['program_or_slide'].endswith('.py')}
     expected = {(n, r['Path']) for r in items if r['Role'] == 'primary' for n in r['Figures'].split()}
-    if len(linked) != 87 or linked != expected:
+    if len(linked) != 90 or linked != expected:
         raise ValueError('Figure mapping')
     for i in items:
         source = (base / i['Path']).resolve(strict=True)
@@ -236,6 +236,44 @@ def discretization():
     cost = 100*(float(q['realized'])/float(q['optimal'])-1)
     check('S8.2','Only changed choice and excess (%)',[q['pattern'],q['ratio'],q['chosen'],q['best'],cost],len(b)==8 and q['chosen']=='44' and q['best']=='53' and same(cost,.4558,4),'Common evaluator, separate input channels')
 
+def amplitudes():
+    import numpy as np
+    import Gravity
+    begin()
+    used.update(['numerical/input/blade5.csv','numerical/input/shapes.csv','numerical/config/study.json'])
+    p=Gravity.parameters()
+    rows0=[r for r in read('results/demand') if r['response'] in ('2','3')]
+    nphase=4096
+    counts=Counter()
+    actual={}
+    peak_diff=parseval=0.
+    for r in rows0:
+        H=int(r['N'])
+        key=tuple(float(r[q]) for q in ('ratio','k','d','Omega'))+((0,1,-1)[int(r['mode'])-1],)
+        val=Gravity.solve(p,key,np.array([float(r['frequency'])]),H,device=True)
+        j=int(r['response'])-2
+        h=val[j][0]
+        nu=np.arange(-H,H+1)
+        rms=np.linalg.norm(h)
+        n=64
+        y=np.fft.ifft(h,n=n,norm='forward')/math.sqrt(3.)
+        parseval=max(parseval,abs(3.*np.mean(abs(y)**2)/rms**2-1.))
+        peak_diff=max(peak_diff,abs(rms/float(r['peak'])-1.))
+        counts[H,j]+=1
+        if abs(key[0]-1.07)<1.e-12 and H==8 and r['method']=='3':
+            u=np.max(abs(np.fft.ifft(h,n=nphase,norm='forward')))/math.sqrt(3.)
+            v=u+np.sum(nu**2*abs(h))*(math.pi/nphase)**2/(2.*math.sqrt(3.))
+            if j not in actual or actual[j][0]<rms:
+                actual[j]=[float(rms),float(u),float(v),float(key[3]),float(r['frequency']),int(key[4])]
+    data=[sorted(counts.items()),float(peak_diff),float(parseval),actual]
+    check('S9.2','Harmonic norms and local envelopes at the selected carriers',data,
+          counts==Counter({(i,j):108 for i in (6,8) for j in (0,1)}) and
+          peak_diff<5.e-10 and parseval<1.e-12 and same(actual[0][0],10.9584,4) and same(actual[1][0],50.1993,4)
+          and all(r/math.sqrt(3.)<=l<=u<r for r,l,u,*_ in actual.values())
+          and all(same(t,b,4) for j,b in enumerate([6.4216,29.3434]) for t in actual[j][1:3]),
+          'Direct terminal solutions, the three-blade mean square and the single-device bound at 4096 phases')
+
+
 def calibration():
     begin()
     z = one(read('results/rotors'),MW=5)
@@ -337,6 +375,18 @@ def tuning():
     a = read('peak_results/comparison')
     counts = [sum(float(z['P_raw_high_pct'])<=.1 for z in a),sum(float(z['individual_low_pct'])>.1 for z in a)]
     check('S16.1','P settings meeting common cap and exclusions with individual references',counts,counts==[25,15],'Use the corresponding upper and lower response bounds')
+    begin()
+    study=read('peak_results/summary')
+    factor=1.00027/.99973
+    result=[]
+    for r in study:
+        ind=(1.+float(r['individual_low_pct'])/100.)/factor
+        cap=(1.+float(r['absolute_high_pct'])/100.)*factor
+        result.append([int(r['micro']),1.e6*(ind-1.001),1.e6*(1.001-cap)])
+    check('S16.1','Margins in ppm at 270 ppm relative gain error',result,
+          sorted(v[0] for v in result)==[0,100,500] and all(t['n_el']=='576' and t['H']=='8' for t in study)
+          and min(v[1] for v in result)>.0952 and min(v[2] for v in result)>157.8664,
+          'Matched pairs on 576 elements, individual exclusion and common feasibility using opposite gain errors')
     begin()
     a = read('coupling_results/formal/summary')
     q = Counter()
@@ -713,6 +763,81 @@ def operating():
           v[0][0]==v[1][0]==432 and v[0][1]<10.7948 and v[0][2]<7.7484 and v[1][1]<.6045 and v[1][2]<.4997,
           'Two fixed commands per positive tension and two force systems')
 
+def information():
+    import contextlib
+    import io
+    sys.path.insert(0,str(base/'design'))
+    import policy_check,distance_check
+    def fresh(label):return read('design/results/'+label)
+    begin()
+    r=fresh('information')
+    views=fresh('distance_information')
+    rules=fresh('distance_benefit')
+    def bounds(n,p,b):
+        a,=[v for v in views if int(v['grids'])==n and v['policy']==p and float(v['b'])==b]
+        return [float(a[k])for k in ('lower_ppm','upper_ppm')]
+    def pair(n,b):return bounds(n,'identified',b)
+    def shared(n,b):return bounds(n,'shared',b)
+    q=[max(t-s for s,t in [pair(2,b)for b in policy_check.B]+[shared(2,b)for b in policy_check.B]),
+       max(float(v['width_ppm'])for v in r)]
+    check('S21.1','Joint reading problem',[len(r),len(views),len(rules),*q],
+          len(r)==20 and len(views)==34 and len(rules)==17 and q[0]<.2036 and q[1]>8.80,
+          'Two grids for policy design and two additional grids for transfer')
+    begin()
+    a=fresh('policy_ends')
+    c=fresh('control_interior')
+    t=fresh('distance_channels')
+    v=fresh('distance_interior')
+    main=filtered(t,family='policy')
+    stats=[len(a),len(c),sum(int(z['uniform'])for z in main),sum(int(z['weighted'])for z in main),
+           min(values(main,'weighted_ratio')),max(values(c,'fraction')),max(values(v,'fraction'))]
+    with contextlib.redirect_stdout(io.StringIO()):
+        policy_check.check()
+        report=distance_check.check()
+    check('S21.2','Vertex separation and interior reconstruction',[*stats,report],
+          len(main)==720 and stats[:4]==[57,960,620,720]and stats[4]>2.0194 and stats[5]<.06516 and
+          stats[6]<.0003421 and len(v)==100 and report['midpoints']==100,
+          'Signed coefficient boxes, frequency slabs, terminal distances and full blade comparisons')
+    begin()
+    u=fresh('control_slopes')
+    jets=fresh('control_derivatives')
+    g=[min(values(u,'slope')),max(values(u,'slope')),max(values(jets,'difference')),max(abs(float(r['error']))for r in u if r['error'])]
+    check('S21.3','Local derivatives at the largest policy centre',g,len(u)==20 and len(jets)==40 and 3.6464<g[0]<g[1]<3.6519 and
+          g[2]<5.4412e-9 and g[3]<1.0321e-7,'Two sectors per design and 16 interior rebalances')
+    begin()
+    results=fresh('distance_outcomes')
+    views=fresh('distance_information')
+    x=[float(one(results,policy=t)['lower_at_policy'])for t in ['pivot','intercept','spring']]
+    check('S21.4','Adjustment of stiffness and damping',x,min(x)>900.7673 and pair(2,25)[1]<896.6804,
+          'Three constant damping comparisons at 25 ppm with identical information')
+    begin()
+    views=fresh('distance_information')
+    a=[(shared(n,17)[1],pair(n,100),shared(n,18)[0],pair(n,53)[1],pair(n,54)[0],
+         shared(n,0)[0],pair(n,25)[1])for n in [2,4]]
+    check('6.8','Decision thresholds',a,all(v[0]<v[1][0]<=v[1][1]<v[2] and v[6]<v[3]<1000.<v[4]<v[5]for v in a),
+          'Separated bounds on measurement priority and the 1000 ppm target across both grid sets')
+
+    begin()
+    import speed_check
+    a=fresh('speed_channels')
+    links=[fresh('speed_'+tag)for tag in ('vertices','segments')]
+    with contextlib.redirect_stdout(io.StringIO()):
+        s=speed_check.check()
+    check('S21.5','Commands at 63 additional speeds',s,s['speeds']==63 and s['channels']==756 and s['refined']==2
+          and max(s['at25'],s['at53'])<896. and s['residual']<1.e-9,'Two design grids with the three-speed references held fixed')
+
+    begin()
+    import damping_check
+    for f in sorted(damping_check.ROOT.rglob('*.csv')):
+        read(f.relative_to(base).with_suffix('').as_posix())
+    with contextlib.redirect_stdout(io.StringIO()):
+        refresh=damping_check.check()
+    check('S21.6','Matched damping and separate calibration',refresh,len(used)==12 and
+          refresh['frequency_pairs']==356 and refresh['relative']<1.e-9 and refresh['ceiling']<1. and
+          refresh['at17']<pair(4,100)[0]and refresh['at100']<shared(4,18)[0]and
+          refresh['at25']<refresh['at53']<1000.<refresh['different_ratio'],
+          'Reassemble the response and compare policies using the nominal gain on each grid and calibration')
+
 if __name__=='__main__':
     if not __debug__:
         raise RuntimeError('Keep assertions enabled')
@@ -720,9 +845,11 @@ if __name__=='__main__':
     stationary()
     discretization()
     calibration()
+    amplitudes()
     tuning()
     device()
     operating()
+    information()
     out = csv.writer(sys.stdout, lineterminator='\n')
     out.writerow(['Section','Check','Computed','Condition','Files'])
     out.writerows(rows)

@@ -67,7 +67,7 @@ def parameters():
                 mi=model['mi_kg'], beta=math.sqrt(model['beta_in']*model['beta_out']))
 
 
-def solve(p, key, freq, cutoff=8):
+def solve(p, key, freq, cutoff=8, device=False):
     ratio, k, d, speed, sector = key
     order = np.arange(-cutoff, cutoff+1)
     active = np.flatnonzero((order+sector) % 3 == 0)
@@ -100,10 +100,15 @@ def solve(p, key, freq, cutoff=8):
         scale = np.linalg.norm(A, axis=(1,2))*np.linalg.norm(response, axis=(1,2))+1.
         residual = max(residual, np.max(defect/scale))
         sol.append(response[:, :n, 0].copy())
+        if device and eta == 1.:
+            travel = response[:, y, 0].copy()
+            elastic = kc*(beta*sol[-1]-travel)
     odd = (order % 2) != 0
     norm = lambda x: np.linalg.norm(x, axis=1)
     parity = np.max(norm(sol[1]-sol[2]*np.where(odd,-1.,1.))/norm(sol[1]))
     require(np.all(np.isfinite(sol)) and parity < 1.e-9 and residual < 1.e-12, (key,parity,residual))
+    if device:
+        return travel*1.e6, elastic
     return norm(sol[0]), norm(sol[1]), norm(sol[1][:,odd]), norm(sol[1][:,~odd]), residual, parity
 
 

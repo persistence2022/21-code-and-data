@@ -64,7 +64,70 @@ def limits_table(d):
       ['Loading','Pattern','Force|(N/N)','$ω_!F$|(rad/s)','Travel|(μm/N)','$ω_!U$|(rad/s)','Switch|(MN/m)','Input|(N/μm)'],rr,[13,15,13,13,13,13,13,13],
       'The 5 MW rotor retains the unloaded command at 1.20 m with 576 elements and eight orders per side. Force is the elastic increment. The carriers $ω_!F$ and $ω_!U$ give near-peak force and travel, respectively. All force peaks occur on P at 1.27 rad/s and travel peaks on Q at 0.75 rad/s. Switch is their ratio. Input is per unit travel allowance at 3.60 MN/m. Gains, switch ratios and input limits are interval midpoints. Cyclic admits one sector. Equal fixes equal amplitudes with free phases. One blade selects a single loaded blade. Free admits any complex distribution of unit norm.')
 
+def reading_table(d,emit=datatable):
+ data=rows(dc/'design/results/distance_information.csv')
+ res={(int(r['grids']),r['policy'],int(float(r['b']))):r for r in data}
+ body=[]
+ for b in sorted({k[2]for k in res}):
+  a=[res[2,m,b]for m in ('shared','identified')]
+  row=[str(b)]
+  for r in a:
+   row.extend([limit(r['lower_ppm'],False),limit(r['upper_ppm'],True)])
+  body.append(row)
+ emit(d,21,'Minimum peak excess as a function of inertance measurement accuracy',
+      ['Reading|error','Unknown|lower','Unknown|upper','Known|lower','Known|upper'],body,[18,20,20,20,20],
+      'All entries are in ppm. Unknown and Known refer to overlapping and disjoint sets of stationary readings. The first column bounds the absolute error in the reported inertance deviation. The true deviation is within 100 ppm and both tuning errors are within 1000 ppm. Lower bounds apply to every rule. Upper bounds use the interpolated commands on the two design grids. Both use the larger nominal optimum of each grid and round outwards.')
+def endpoints_table(d,emit=datatable):
+ data=rows(dc/'design/results/policy_ends.csv')
+ extra=rows(dc/'design/results/transfer_boxes.csv')
+ body=[]
+ for b in sorted({int(r['b'])for r in extra}):
+  for path in ('shared','P','Q'):
+   subset=sorted([r for r in data if r['path']==path and int(r['b'])==b],key=lambda r:int(r['c']))
+   if len(subset)==1 and b==100:subset*=2
+   assert len(subset)==2 and [int(r['c'])for r in subset]==[b-100,100-b]
+   line=[str(b),'Both'if path=='shared'else path,str(100-b)]
+   line.extend(stable(u[p])for u in subset for p in ('k','d'))
+   for n in (960,1152):
+    a=[float(p['upper_ppm'])for p in extra if int(p['b'])==b and int(p['n'])==n and
+        (p['policy']=='shared' if path=='shared'else p['policy']=='identified'and p['path']==path)]
+    assert len(a)==(2 if path=='shared'else 1)
+    line.append(limit(max(a),True))
+   body.append(line)
+ emit(d,22,'Endpoint commands and upper bounds on two finer grids',
+      ['Error','Path','Span','$k_-$','$d_-$','$k_+$','$d_+$','960','1152'],body,[8,8,8,13,13,13,13,15,15],
+      'Error and Span give the maximum reading error and the largest possible centre of the clipped interval, respectively, in ppm. The two command pairs give stiffness in kN/m and damping in kN s/m at the negative and positive endpoints. Rows marked Both apply one command to either path. The last columns bound the excess in ppm over the larger nominal optimum on the indicated grid. The number of elements per blade is 960 or 1152 with 12 or 14 orders per side, respectively. Negative entries place the peak below the reference. The true deviation and tuning errors follow Table S21. The commands remain fixed across grids.')
+
+def recalibrated_table(d,emit=datatable):
+ folder=dc/'design'
+ old=[q for base in ('policy','transfer')for q in rows(folder/'results'/(base+'_boxes.csv'))]
+ alt=folder/'independent/calibrated'
+ data=rows(alt/'calibrated_boxes.csv')
+ refs=rows(alt/'calibrated_references.csv')
+ stab=rows(alt/'calibrated_stability.csv')
+ body=[]
+ for ref in sorted(refs,key=lambda q:int(q['n'])):
+  n=ref['n']
+  initial,={q['ref_hi']for q in old if q['n']==n}
+  part=[q for q in data if q['n']==n]
+  assert len(part)==8 and all(q['ref_lo']==ref['lower'] and q['ref_hi']==ref['upper'] for q in part)
+  def larger(b,key):
+   both=[float(q[key])for q in part if float(q['b'])==b]
+   assert len(both)==2
+   return max(both)
+  factor=1.e6*(float(ref['alpha'])/float(ref['alpha_before'])-1.)
+  mixed=1.e6*(larger(53,'gain_lower')/float(initial)-1.)
+  dyn=1.e6*(1.-max(float(q['ceiling'])for q in stab if q['n']==n))
+  row=[n,stable(factor),limit(mixed,False)]
+  row.extend(limit(larger(b,'upper_ppm'),True)for b in (53,25,17,100))
+  row.append(limit(dyn,False))
+  body.append(row)
+ assert len(body)==4
+ emit(d,23,'Effect of recalibrating structural damping on four tuning decisions',
+      ['Grid','Change','Fixed|53','Both|53','Both|25','Reading|17','Path|only','Decay'],body,[10,11,14,14,14,15,15,12],
+      'Grid gives elements per blade. Change is the relative shift in the mass-proportional damping coefficient in ppm. The next five columns give peak excess in ppm for the commands in Table S22. Fixed gives a lower bound at 53 ppm using the original reference. The next four columns use the recalibrated reference and give upper bounds for the two measurements together, the inertance reading alone or the path alone. Numbers in the headings give the reading error bound in ppm. Decay is a lower bound in ppm on the distance of the reduced multiplier modulus below unity. Bounds round outwards.')
+
 if __name__=='__main__':
     out=Path(sys.argv[1]).resolve()
     if out.is_relative_to(dc.parent):raise ValueError('Use an external directory')
-    for operation in (fixedtable,printtable,limits_table):operation(out)
+    for operation in (fixedtable,printtable,limits_table,reading_table,endpoints_table,recalibrated_table):operation(out)
