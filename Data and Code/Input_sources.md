@@ -22,3 +22,7 @@ The distributed inputs come from the DTU 10 MW FAST ReferenceModal files. A frac
 
 The comparison settings in `candidates.csv` and the archived time channels in `archived_channels.csv` have different origins and uses. See [Data_dictionary.md](Data_dictionary.md) for the indices, scales and exclusions. The time channels check the effect of the response summary. The main calculation uses unit harmonic inputs and the cable path constructed for each paired problem.
 
+
+## Loading and device settings
+
+The blade and tower inputs are unchanged between paired and tip-only forcing. The projected forces, independent coefficient errors, allowable amplitude fractions, calibration intervals and example force and travel limits are defined calculation conditions. The corresponding responses are simulated. See [Operating.md](Operating.md) for the sources, command values and normalizations. No probability distribution is assigned to commands or tolerances.

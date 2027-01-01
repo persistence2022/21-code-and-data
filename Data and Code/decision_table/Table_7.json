@@ -1,7 +1,7 @@
 {
   "id": "7",
   "section": "7.2",
-  "title": "Peak elastic force, device travel and switch ratios for the matched paths",
+  "title": "Peak elastic force, travel and switch ratios under separate cyclic loads",
   "headers": [
     "Tension\n(kN)",
     "Command",

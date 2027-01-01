@@ -1,6 +1,6 @@
 # Cable path identifiability and the transfer of inerter tuning in rotating wind turbine blades
 
-This repository contains the inputs, numerical results, analysis programs and artwork for the study. The calculations test whether one inerter setting controls the edgewise response of a rotating blade for two cable paths that give the same stationary readings.
+This repository contains the inputs, numerical results, analysis programs and artwork for the study. The calculations test whether one inerter setting controls the edgewise response for two cable paths that give the same stationary readings. They also resolve the effects of hub reactions, joint errors in the terminal parameters and coherent blade loads on the design.
 
 ## Start here
 
@@ -25,12 +25,15 @@ The first command checks the supplementary evidence and the geometry of Fig. 1. 
 | --- | --- |
 | [Structural inputs](Data%20and%20Code/Input_sources.md) | Sources, dimensional conventions and benchmark properties |
 | [Numerical results](Data%20and%20Code/Data_dictionary.md) | Computed responses, design variables, tolerances and field definitions |
+| [Operating conditions](Data%20and%20Code/Operating.md) | Load projection, joint tolerances, command precision, calibration and device limits for single and combined loads |
 | [Figures](Figures/) | Vector drawings, editable illustrations and [plotting sources](Figures/Sources/Index.csv) |
 | [Tables](Tables/) | Numerical tables for the article and supplement |
 | [Captions](Data%20and%20Code/Captions.csv) | Figure and table identifiers, descriptions and locations |
 | [References](References/Bibliographic_details.csv) | Bibliographic records for the cited works |
 
-The results are deterministic model evaluations. The [input limits](Data%20and%20Code/allowance/limits.csv) distinguish agreement on the binding constraint from agreement on the admissible excitation. For the rows labelled `freq`, use `same_limit` for the former and `verdict` for the latter.
+The results are deterministic model evaluations. [Frontier settings](Data%20and%20Code/design/results/frontier_display.csv) distinguish numerical command precision from physical error tolerances. The [load cases](Data%20and%20Code/operating/results/allocation.csv) share a common norm of the tip force amplitudes. See [amplitude bounds](Data%20and%20Code/design/results/concentration.csv) for the intermediate cases.
+
+The [input limits](Data%20and%20Code/allowance/limits.csv) distinguish agreement on the binding constraint from agreement on the admissible excitation. For the rows labelled `freq`, use `same_limit` for the former and `verdict` for the latter.
 
 The [file inventory](Data%20and%20Code/Files.csv) records paths, byte counts and SHA-256 digests for the four directories, excluding the inventory itself. Third-party software requirements and notices are in the environment guide.
 

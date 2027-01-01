@@ -95,7 +95,7 @@ class Band:
         dual0=np.array([norm(c)for c in np.split(dual,3,axis=1)])
         eta=np.array([norm(c)for c in np.split(residual[:,:,1:],3,axis=2)])
         return center,z,dual0,eta
-    def local(self,w,h):
+    def local(self,w,h,controls=False):
         s,y,L=self.s,self.y,self.L
         M,F,G=self.inverse(w,h)
         gamma=op(F)+op(G)
@@ -123,6 +123,7 @@ class Band:
         rem=spread(tail*self.norms,L)
         Y=self.C.T@X if self.mode=='reference'else self.Ct@X
         trial=(transform(self.degree)@Y.T).reshape(-1,3,L)
+        if controls:return trial,er0,proj+rem,gamma,d
         lo,hi=measure(trial,y.orders,self.phases)
         lower=np.maximum(lo[0]-er0,0.)
         upper=hi.max(axis=0)+proj+rem

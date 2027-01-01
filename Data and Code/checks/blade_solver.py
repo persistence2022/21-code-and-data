@@ -45,7 +45,7 @@ def real_operator(a, G):
     return (both[:m] + 1j*both[m:]).reshape(a.shape)
 
 
-def solve_physical(y, par, inertia_kg, k, d, sector, w, *, misplaced=False, state=False):
+def solve_physical(y, par, inertia_kg, k, d, sector, w, *, misplaced=False, state=False, external=False, amplitudes=None):
 
     H = int(y.N)
     n, angles, C = kinematics(H)
@@ -85,9 +85,16 @@ def solve_physical(y, par, inertia_kg, k, d, sector, w, *, misplaced=False, stat
         return q0, tower_amp
 
     force = np.zeros((3, L, len(tip)), complex)
-    force[:, H] = drive(angles, sector)[:, None]*tip
-    scale = norm(tip)
+    values = drive(angles, sector) if amplitudes is None else np.asarray(amplitudes, complex)
+    ensure(values.shape == (3,) and norm(values) > 0., 'Three blade loads required')
+    force[:, H] = values[:, None]*tip
+    scale = norm(tip)*norm(values)
     base, tower0 = unmodulated(force)
+    extra = C[:, :, H].T @ values if external else np.zeros(L, complex)
+    if external:
+        direct = np.linalg.solve(R, extra)
+        tower0 += direct
+        base += (W @ direct).reshape(3, L, 1)*response
 
     def gravity(q):
         return C @ real_operator(q, G)
@@ -117,6 +124,9 @@ def solve_physical(y, par, inertia_kg, k, d, sector, w, *, misplaced=False, stat
                              maxiter=10, callback=steps.append, callback_type='pr_norm')
         ensure(not info, ('Krylov iteration', info))
         q, tower_amp = unmodulated(force + gravity(result.reshape(base.shape)))
+        if external:
+            tower_amp += direct
+            q += (W @ direct).reshape(3, L, 1)*response
         iterations += len(steps)
 
     b = q @ cable
@@ -136,7 +146,7 @@ def solve_physical(y, par, inertia_kg, k, d, sector, w, *, misplaced=False, stat
     blade -= gravity_check + force
     hub = multiply_by_cosine(q @ tower, H).sum(axis=0)
     tower_left = diag*tower_amp
-    tower_right = sq*hub
+    tower_right = sq*hub + extra
     tower_scale = max(1.0, norm(tower_left), norm(tower_right))
     errors = (norm(blade)/scale, norm(tank)/norm(elastic),
               norm(tower_left-tower_right)/tower_scale)
@@ -144,7 +154,7 @@ def solve_physical(y, par, inertia_kg, k, d, sector, w, *, misplaced=False, stat
     return outputs, method, iterations, errors
 
 
-def dense(y, par, inertia_kg, k, d, sector, w):
+def dense(y, par, inertia_kg, k, d, sector, w, *, external=False, amplitudes=None):
 
     H = y.N
     n, phi, _ = kinematics(H)
@@ -159,7 +169,10 @@ def dense(y, par, inertia_kg, k, d, sector, w):
     M[N:, N:] = np.diag(par.KT - par.MT*sq + 1j*par.CT*nu)
     points = 2*np.pi*np.arange(9*L)/(9*L)
     E = np.exp(1j*np.outer(points,n))
+    values = drive(phi, sector) if amplitudes is None else np.asarray(amplitudes, complex)
     for j, off in enumerate(phi):
+        if external:
+            f[N:] += E.conj().T @ (np.cos(points + off)*values[j])/len(points)
         C = E.conj().T @ (np.cos(points + off)[:,None]*E) / len(points)
         for i in range(L):
             pos = (j*L+i)*(m+1)
@@ -169,7 +182,7 @@ def dense(y, par, inertia_kg, k, d, sector, w):
             M[b,s] = M[s,b] = -(kc+mc*sq[i])*a
             M[s,s] = k + kc + 1j*d*nu[i] - (inertia_kg+2*mc)*sq[i]
             if n[i]==0:
-                f[b] = drive(phi, sector)[j]*tip
+                f[b] = values[j]*tip
             for t in range(L):
                 z = (j*L+t)*(m+1)
                 M[b,z:z+m] -= C[i,t]*y.full_G

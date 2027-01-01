@@ -76,14 +76,24 @@ def rebuild(work):
                 preserve_spacing(f)
                 status,diff=compare(ART/name/f.name,f)
                 results.append([name,ext,status,diff,rawhash(f)])
-    if len([r for r in results if r[2] in ('exact','device fields only')])!=48:
+    run(ROOT/'design/operating_figures.py','--work',work/'operating','--part','article',env=env)
+    name='Figure_20'
+    dst=out/'Figures'/name
+    dst.mkdir(parents=True)
+    for ext in ('.pdf','.svg','.emf'):
+        f=dst/(name+ext)
+        shutil.copyfile(work/'operating'/name/f.name,f)
+        preserve_spacing(f)
+        status,diff=compare(ART/name/f.name,f)
+        results.append([name,ext,status,diff,rawhash(f)])
+    if len([r for r in results if r[2] in ('exact','device fields only')])!=51:
         raise ValueError('Missing vector outputs')
     if sum(r[1]=='.csv'for r in results)!=7:raise ValueError('Missing article tables')
     with (out/'Artwork.csv').open('w',newline='',encoding='utf-8-sig') as stream:
         writer=csv.writer(stream)
         writer.writerow(['Name','Format','Match','Device records','SHA256'])
         writer.writerows(results)
-    print('Checked seven tables and completed 16 quantitative figures. Three native PowerPoint illustrations retained.')
+    print('Checked seven tables and completed 17 quantitative figures. Three native PowerPoint illustrations retained.')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description='Rebuild the article tables and quantitative figures from their input records.')

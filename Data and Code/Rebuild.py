@@ -71,7 +71,7 @@ def finish(work):
             reference=art/name/dest.name
             status,difference=compare(reference,dest)
             result.append([name,ext,status,difference,rawhash(dest)])
-    check(len(result)==201,'Quantitative drawing count')
+    check(len(result)==210,'Quantitative drawing count')
     for n in (8,38):
         name='Figure_S'+str(n)
         shutil.copytree(art/name,out/'Figures'/name)
@@ -80,7 +80,7 @@ def finish(work):
             check(rawhash(a)==rawhash(out/'Figures'/name/a.name),a)
             result.append([name,ext,'native illustration retained',0,rawhash(a)])
     (out/'Tables').mkdir()
-    for n in range(1,18):
+    for n in range(1,21):
         key='Table_S'+str(n)
         src=work/('paper_tables' if n<=15 else 'decision_table')/(key+'.csv')
         status,difference=compare(base.parent/'Tables'/src.name,src)
@@ -90,7 +90,7 @@ def finish(work):
         writer=csv.writer(file)
         writer.writerow(['Object','Format','Comparison','Device records','SHA256'])
         writer.writerows(result)
-    print('Reconstructed 67 numerical figures and 17 tables. Retained 2 editable illustrations.')
+    print('Reconstructed 70 numerical figures and 20 tables. Retained 2 editable illustrations.')
 
 if __name__=='__main__':
     if not __debug__:

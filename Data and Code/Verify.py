@@ -78,11 +78,11 @@ def audit():
             raise ValueError('Duplicate source paths')
         origin.update({k: masters for k in paths})
         items.extend(batch)
-    if len({r['paper_id'] for r in map_rows}) != len(map_rows) or len(map_rows) != 88:
+    if len({r['paper_id'] for r in map_rows}) != len(map_rows) or len(map_rows) != 92:
         raise ValueError('Figure identifiers')
     linked = {(r['paper_id'], r['program_or_slide']) for r in map_rows if r['program_or_slide'].endswith('.py')}
     expected = {(n, r['Path']) for r in items if r['Role'] == 'primary' for n in r['Figures'].split()}
-    if len(linked) != 83 or linked != expected:
+    if len(linked) != 87 or linked != expected:
         raise ValueError('Figure mapping')
     for i in items:
         source = (base / i['Path']).resolve(strict=True)
@@ -452,6 +452,267 @@ def device():
     check('S17.7','Overestimates at both neighbours, three interior points and 3.60 MN/m',x,x==[1,0,0,0,1,12]and len(b)==294 and all(Decimal(r['excess_pct_lo'])>0 for r in filtered(b,outcome='higher')),'Positive lower bound for every overestimate')
 
 
+
+def operating():
+    def op(tag):return read('operating/results/'+tag)
+    def extra(tag):return read('design/results/'+tag)
+    def largest(r,k):return max(values(r,k))
+    def smallest(r,k):return min(values(r,k))
+    def signature(v):return v['case'],v['command'],v['external']
+    def groups(kv,keys):
+        data=defaultdict(list)
+        for v in kv:data[tuple(v[k]for k in keys)].append(v)
+        return data
+    begin()
+    unit=op('force_test')
+    checks=op('loads')
+    x=op('governing')
+    peaks=groups(checks,['n','external','Omega','route'])
+    for r in x:
+        for route in 'PQ':
+            a=peaks[r['n'],r['external'],r['Omega'],route]
+            v=one(a,sector=r[route])
+            diff=float(v['lower'])-max(float(t['upper'])for t in a if t!=v)
+            if len(a)!=3 or not same(diff,r[route+'_margin'],11) or diff<=0:raise ValueError('Channels')
+    lists=[]
+    for v in [0,1]:
+        f=filtered(x,n=576,external=v)
+        g=filtered(x,n=768,external=v)
+        assert len(f)==66 and len(g)==13
+        assert all(one(f,Omega=y['Omega'])[i]==y[i]for y in g for i in 'PQ')
+        lists.append([float(y['Omega'])for y in f if y['P']!=y['Q']])
+    check('S18.2','Virtual work and elimination',[len(unit),largest(unit,'work'),largest(unit,'relative')],
+          len(unit)==48 and largest(unit,'work')<6.1315e-16 and largest(unit,'relative')<=2.5743e-14,
+          'Physical and projected work, dense and eliminated coordinates')
+    check('5.1','Split speeds and peak errors',[lists,len(checks),largest(checks,'relative')],
+          len(checks)==948 and largest(checks,'relative')<3.9635e-11 and largest(checks,'balance')<1.e-10 and
+          all(len(a)==len(b)and all(same(i,j,9)for i,j in zip(a,b))for a,b in zip(lists,[[1.0425,1.050625],[1.075,1.083125,1.09125]])),
+          'Strict separation on all 66 speeds and identical choices on the two grids at 13 common speeds')
+    begin()
+    objectives=op('targets')
+    cuts=op('cuts')
+    ranges=op('target_bands')
+    value=[]
+    for external in (0,1):
+        t={s['objective']:s for s in filtered(objectives,external=external)}
+        assert set(t)=={'P','Q','relative','common'}
+        assert all(float(s['lower'])<=float(s['upper'])and same(s['area'],260000,5) for s in t.values())
+        assert float(t['relative']['lower'])>1.001 and float(t['common']['upper'])<1.001
+        fixed=filtered(ranges,objective='retained',external=external)
+        prior=[max(largest(filtered(fixed,path=p),k)/float(t[p][other])for p in 'PQ')for k,other in [('lower','upper'),('upper','lower')]]
+        value.append([(b-1)*100 for b in prior])
+    check('6.4','Two objectives and prior setting',value,len(cuts)==16 and largest(cuts,'relative')<2.1095e-15
+          and value[0][1]<.1543 and value[1][0]>.5116,'Losses in percent normalized separately for each forcing convention')
+    begin()
+    for keys,box,sub,ch,corners in [
+       (['id','n','path'],'joint','joint_slabs','joint_channels','joint_vertices'),
+       (['id','n','path','branch'],'frontier_box','frontier_segment','frontier_channel','frontier_vertex'),
+       (['id','n','path','branch','digits'],'frontier_display_box','frontier_display_segment','frontier_display_channel','frontier_display_vertex'),
+       (['id','n','path','decimals'],'precision_settings','precision_segments','precision_channels','precision_corners')]:
+        begin()
+        select=op if box=='joint' else extra
+        reports=select(box)
+        k=keys+['Omega','sector']
+        intervals=groups(select(sub),k)
+        limits=groups(select(ch),k)
+        raw=groups(select(corners),k)
+        assert set(intervals)==set(limits)==set(raw)
+        bounds=defaultdict(list)
+        for ident,rr in intervals.items():
+            xs=sorted(rr,key=lambda t:float(t['left']))
+            assert float(xs[0]['left'])==5 and float(xs[-1]['right'])==9
+            assert all(float(q['right'])==float(u['left'])for q,u in zip(xs,xs[1:]))
+            assert smallest(xs,'schur')>0 and largest(xs,'gamma')<.95 and largest(xs,'h_norm')<1
+            rem=largest(xs,'increment')
+            row,=limits[ident]
+            corners0=raw[ident]
+            ref=max(corners0,key=lambda t:float(t['lower']))
+            gap=float(ref['lower'])-max(float(t['upper'])for t in corners0 if t!=ref)
+            hi=float(ref['upper'])if gap>4*rem else largest(corners0,'upper')+rem
+            assert same(rem,row['remainder'],13) and same(gap,row['gap'],12) and same(hi,row['high'],11)
+            bounds[ident[:-2]].append(hi)
+        for item in reports:
+            xx=bounds[tuple(item[q]for q in keys)]
+            assert len(xx)==9 and same(max(xx),item['hi'],11)
+            assert same((max(xx)/float(item['ref_lo'])-1)*1.e6,item['excess_U'],7)
+        check('S19.1',box,[len(reports),len(limits),sum(map(len,intervals.values()))],
+            len(bounds)==len(reports) and len(limits)==9*len(reports),'Interval coverage, corner dominance, remainder and upper excess')
+    begin()
+    cases=op('joint')
+    tests=op('tradeoffs')
+    exc=op('exclusions')
+    bands=extra('frontier')
+    covers=extra('frontier_exclusions')
+    support=extra('frontier_cuts')
+    for t in tests:
+        g=largest(filtered(cases,id=t['pass_id']),'excess_U')
+        h=float(one(exc,id=t['exclusion_id'])['excess_L'])
+        assert g<=1000<h and same(h,t['lower_excess'],7)and same(g,t['upper_excess'],7)
+    assert len(support)==38 and largest(support,'relative')<1.e-9
+    for s in bands:
+        r=one(covers,id=s['id'])
+        assert same(r['area'],260000,5) and same((float(r['lower'])-1)*1.e6,s['lower'],7)
+        assert same(largest(filtered(extra('frontier_box'),id=s['id']),'excess_U'),s['upper'],7)
+        assert int(s['next_m'])-int(s['dm'])+int(s['next_kd'])-int(s['dk_dd'])==1
+    check('6.7','Joint integer thresholds',[int(r['accepted'])for r in tests],
+          [int(r['accepted'])for r in tests]==[59,59,58,774,377]and len(bands)==19 and
+          largest(bands,'upper')<1000<smallest(bands,'lower'),'One full feasible box and full-domain exclusion at the next integer')
+    begin()
+    resolved=extra('frontier_display')
+    witnesses=extra('frontier_display_box')
+    baseline=extra('frontier')
+    for t in resolved:
+        base=one(baseline,id=t['id'])
+        allboxes=filtered(witnesses,id=t['id'])
+        assert t['policy']==base['policy'] and same(t['full_upper'],base['upper'],10)
+        for precision in sorted({4,int(t['digits'])}):
+            subgroup=filtered(allboxes,digits=precision)
+            assert {(r['n'],r['path'])for r in subgroup}=={(n,path)for n in ['576','768']for path in 'PQ'}
+            for r in subgroup:
+                p=r['path']
+                for c in ('k','d'):
+                    value=float(format(float(base[c+'_'+p]),'.'+str(precision)+'f'))
+                    if float(r[c])!=value:raise ArithmeticError('Delivered setting')
+                    if precision==int(t['digits'])and float(t[c+'_'+p])!=value:raise ArithmeticError('Selected digits')
+            prefix='four_'if precision==4 else ''
+            for key,field in (('high','excess_U'),('low','excess_L')):
+                bound=largest(subgroup,field)
+                assert same(t[prefix+key],bound,10)
+                if precision==int(t['digits']):assert same(t[key],bound,10)
+    failed=sum(float(t['four_low'])>1000 for t in resolved)
+    check('S19.2','Decimal commands at the joint boundaries',[len(resolved),failed,largest(resolved,'high')],
+          len(resolved)==19 and largest(resolved,'high')<1000 and failed==2 and
+          float(one(resolved,id='separate_0')['four_low'])>1000 and float(one(resolved,id='common_125')['four_low'])>1000,
+          'Use one decimal precision across both paths and grids at each boundary')
+    begin()
+    pr=extra('precision_settings')
+    check('S19.2','Published settings',[len(pr),largest(pr,'excess_U')],
+          len(pr)==20 and all(int(t['decimals'])==4 and int(t['feasible'])==1 for t in pr) and largest(pr,'excess_U')<1000,
+          'Each displayed coefficient used in all nine channels')
+    begin()
+    budgets=extra('precision_reserve')
+    prs=extra('precision_settings')
+    tfs=op('tradeoffs')
+    def boundary(t):
+        key=t['id']
+        U=largest(filtered(prs,id=key),'excess_U')
+        e=float(t['gain_error_inclusive_ppm'])*1.e-6
+        ok=0<e<1 and abs((1+U*1.e-6)*(1+e)/(1-e)-1.001)<5.e-15
+        if key=='measured':return ok and not t['next_test'] and not t['gain_error_strict_ppm']
+        tr=one(tfs,pass_id=key)
+        L=float(tr['lower_excess'])
+        a=float(t['gain_error_strict_ppm'])*1.e-6
+        return ok and tr['exclusion_id']==t['next_test'] and 0<a<1 and abs((1+L*1.e-6)*(1-a)/(1+a)-1.001)<5.e-15
+    q=[float(one(budgets,id=key)[field])for key,field in [('separate_joint','gain_error_inclusive_ppm'),
+        ('separate_joint','gain_error_strict_ppm'),('measured','gain_error_inclusive_ppm')]]
+    check('S19.3','Uniform gain errors for printed settings and nearest exclusions',q,
+          len(budgets)==6 and len({b['id']for b in budgets})==6 and all(boundary(t)for t in budgets)
+          and 1.4416<q[0]<1.4417 and .5446<q[1]<.5447 and 42.1153<q[2]<42.1154,
+          'Opposite multiplicative changes to a perturbed peak and the larger nominal optimum')
+    begin()
+    cases=op('joint')
+    exc=op('exclusions')
+    q=largest(filtered(cases,id='measured'),'excess_U')
+    check('S19.3','Measured adjustment',q,q<915.7577 and float(one(exc,id='unknown_separate')['excess_L'])>1170.4179,
+          'Four independent coordinates including the reading times the spring error')
+    begin()
+    fl=extra('floquet')
+    interior=extra('interior')
+    check('S19.4','Free motion and forced response',[largest(fl,'ceiling'),largest(interior,'fraction')],
+          len(fl)==24 and smallest(fl,'storage')>.8206 and smallest(fl,'decay')>.8828 and largest(fl,'ceiling')<.9996 and
+          max(abs(float(t['rho128'])-float(t['rho256']))for t in fl)<2.17e-11 and
+          len(interior)==288 and largest(interior,'fraction')<.0961 and largest(interior,'balance')<1.2403e-14,
+          'Reduced periodic stability and direct interior comparisons')
+    begin()
+    orig=op('pure_limits')
+    fail=filtered(orig,verdict='higher')
+    y=[len(orig),len(filtered(orig,limiting='force')),len(orig)-len(fail),
+       len(set((s['tension_N'],s['k_kNm'],s['d_kNsm'])for s in fail))]
+    check('7.2','Restricted cyclic search',y,y==[49,40,37,4],'Configurations, correct constraints, correct limits and distinct failed settings')
+    begin()
+    x=op('allocation')
+    measurements=[]
+    for fam in ('sector','equal','local','combined','cap600','cap700','cap800','cap900','cap975'):
+        fetch=extra if fam.startswith('cap')else op
+        v=fetch(fam+'_limits')
+        details=fetch(fam+'_peaks')
+        proof=fetch(fam+'_realization')
+        tiles=groups(fetch(fam+'_bands'),['id'])
+        assert len(tiles)==588 and len(v)==98 and len(details)==1176 and len(proof)==1176
+        assert len({signature(q)for q in v})==98
+        for z in tiles.values():
+            z.sort(key=lambda r:float(r['left']))
+            assert float(z[0]['left'])==5 and float(z[-1]['right'])==9
+            assert all(float(a['right'])==float(b['left'])for a,b in zip(z,z[1:]))
+            assert largest(z,'gamma')<.95 and smallest(z,'margin')>0
+        scan={}
+        for e in details:
+            rr=tiles[e['id'],]
+            name=e['quantity']
+            assert same(largest(rr,name+'_low'),e['lower'],11) and same(largest(rr,name+'_high'),e['upper'],11)
+            assert float(e['upper'])<=float(e['lower'])*(1+5.00001e-7)
+            scan[e['id'],name]=e
+        for h in proof:
+            r=scan[h['id'],h['quantity']]
+            assert abs(float(h['amplitude'])/float(r['amplitude'])-1)<1.e-10
+            p=[math.hypot(float(h['f'+j+'_re']),float(h['f'+j+'_im']))for j in '123']
+            assert abs(sum(x*x for x in p)-1)<1.e-11
+            if fam.startswith('cap'):assert max(p)<=int(fam[3:])/1000+1.e-12
+        for z in v:
+            assert z['elastic_path']=='P'and z['stroke_path']=='Q'and float(z['elastic_Omega'])==1.27 and float(z['stroke_Omega'])==.75
+            for j,k in [('lo','hi'),('hi','lo')]:
+                peak=min(3.6/float(z['elastic_'+k]),1./float(z['stroke_'+k]))
+                assert same(peak,z['input_'+j],12)
+        measurements.append([fam,largest(proof,'balance'),largest(proof,'difference')])
+    check('S20.2','Load allocation and coherent phasing',measurements,
+          all(max(r[1:])<2.016e-14 for r in measurements),'Full frequency range, peak brackets, unit force norm and phased direct solutions')
+    begin()
+    conc=extra('concentration')
+    gp=groups(conc,['case','command','external'])
+    for a in gp.values():
+        a.sort(key=lambda t:float(t['cap']))
+        assert len(a)==7 and all(float(p['input_hi'])<float(q['input_lo'])for q,p in zip(a,a[1:]))
+    x=op('allocation')
+    check('7.3','Free and cyclic switch ratios',[largest(x,'combined_switch_hi'),smallest(x,'sector_switch_lo')],
+          len(gp)==98 and largest(x,'combined_switch_hi')<3.89<smallest(x,'sector_switch_lo') and
+          min(smallest(x,'elastic_share'),smallest(x,'stroke_share'))>.99 and largest(x,'free_from_local_pct_hi')<.382,
+          'Both force systems, all configurations and seven nested amplitude sets')
+
+    begin()
+    u=extra('interference')
+    vs=op('loads')
+    lookup={(y['n'],y['Omega'],y['route'],y['sector'],y['external']):y for y in vs}
+    for r in u:
+        key=(r['n'],r['Omega'],r['route'],r['sector'])
+        pr=lookup[key+(r['anchor'],)]
+        assert same(r['carrier'],pr['carrier'],12)
+        assert same(r['paired'if r['anchor']=='0'else'tip_only'],pr['tip_um_N'],8)
+        assert same(float(r['interference'])+float(r['square']),r['change'],10)
+        assert same(float(lookup[key+('1',)]['upper'])-float(lookup[key+('0',)]['lower']),r['delta_hi'],10)
+        assert same(float(lookup[key+('1',)]['lower'])-float(lookup[key+('0',)]['upper']),r['delta_lo'],10)
+    t=[v for v in u if 1.03<float(v['Omega'])<1.11 and v['sector']=='U']
+    v=[smallest(t,'interference'),largest(t,'interference'),largest(t,'square'),max(largest(t,'shift_hi'),-smallest(t,'shift_lo'))]
+    check('S18.2','Coherent suppression of the upper peak',v,len(u)==948 and len(t)==80 and
+          largest(u,'direct_error')<7.7494e-14 and largest(u,'relative')<1.1378e-11 and
+          v[0]>-.908 and v[1]<-.8938 and v[2]<.0031 and v[3]<3.03e-5,
+          'Both choices of carrier on both paths and grids at ten speeds')
+    begin()
+    q=extra('integrations')
+    r=extra('constant')
+    fixed=filtered(q,modes=16,steps=768)
+    values0=[largest(filtered(q,modes=16,steps=v),'row_error')for v in (96,192,384,768)]
+    check('S20.2','Time integration against harmonic balance',values0,len(q)==32 and len(r)==6 and
+          len(fixed)==4 and len({(x['quantity'],x['external'])for x in fixed})==4 and largest(q,'closure')<1.e-13 and
+          largest(filtered(q,modes=8,steps=768),'row_error')<2.52e-10 and values0[-1]<2.2765e-11 and
+          all(a>b>0 for a,b in zip(values0,values0[1:])) and float(one(r,steps=768)['error'])<6.542e-12,
+          'All four force and travel peaks at the retained command, including the direct tower input')
+    begin()
+    q=extra('resolution')
+    v=[[len(t),largest(t,'elastic_max'),largest(t,'stroke_max')]for t in (filtered(q,contrast=c)for c in ('mesh','order','combined'))]
+    check('S20.2','Spatial and spectral resolution of nine load classes',v,len(q)==1440 and
+          v[0][0]==v[1][0]==432 and v[0][1]<10.7948 and v[0][2]<7.7484 and v[1][1]<.6045 and v[1][2]<.4997,
+          'Two fixed commands per positive tension and two force systems')
+
 if __name__=='__main__':
     if not __debug__:
         raise RuntimeError('Keep assertions enabled')
@@ -461,6 +722,7 @@ if __name__=='__main__':
     calibration()
     tuning()
     device()
+    operating()
     out = csv.writer(sys.stdout, lineterminator='\n')
     out.writerow(['Section','Check','Computed','Condition','Files'])
     out.writerows(rows)

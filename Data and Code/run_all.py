@@ -73,14 +73,16 @@ def main():
     if sys.flags.optimize:
         raise ValueError('Leave assertions enabled')
     p=argparse.ArgumentParser(description='Public entry for the cable path and tuning study.')
-    p.add_argument('--task',default='audit',choices=['graphical-abstract','evidence','artwork','gravity','article','supplement','audit','environment','modules','smoke',
+    p.add_argument('--task',default='audit',choices=['compare-design','mechanisms','periodic-response','precision','concentration','frontier','operating','graphical-abstract','evidence','artwork','gravity','article','supplement','audit','environment','modules','smoke',
         'solve','controls','compare','rebuild','tower','tables','figures','plot-values','arithmetic','run-step','demand','spectral','carrier','endpoints','blades','channels','allowance','curvature','calibration','sensitivity'])
     p.add_argument('--work',type=Path)
+    p.add_argument('--caps',type=Path,help='Directory with the outputs of the concentration task')
+    p.add_argument('--inputs',type=Path,help='Directory with the outputs of the operating task')
     p.add_argument('--matlab',default=os.getenv('MATLAB_EXE','matlab'))
     p.add_argument('--office-python',default=os.getenv('OFFICE_PYTHON',''))
     p.add_argument('--workers',type=int,default=4)
     p.add_argument('--artwork',type=Path,help='Folder holding the finished figure sources and data')
-    p.add_argument('--resume',action='store_true',help='Resume an interrupted spectral or carrier task')
+    p.add_argument('--resume',action='store_true',help='Resume an interrupted spectral, carrier or operating task')
     p.add_argument('--step',help='One numerical component from the execution guide')
     a=p.parse_args()
     if a.workers<1:
@@ -91,11 +93,53 @@ def main():
     for name in ['CABLE_ANALYSIS_TREE','CABLE_CONTROLS']:
         os.environ.pop(name,None)
     task=a.task
-    if a.resume and task not in ('spectral','carrier'):
-        p.error('Resume applies to spectral and carrier tasks')
+    if a.resume and task not in ('spectral','carrier','operating'):
+        p.error('Resume applies to spectral, carrier and operating tasks')
     w=None if a.work is None else a.work.resolve()
     if w is not None and (w.is_relative_to(HERE.parent) or HERE.parent.is_relative_to(w)):
         p.error('Choose an isolated work directory away from the supplied data')
+    if task=='compare-design':
+        if w is None or not w.is_dir():p.error('Provide the parent folder of the six numerical tasks')
+        verify_archive()
+        call(HERE/'design'/'compare.py',w)
+        return
+    if task=='mechanisms':
+        if w is None or (w.exists()and any(w.iterdir())):p.error('Choose a new or empty work directory')
+        rows=(a.inputs or HERE/'operating'/'results').resolve(strict=True)
+        caps=(a.caps or HERE/'design'/'results').resolve(strict=True)
+        if not all((rows/(f+'.csv')).is_file()for f in ['loads','sizing','combined_limits']):p.error('Missing blade response data')
+        w.mkdir(parents=True,exist_ok=True)
+        os.environ['ROTOR_JOBS']=str(a.workers)
+        call(HERE/'design'/'resolution.py',rows,caps,working_dir=w)
+        call(HERE/'design'/'interference.py',rows,working_dir=w)
+        return
+    if task in ('concentration','periodic-response'):
+        if w is None or (w.exists()and any(w.iterdir())):p.error('Choose a new or empty work directory')
+        w.mkdir(parents=True,exist_ok=True)
+        os.environ['ROTOR_JOBS']=str(a.workers)
+        rows=(a.inputs or HERE/'operating'/'results').resolve(strict=True)
+        files=['equal_limits','combined_limits'] if task=='concentration' else ['combined_peaks','combined_limits']
+        if not all((rows/(f+'.csv')).is_file()for f in files):p.error('Missing coherent response data')
+        call(HERE/'design'/('concentration.py' if task=='concentration' else 'periodic_response.py'),rows,working_dir=w)
+        return
+    if task in ('precision','frontier'):
+        if w is None or (w.exists()and any(w.iterdir())):p.error('Choose a new or empty work directory')
+        rows=(a.inputs or HERE/'operating'/'results').resolve(strict=True)
+        if not all((rows/f).is_file()for f in ['joint.csv','joint_slabs.csv']):p.error('Missing inertance response data')
+        w.mkdir(parents=True,exist_ok=True)
+        os.environ['ROTOR_JOBS']=str(a.workers)
+        if task=='precision':
+            if not (rows/'tradeoffs.csv').is_file():p.error('Missing adjacent integer tests')
+            call(HERE/'design'/'precision.py',rows,working_dir=w)
+            return
+        call(HERE/'design'/'interior.py',rows,working_dir=w)
+        call(HERE/'design'/'frontier.py',working_dir=w)
+        call(HERE/'design'/'frontier_display.py',working_dir=w)
+        return
+    if task=='operating':
+        if w is None:p.error('Set --work for the operating calculations')
+        call(HERE/'operating/campaign.py','--work',w,'--workers',a.workers,*(['--resume']if a.resume else []))
+        return
     if task=='graphical-abstract':
         if not w or (w.exists() and (not w.is_dir() or any(w.iterdir()))):
             p.error('Choose a new or empty --work directory')

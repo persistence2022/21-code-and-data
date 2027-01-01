@@ -155,7 +155,7 @@ The files under `static_check` check the three six-guide geometries with a secon
 
 ## Inputs and the order of the figures
 
-The ten starting tables and the structural reports are described in [Input_sources.md](Input_sources.md). The [article figure map](numerical/Figure_map.csv) lists 19 main figures and 69 supplementary figures, their actual programs, sources, panel letters and first mentions. The [solver plot definitions](checks/placements.json) describe the displays generated in the numerical work directory. Several of those displays use different panel groupings. Use the [article commands](README.md) to reproduce the layouts used in Word. [The table definitions](numerical/paper_tables/study_tables.json) have 75 source links to 72 distinct full precision files. The [device tables](decision_table/) add six distinct sources for a total of 81 links to 78 distinct files. Interval endpoints use outward rounding where a displayed decision depends on them. Use the source values for calculations.
+The ten starting tables and the structural reports are described in [Input_sources.md](Input_sources.md). The [article figure map](numerical/Figure_map.csv) lists 20 main figures and 72 supplementary figures, their actual programs, sources, panel letters and first mentions. The [solver plot definitions](checks/placements.json) describe the displays generated in the numerical work directory. Several of those displays use different panel groupings. Use the [article commands](README.md) to reproduce the layouts used in Word. [The table definitions](numerical/paper_tables/study_tables.json) have 75 source links to 72 distinct full precision files. The [device tables](decision_table/) add six distinct sources for 81 links to 78 distinct files. The [operating tables](design/operating_tables.py) supply Tables S18 to S20. Interval endpoints use outward rounding where a displayed decision depends on them. Use the source values for calculations.
 
 ## The matched paths and the additional checks
 
@@ -434,7 +434,7 @@ An implementation half-width of 1 ppm equals a relative change of one millionth 
 
 ### Paper identifiers
 
-The placement record is indexed by the paper identifier. The `plot` field is an internal key. The 19 main figures precede 69 supplementary figures. Figures 1, 2, 3, S8 and S38 use PowerPoint originals. The 21 numerical tables and three device tables retain their input records and digests. A shared source file may support more than one display. The source-to-panel links are many-to-many.
+The placement record is indexed by the paper identifier. The `plot` field is an internal key. The numerical diagnostics retain 19 main and 69 supplementary figures. The manuscript artwork adds Fig. 20 and Figs. S70 to S72. Figures 1, 2, 3, S8 and S38 use PowerPoint originals. The 21 numerical tables and three device tables retain their input records and digests. A shared source file may support more than one display. The source-to-panel links are many-to-many.
 
 
 ### Device reaction and travel
@@ -617,3 +617,7 @@ The [calibration directory](calibration/) uses `C` for 576 elements and eight or
 | `radii.csv` | `pass_ppm` is attained by the retained command. `fail_ppm` is excluded over the command rectangle. `local_ppm` is the continuous proposal. `leaves` counts terminal rectangles. `excluded_minimum` is a lower bound on the worst ratio at the excluded radius. `smallest_pass_margin_ppm` is the negative of the largest upper endpoint among the four combinations |
 
 Within each case the two grid folders hold the reference calculation and geometry. Inside `joint` the two grid folders hold the gain, corner and periodic stability calculations. `channels.csv` records the separate path, corner, rotor speed and sector searches. `slabs.csv` partitions the frequency band for the continuous error bounds. `metric.csv` contains the reduced stability tests. `witnesses.csv` identifies the two responses used to exclude higher errors and `leaves.csv` records the terminal lower bounds. Clearances measure the distance to a computed gain cap in parts per million of the nominal reference at fixed model conditions.
+
+## Force, tolerance and device calculations
+
+[Operating.md](Operating.md) describes the operating and design folders. It gives the phases, inputs, projections, units, array identities, error conventions and admissible loading classes. The source rows for Fig. 20 and Figs. S70 to S72 are indexed by panel in [Drawing.json](Drawing.json).

@@ -154,8 +154,8 @@ def publication(root):
     traces=scheme['article_data']
     outputs=dict(scheme['outputs'])
     native={'1','2','3','S8','S38'}
-    expected={str(i)for i in range(1,20)}|{'S'+str(i)for i in range(1,70)}
-    need(len(records)==88 and {r['paper_id']for r in records}==set(traces)==expected,'Article order')
+    expected={str(i)for i in range(1,21)}|{'S'+str(i)for i in range(1,73)}
+    need(len(records)==92 and {r['paper_id']for r in records}==set(traces)==expected,'Article order')
     need((root/'article/Main/Figures').is_dir() and (root/'supplement/Supplement/Figures').is_dir(),
          'Supply the complete output root created by the artwork task')
     links=0
@@ -193,7 +193,7 @@ def publication(root):
         if sub:
             folder=root/'supplement'/outputs[name]
         else:
-            folder=root/'article'/Path(*Path(item['program_or_slide']).parts[1:-1])/'Rendered'/name
+            folder=(root/'article/operating'/name if label=='20' else root/'article'/Path(*Path(item['program_or_slide']).parts[1:-1])/'Rendered'/name)
         need(folder.resolve(strict=True).is_relative_to(root),'Unexpected plot folder',label)
         index=read(folder/'data_sources.csv')
         need({x['name']for x in plate}=={f.name for f in (folder/'data').glob('*.csv')},'File list',label)
@@ -240,7 +240,7 @@ def publication(root):
                     largest=max(largest,error)
             links+=1
         need(not plan,'Incomplete plot links',label)
-    need((links,len(seen),rows,fields,docs)==(462,446,140431,2141144,83),'Manuscript data coverage')
+    need((links,len(seen),rows,fields,docs)==(477,461,143269,2206894,87),'Manuscript data coverage')
     print('Manuscript figures',len(records),'quantitative mappings',docs,'data links',links,'distinct plot tables',len(seen))
     print('Selected rows',rows,'cells',fields,'largest relative deviation',largest)
 
