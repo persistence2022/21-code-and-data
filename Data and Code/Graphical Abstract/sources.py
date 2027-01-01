@@ -44,7 +44,7 @@ def worksheets(o,chartkind):
             for c,v in enumerate(['x_m','plus_nmN','minus_nmN']):n.write_number(j,c,float(r[v]),series)
     else:
         g=sheet('Sheet1',['Comparison','Peak gain excess in percent'],[56,37],TEAL)
-        names=['Separate settings under errors, upper bound','Shared setting under errors, lower bound',' ','Exact shared setting, larger optimum','Exact shared setting, individual optima']
+        names=['Separate settings under errors, upper bound','Shared setting under errors, lower bound',' ','Exact shared setting, larger optimum, upper bound','Exact shared setting, individual optima, lower bound']
         v=o['plot_pct']
         for j,(n,p) in enumerate(zip(names,[v[3],v[2],None,v[1],v[0]]),1):
             g.write_string(j,0,n,common)

@@ -1,6 +1,6 @@
 
 from pathlib import Path
-from decimal import Decimal
+from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
 from math import dist, hypot, isclose
 import csv
 
@@ -59,10 +59,11 @@ def bounds():
         require(target == Decimal('0.1') and low <= high, 'Tolerance')
         require((low > float(target) if not j else high < float(target)), 'Decision')
         require(record['classification'] == ('excluded' if not j else 'feasible'), key)
-        labels = {format(v, '.3f') for v in (low, high)}
-        require(len(labels) == 1, 'Increase display precision or show both bounds')
-        output.append(dict(low=low, high=high, value=(low + high) / 2,
-                           text=labels.pop() + '%', target=float(target)))
+        bound = Decimal(summary[key + ('_high_pct' if j else '_low_pct')])
+        shown = bound.quantize(Decimal('0.0001'), rounding=ROUND_CEILING if j else ROUND_FLOOR)
+        require((float(shown) >= high if j else float(shown) <= low), 'Outward rounding')
+        output.append(dict(low=low, high=high, value=float(bound),
+                           text=('≤' if j else '≥') + str(shown) + '%', target=float(target)))
     return output
 
 

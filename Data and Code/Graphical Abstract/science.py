@@ -1,6 +1,6 @@
 
 from base import *
-from decimal import Decimal as Dec
+from decimal import Decimal as Dec, ROUND_CEILING, ROUND_FLOOR
 from importlib.util import spec_from_file_location, module_from_spec
 def existing(pyfile):
     spec=spec_from_file_location(pyfile.stem,pyfile)
@@ -60,6 +60,10 @@ def material():
     assert Dec('.08181') < cap < Dec('.08182')
     o['robust']={'shared_lower':rlo,'shared_upper':rhi,'separate_upper':str(cap),'radius_ppm':1000}
     o['plot_pct']=[v['value'] for v in o['comparison']]+[float(rlo),float(cap)]
-    assert [v['text'] for v in o['comparison']]==['0.154%','0.030%']
+    assert [v['text'] for v in o['comparison']]==['≥0.1540%','≤0.0302%']
     assert [v<0.1 for v in o['plot_pct']]==[False,True,False,True]
+    step=Dec('0.0001')
+    o['decision_bounds']=['≥'+str(Dec(rlo).quantize(step,rounding=ROUND_FLOOR))+'%',
+                          '≤'+str(cap.quantize(step,rounding=ROUND_CEILING))+'%']
+    assert o['decision_bounds']==['≥0.1056%','≤0.0819%']
     return o

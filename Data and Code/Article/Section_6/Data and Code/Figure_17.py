@@ -1,4 +1,5 @@
 from Graphics import *
+from decimal import Decimal, ROUND_CEILING
 routes=(('P',SKY,'o'),('Q',VIO,'D'))
 def draw():
     sheet=Sheet(17,h=[186,185],topspace=23,left=[43,41,45,43],
@@ -27,6 +28,7 @@ def draw():
     b.grid(False)
     for sp in b.spines.values():sp.set_visible(False)
     b.tick_params(length=0,pad=3.)
+    exact=pd.read_csv(sheet.source/'settings.csv',dtype=str,keep_default_na=False)
     for r in part.itertuples():
         i,j=r.perturb_k_permille,r.perturb_d_permille
         assert r.common_decision in ('pass','exceeds')
@@ -36,7 +38,9 @@ def draw():
                        edgecolor=ORG if fail else ICE,lw=1.4 if fail else .35,zorder=1)
         b.add_patch(rect)
         label(b,i,j+.16,route,'#8B3707' if fail else INK,'center',s=9.3,weight='bold')
-        label(b,i,j-.17,format(1.e4*r.common_high_pct,'.1f'),INK,'center',s=10.1)
+        upper=Decimal(exact.loc[r.Index,'common_high_pct'])*10000
+        assert abs(float(upper)-1.e4*r.common_high_pct)<1.e-8
+        label(b,i,j-.17,str(upper.quantize(Decimal('0.0001'),rounding=ROUND_CEILING)),INK,'center',s=9.65)
     outside(b,3,[key('Peak excess (ppm)',INK,'none')]+[Patch(label=t,facecolor=f,edgecolor=g,lw=1.4 if g==ORG else .4)
             for t,f,g in [('Meets cap',PALE,ICE),('Exceeds cap',face(ORG,.26),ORG)]],handlelength=1.18,columnspacing=.94)
 

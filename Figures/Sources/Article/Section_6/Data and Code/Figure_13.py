@@ -21,8 +21,8 @@ def draw():
         pts(c,[border],[u['position_'+k.upper()+'_m']],None,col,ms,5.,k=='q')
     for ax in (b,c):mark(ax,border,GREY)
     pts(b,[border],[u.threshold_nm_N],None,INK,'o',4.5,True)
-    outside(b);label(c,1.30,43.4,'0.97488%',GREY,weight='bold')
-    label(c,1.30,38.4,'47.0182 m  or  28.0636 m',INK)
+    outside(b);label(c,1.30,43.4,f'{border:.4f}%',GREY,weight='bold')
+    label(c,1.30,38.4,f'{u.position_P_m:.4f} m  or  {u.position_Q_m:.4f} m',INK)
     leg(c,loc="upper right",nc=2,handlelength=1.42)
     from Station import Span, level
     basis=Span()
@@ -30,11 +30,11 @@ def draw():
     outer=R[(R['mode']=='same')&(R.eta==0)].position_m.iloc[0]
     axes(d,'Reference error bound (%)','Error threshold (nm/N)',(-.05,6.05),(4.,13.55),range(7),[4,6,8,10,12])
     for pos,co,sty,shape,idx in [(inner,ORG,'--','s',14),(outer,SKY,'-.','o',5)]:
-        curve(d,z.x,[level(basis.value(pos)[0],v0)for v0 in z.delta],f'{pos:.2f} m',co,sty,shape,(idx,32),1.08,4.,False,z=4)
+        curve(d,z.x,[level(basis.value(pos)[0],v0)for v0 in z.delta],f'{pos:.4f} m',co,sty,shape,(idx,32),1.08,4.,False,z=4)
     curve(d,z.x,z.best_nm_N,'Optimal',GRN,'-',None,lw=2.,z=2)
     dash(d,12,GREY,(0,(1.25,2.2)),.86)
     mark(d,border,GREY)
-    outside(d,3,handlelength=1.44,columnspacing=.92,handletextpad=.38)
+    outside(d,3,handlelength=1.25,columnspacing=.64,handletextpad=.31)
     label(d,5.92,12.48,'12 nm/N',GREY,'right')
     s.finish()
 

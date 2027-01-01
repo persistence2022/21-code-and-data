@@ -91,8 +91,8 @@ def difference(sl,o):
         for key,col in [('peak',BLUE),('trough',VIOLET)]:
             x,y=project(o[key]);v=o[key][1];sgn=(1 if v>0 else -1)
             orb(sl,'Extremum at '+key,x,y,7.5,7.5,col,WHITE,1.7)
-            txt=('%+.1f'%v).replace('-','−')
-            text(sl,'Value at '+key,txt,x+sgn*19,y-sgn*11,30,col,True,'left' if sgn>0 else 'right')
+            txt=('%+.4f'%v).replace('-','−')
+            formula(sl,'Value at '+key,[txt],x+sgn*78,y-sgn*15,26.7,132,col,bold=True)
         text(sl,'Field label','Deflection per unit tension',X0-1,425,32.3,INK,True,'left')
         formula(sl,'P minus Q',['P','−','Q'],X0+37,463,26.2,84,DIM)
         text(sl,'Deflection units','(nm/N)',X0+85,463,28,DIM,False,'left')

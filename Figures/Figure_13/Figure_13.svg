@@ -3687,7 +3687,7 @@ z
     </g>
    </g>
    <g id="text_49">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Times New Roman'; text-anchor: start; fill: #536a77" x="93.203821" y="241.619788" transform="rotate(-0 93.203821 241.619788)">0.97488%</text>
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Times New Roman'; text-anchor: start; fill: #536a77" x="93.203821" y="241.619788" transform="rotate(-0 93.203821 241.619788)">0.9749%</text>
    </g>
    <g id="text_50">
     <text xml:space="preserve" style="white-space: pre; font-size: 9.5px; font-family: 'Times New Roman'; text-anchor: start; fill: #183449" x="93.203821" y="265.237182" transform="rotate(-0 93.203821 265.237182)">47.0182 m  or  28.0636 m</text>
@@ -4715,37 +4715,37 @@ z
    </g>
    <g id="legend_4">
     <g id="line2d_95">
-     <path d="M 342.338648 192.028809 
-L 348.818648 192.028809 
-L 355.298648 192.028809 
+     <path d="M 339.368648 192.028809 
+L 344.993648 192.028809 
+L 350.618648 192.028809 
 " style="fill: none; stroke-dasharray: 3.996,1.728; stroke-dashoffset: 0; stroke: #c3520e; stroke-width: 1.08"/>
      <g>
-      <use xlink:href="#mb0b7a545c4" x="348.818648" y="192.028809" style="fill: #ffffff; stroke: #c3520e; stroke-width: 0.88; stroke-linejoin: miter"/>
+      <use xlink:href="#mb0b7a545c4" x="344.993648" y="192.028809" style="fill: #ffffff; stroke: #c3520e; stroke-width: 0.88; stroke-linejoin: miter"/>
      </g>
     </g>
     <g id="text_68">
-     <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: start; fill: #183449" x="358.718648" y="195.178809" transform="rotate(-0 358.718648 195.178809)">27.23 m</text>
+     <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: start; fill: #183449" x="353.408648" y="195.178809" transform="rotate(-0 353.408648 195.178809)">27.2298 m</text>
     </g>
     <g id="line2d_96">
-     <path d="M 396.498961 192.028809 
-L 402.978961 192.028809 
-L 409.458961 192.028809 
+     <path d="M 397.668961 192.028809 
+L 403.293961 192.028809 
+L 408.918961 192.028809 
 " style="fill: none; stroke-dasharray: 6.912,1.728,1.08,1.728; stroke-dashoffset: 0; stroke: #006ba6; stroke-width: 1.08"/>
      <g>
-      <use xlink:href="#mc77aa67894" x="402.978961" y="192.028809" style="fill: #ffffff; stroke: #006ba6; stroke-width: 0.88"/>
+      <use xlink:href="#mc77aa67894" x="403.293961" y="192.028809" style="fill: #ffffff; stroke: #006ba6; stroke-width: 0.88"/>
      </g>
     </g>
     <g id="text_69">
-     <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: start; fill: #183449" x="412.878961" y="195.178809" transform="rotate(-0 412.878961 195.178809)">47.20 m</text>
+     <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: start; fill: #183449" x="411.708961" y="195.178809" transform="rotate(-0 411.708961 195.178809)">47.1977 m</text>
     </g>
     <g id="line2d_97">
-     <path d="M 450.659273 192.028809 
-L 457.139273 192.028809 
-L 463.619273 192.028809 
+     <path d="M 455.969273 192.028809 
+L 461.594273 192.028809 
+L 467.219273 192.028809 
 " style="fill: none; stroke: #007d70; stroke-width: 2; stroke-linecap: round"/>
     </g>
     <g id="text_70">
-     <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: start; fill: #183449" x="467.039273" y="195.178809" transform="rotate(-0 467.039273 195.178809)">Optimal</text>
+     <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: start; fill: #183449" x="470.009273" y="195.178809" transform="rotate(-0 470.009273 195.178809)">Optimal</text>
     </g>
    </g>
   </g>

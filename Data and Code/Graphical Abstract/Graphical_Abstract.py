@@ -9,7 +9,7 @@ def bars(sl,o):
     x=1195.; w=248.; lim=.165; b=x+w*.1/lim
     t=203.;rh=85.
 
-    names=['Separate settings under errors, upper bound','Shared setting under errors, lower bound',' ','Exact shared setting, larger optimum','Exact shared setting, individual optima']
+    names=['Separate settings under errors, upper bound','Shared setting under errors, lower bound',' ','Exact shared setting, larger optimum, upper bound','Exact shared setting, individual optima, lower bound']
     colors=[TEAL,ORANGE,WHITE,TEAL,ORANGE]
     vs=o['plot_pct']
     pts=[vs[3],vs[2],None,vs[1],vs[0]]
@@ -36,7 +36,7 @@ def bars(sl,o):
         for j,(txt,val,clr) in enumerate([('Individual optima',o['comparison'][0]['text'],ORANGE),('Larger optimum',o['comparison'][1]['text'],TEAL)]):
             y=t+(.5+j)*rh
             text(sl,'Reference '+str(j+1),txt,975,y-1,28.5,INK,False,'left')
-            text(sl,'Minimax excess '+str(j+1),val,1553,y-1,36,clr,True)
+            formula(sl,'Minimax excess '+str(j+1),[val],1553,y-1,30.5,193,clr,bold=True)
     with block(sl,'Implementation uncertainty','The reference is the larger nominal optimum. Stiffness and damping can each deviate independently by 0.1 percent.'):
         text(sl,'Independent error condition','Independent stiffness and damping errors',976,402,31.4,INK,True,'left')
         formula(sl,'Coefficient error bounds',['±0.1%'],1018,442,26.5,110,DIM)
@@ -45,7 +45,7 @@ def bars(sl,o):
         text(sl,'Reference under errors','Larger optimum as reference',1168,442,27.5,DIM,False,'left')
         for j,txt in enumerate(['Shared setting','Separate settings']):
             text(sl,'Policy '+str(j+1),txt,975,t+rh*(3.5+j)-1,28.5,INK,False,'left')
-    for j,(msg,col) in enumerate([('≥0.1056%',ORANGE),('≤0.08182%',TEAL)]):
+    for j,(msg,col) in enumerate(zip(o['decision_bounds'],(ORANGE,TEAL))):
         formula(sl,'Bound for '+('sharing' if not j else 'path-specific tuning'),[msg],1553,t+rh*(3.5+j)-1,30.5,193,col,bold=True)
     text(sl,'Design consequence','Path identification restores feasibility',1306,680,35,TEAL,True)
 def render(sl,o):

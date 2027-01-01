@@ -89,7 +89,7 @@ def draw(work,inputs,obs):
     labels=[]
     for i,z in enumerate(display.itertuples()):
         ne=int(z.case.split('_')[0][1:])
-        labels.append(f'{float(z.tension_N)/1.e3:.2f}, {ne}')
+        labels.append(f'{float(z.tension_N)/1.e3:.4f}, {ne}')
         for j,(m0,ow)in enumerate(keys):
             sel=t[(t['case']==z.case)&(t.method==m0)&(t.owner==ow)]
             assert len(sel)==1

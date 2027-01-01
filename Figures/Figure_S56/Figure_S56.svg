@@ -7269,7 +7269,7 @@ z
       </g>
      </g>
      <g id="text_90">
-      <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: end; fill: #183449" x="344.891339" y="408.620117" transform="rotate(-0 344.891339 408.620117)">131.95, 768</text>
+      <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: end; fill: #183449" x="344.891339" y="408.620117" transform="rotate(-0 344.891339 408.620117)">131.9469, 768</text>
      </g>
     </g>
     <g id="ytick_33">
@@ -7279,7 +7279,7 @@ z
       </g>
      </g>
      <g id="text_91">
-      <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: end; fill: #183449" x="344.891339" y="389.620117" transform="rotate(-0 344.891339 389.620117)">131.95, 576</text>
+      <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: end; fill: #183449" x="344.891339" y="389.620117" transform="rotate(-0 344.891339 389.620117)">131.9469, 576</text>
      </g>
     </g>
     <g id="ytick_34">
@@ -7289,7 +7289,7 @@ z
       </g>
      </g>
      <g id="text_92">
-      <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: end; fill: #183449" x="344.891339" y="370.620117" transform="rotate(-0 344.891339 370.620117)">131.95, 384</text>
+      <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: end; fill: #183449" x="344.891339" y="370.620117" transform="rotate(-0 344.891339 370.620117)">131.9469, 384</text>
      </g>
     </g>
     <g id="ytick_35">
@@ -7299,7 +7299,7 @@ z
       </g>
      </g>
      <g id="text_93">
-      <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: end; fill: #183449" x="344.891339" y="351.620117" transform="rotate(-0 344.891339 351.620117)">26.39, 576</text>
+      <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: end; fill: #183449" x="344.891339" y="351.620117" transform="rotate(-0 344.891339 351.620117)">26.3894, 576</text>
      </g>
     </g>
     <g id="ytick_36">
@@ -7309,11 +7309,11 @@ z
       </g>
      </g>
      <g id="text_94">
-      <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: end; fill: #183449" x="344.891339" y="332.620117" transform="rotate(-0 344.891339 332.620117)">26.39, 384</text>
+      <text style="font-size: 9px; font-family: 'Times New Roman'; text-anchor: end; fill: #183449" x="344.891339" y="332.620117" transform="rotate(-0 344.891339 332.620117)">26.3894, 384</text>
      </g>
     </g>
     <g id="text_95">
-     <text style="font-size: 10px; font-family: 'Times New Roman'; text-anchor: middle; fill: #183449" x="296.983135" y="367.5" transform="rotate(-90 296.983135 367.5)">Tension (kN), elements</text>
+     <text style="font-size: 10px; font-family: 'Times New Roman'; text-anchor: middle; fill: #183449" x="287.983135" y="367.5" transform="rotate(-90 287.983135 367.5)">Tension (kN), elements</text>
     </g>
    </g>
    <g id="patch_20">
