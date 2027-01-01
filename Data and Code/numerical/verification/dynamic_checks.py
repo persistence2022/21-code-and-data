@@ -2,7 +2,7 @@ from __future__ import annotations
 from hashlib import sha256 as _sha256
 def _identity(value):
     return _sha256(value.encode('utf-8')).hexdigest()
-import argparse,csv,datetime,hashlib,json,os,platform,sys,time
+import argparse,csv,hashlib,json,os,platform,sys,time
 from pathlib import Path
 from multiprocessing import get_context
 from functools import lru_cache
@@ -190,8 +190,7 @@ def main():
     save(dest/'cost.csv',costs)
     summary={k:max(v[k]for v in terminal if v[k]is not None)for k in ['rho','mode_change','step_change','rel_gain_change','static_error']}
     summary.update(branch_count=len(keys),settings=expected,checks=len(terminal),runs=len(rows),
-        exceptions=sum(1-r['within_diagnostics']for r in terminal),elapsed_s=time.perf_counter()-t0,workers=a.workers,
-        utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+        exceptions=sum(1-r['within_diagnostics']for r in terminal),elapsed_s=time.perf_counter()-t0,workers=a.workers)
     print(json.dumps(summary,indent=2),flush=True)
     (dest/'summary.json').write_text(json.dumps(summary,indent=2),'utf8')
     files={k:digest(dest/k)for k in ['cost.csv','convergence.csv','checks.csv','summary.json']}

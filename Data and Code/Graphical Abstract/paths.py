@@ -1,4 +1,4 @@
-"""Matched geometry and the P-minus-Q displacement field on a common span."""
+
 from native import *
 from rotor import at
 X0,X1=408.,913.
@@ -11,7 +11,7 @@ def shape_edges(o):
     stations=[(0.,o['chord'][0][1]/2)]+[(r-1.5,c/2) for r,c in o['chord']]+[(61.5,o['chord'][-1][1]/2)]
     return [(mx(x),my(e)) for x,e in stations]
 def focus(sl,o):
-    # A projection fan associates the enlarged offset diagram with the highlighted blade.
+
     a=at(-20,.70)
     xy=shape_edges(o)
     cap=[(x,y-14) for x,y in xy]
@@ -32,7 +32,7 @@ def focus(sl,o):
             if i in [0,7]:continue
             line(sl,'Guide station '+str(i),(mx(x),lo),(mx(x),TOP),'8EB1C6',1.1,'sysDot')
     coords=[[(mx(x),my(y)) for x,y in route] for route in o['paths']]
-    # The anchor to guide 1 and guide 6 to the tip are common segments.
+
     for prof,label,col in [(1,'Q',VIOLET),(0,'P',BLUE)]:
         with block(sl,'Path '+label,'Six guide stations. The four intermediate offsets reflect about a common line.'):
             for j in range(1,6):

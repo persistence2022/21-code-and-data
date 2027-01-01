@@ -117,5 +117,5 @@
       "05420abd88a2119531923d8196d6d6fef670dbbfcaad034d38e8aa434d31376a"
     ]
   ],
-  "note": "Each command acts on both paths at $a=1.20\\,\\text{m}$ with 576 elements and $H=8$. P and Q target the named path. Joint minimizes the worst relative loss. Retain uses the unloaded calibration. Force and travel are separate maxima per unit tip force norm over all nine channels from 5 to 9 rad/s. At tip uses each path at its own tip peak. Band uses separate maxima. Each switch equals the larger force divided by the larger travel across paths. Entries are rounded interval midpoints."
+  "note": "At a=1.20 m on 576 elements with H=8, P and Q target individual paths. Joint minimizes worst relative loss. Retain keeps unloaded tuning. Ratios use force and travel across paths at tip peaks or separate maxima. Entries are rounded interval midpoints."
 }

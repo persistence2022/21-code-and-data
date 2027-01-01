@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 import tempfile
 from spectral_table import digest,entries,spread,require,BASE
+from demand_table import table_labels
 
 FILS=['Table_S17.csv','Table_S17.json']
 KEYS={'C2':'add(+1)','L3':'add(-2,+1)','U2':'add(-1)'}
@@ -15,6 +16,7 @@ def nearest(array,column):
     return str(val.quantize(Decimal('0.0001'),rounding=ROUND_FLOOR))
 
 def make(src,dst):
+    title,remark=table_labels('S17')
     src=Path(src).resolve(strict=True)
     dst=Path(dst).resolve()
     for z in (BASE,src):
@@ -38,20 +40,11 @@ def make(src,dst):
             require(changes==sum(int(v['changed']) for v in by if v['channel']==tag and v['H']==h),
                     'Changes of ranking')
             lines.append([tag,h,*items,nearest(group,'fixed'),nearest(group,'free'),str(changes)])
-    info=dict(id='S17',section='S17.5.3',title='Resolution of rankings at fixed physical commands',
+    info=dict(id='S17',section='S17.5.3',title=title,
         headers=['Input','Cutoff','Joint\nlow','Joint\nhigh','Retain\nlow','Retain\nhigh','Fixed\ngap','Free\ngap','Shifts'],
         widths=[15,16,22,22,22,22,18,18,15],data=lines,right=1,
         origins=[['common_orders/'+n,len(x),digest(src/n)]for n,x in [('paired.csv',cases),('summary.csv',by)]],
-        note=('Deviations of the P to Q travel ratio from unity are in parts per million. '
-              'C2 adds the first positive sideband to the carrier under a collective input at 1.00 rad/s. '
-              'L3 adds the second negative and first positive sidebands under the lower travelling input at 1.27 rad/s. '
-              'U2 adds the first negative sideband under the upper travelling input at 1.00 rad/s. '
-              'Each cutoff is the largest retained order on either side. '
-              'For each selected reconstruction, low and high span the separate peak ratios over 384, 576 and 768 elements at 26.3894 and 131.9469 kN. '
-              'Commands come from the 576-element model with eight orders per side and stay fixed at each tension. '
-              'Gaps give the smallest distance to equal travel over all 1104 comparisons per row at the common midpoint and at separate peaks. '
-              'Shifts count changes of rank between these frequency choices. '
-              'Each set of 92 reconstructions uses the complete output, the carrier and the single deletions and single or paired additions available within six orders on each side.'))
+        note=(remark))
     for f in FILS:
         require((dst/f).resolve()==dst/f,'Redirected table')
     with (dst/FILS[0]).open('w',encoding='utf-8-sig',newline='')as handle:

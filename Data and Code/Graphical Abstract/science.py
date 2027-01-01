@@ -1,4 +1,4 @@
-"""Trace each graphical comparison to the article and its computational inputs."""
+
 from base import *
 from decimal import Decimal as Dec
 from importlib.util import spec_from_file_location, module_from_spec
@@ -38,7 +38,7 @@ def material():
     o['curve_count']=len(o['curve'])
     o['peak']=max(o['curve'],key=lambda t:t[1])
     o['trough']=min(o['curve'],key=lambda t:t[1])
-    # Match the zero-pretension case on the 576-element grid with 8 harmonics.
+
     ekey='n576_H8_load0'
     impl=[r for r in rows(N/'implementation_results/cases.csv') if r['case']==ekey]
     assert all(i['cover_complete']=='1' and Dec(i['robust_lower_pct'])>Dec('.1') for i in impl)

@@ -1,4 +1,4 @@
-"""Build the editable graphical abstract from the supplied data and export its vector PDF."""
+
 from native import *
 from presentation import create,prepare
 from science import material
@@ -8,7 +8,7 @@ def topology(sl):
 def bars(sl,o):
     x=1195.; w=248.; lim=.165; b=x+w*.1/lim
     t=203.;rh=85.
-    # Excel data order is bottom to top on a native horizontal category chart.
+
     names=['Separate settings under errors, upper bound','Shared setting under errors, lower bound',' ','Exact shared setting, larger optimum','Exact shared setting, individual optima']
     colors=[TEAL,ORANGE,WHITE,TEAL,ORANGE]
     vs=o['plot_pct']
@@ -49,8 +49,6 @@ def bars(sl,o):
         formula(sl,'Bound for '+('sharing' if not j else 'path-specific tuning'),[msg],1553,t+rh*(3.5+j)-1,30.5,193,col,bold=True)
     text(sl,'Design consequence','Path identification restores feasibility',1306,680,35,TEAL,True)
 def render(sl,o):
-    from sources import sources
-    sources(sl)
     create(sl,o)
     with block(sl,'Rotation objective'):
         text(sl,'Dynamic comparison','Inerter tuning in rotation',1399,47,42,INK,True)

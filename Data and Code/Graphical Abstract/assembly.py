@@ -1,4 +1,4 @@
-"""Native solid surfaces in place of Office gradient bitmaps."""
+
 from native import *
 from rotor import at,ellipse_arc,arc_arrow,CX,CY,RR,SX,phi
 def mix(a,b,t):
@@ -9,7 +9,7 @@ def plane(sl):
         for j in range(3):
             a=phi+120*j
             c=('C3E7F5','D7EAF5','D0E6F1')[j]
-            # Overlapping azimuthal contours delineate a blade passage.
+
             for k in range(16):
                 low=a-112+k*6.7
                 end=a-1.5
@@ -29,7 +29,7 @@ def facets(sl):
     h1,h2=10.4,17.7
     with block(sl,'Tower shell and fixed base','The hub is carried by a tapered elastic tower.'):
         def tower_edge(r,f):return x+(r*2-1)*(h1+f*(h2-h1)), CY+f*(bottom-CY)
-        # Facets give axial highlights without any bitmap or non-editable effects.
+
         tints=[(0,'547E98'),(.03,'85ADBF'),(.08,'B2CFDC'),(.14,'D1E3EB'),(.22,'E8F3F6'),(.30,'F6FBFD'),(.41,'E1EEF5'),(.50,'D2E6F1'),(.59,'BED7E5'),(.67,'A3C2D4'),(.74,'88ACBF'),(.805,'7398B0'),(.855,'5B829A'),(.90,'47697E'),(.96,'6B91A5')]
         for k,(s,c) in enumerate(tints):
             poly(sl,'Tower facet '+str(k+1),[tower_edge(s,0),tower_edge(1,0),tower_edge(1,1),tower_edge(s,1)],c)

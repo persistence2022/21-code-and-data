@@ -1,4 +1,4 @@
-"""Editable PowerPoint charts and a native Office equation."""
+
 from lxml import etree as ET
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData, XyChartData

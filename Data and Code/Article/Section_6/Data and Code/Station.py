@@ -120,7 +120,7 @@ def calculate():
         near(x,r['position_m'],1.e-8)
         near(fixed,r['at_old_position_nm_N'],1.e-10)
         require(r['larger']==who and [m[k]for k in ('Station (m)','Larger','Best (nm/N)','Fixed (nm/N)')]==
-                [f'{x:.4f}',who,f'{best:.5f}',f'{fixed:.5f}'],'Rounded entries in Table 5')
+                [f'{x:.4f}',who,f'{best:.4f}',f'{fixed:.4f}'],'Rounded entries in Table 5')
         records.append(dict(load=r['mode'],reference_bound=r['relative_reference'],station_m=x,larger=who,
                             threshold_nm_N=best,old_station_m=xfix,old_threshold_nm_N=fixed,
                             change_nm_N=best-fixed,finite_element_abs_change_nm_N=r['abs_change_nm_N']))

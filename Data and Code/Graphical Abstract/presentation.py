@@ -27,20 +27,20 @@ def powerpoint_edit(app,pr):
     flow.Line.EndArrowheadLength=2;flow.Line.EndArrowheadWidth=2
     flow.Shadow.Visible=0
     flow.AlternativeText='From three matched stationary readings to rotating inerter tuning'
-    # The terminal schematic is expanded from Fig. 1(c). Keep its common port in register.
+
     device=shape.Item('Parallel terminal')
     device.Top=device.Top+(50.0-(device.Top+device.Height*53./110.))
     info['port_y_pt']=device.Top+device.Height*53./110.
-    # Set chart spacing and the response stroke through desktop PowerPoint.
+
     tune=shape.Item('Excess relative to the selected optimum').Chart
     tune.ChartGroups(1).GapWidth=144
     cur=shape.Item('Spanwise deflection difference').Chart
     cur.SeriesCollection(1).Format.Line.Weight=4.75
     info['chart_gap']=tune.ChartGroups(1).GapWidth
     info['line_width']=cur.SeriesCollection(1).Format.Line.Weight
-    # Use named ranges to retain separate scientific objects inside logical groups.
+
     def collect(group,children):
-        # Numeric selection avoids selection-pane localization.
+
         names={s.Name:k for k,s in enumerate(shape,1)}
         ix=[names[n] for n in children]
         target=shape.Range(tuple(ix)).Group()
@@ -49,10 +49,9 @@ def powerpoint_edit(app,pr):
     collect('Reflected cable paths',['Projection from the rotating blade','Path Q','Path P','Shared attachment geometry','Path key'])
     collect('Blade assembly',['Tower shell and fixed base','Blade 3','Blade 2','Blade 1 in detail','Hub and spinner'])
     collect('Transfer functions',['Inertial contrast','Difference in inertial cross moments','Consequence of the moment gap'])
-    # Leave both editable native charts independent in the Selection Pane.
+
     collect('Peak excess and decision',['Limit on peak gain','Exact settings','Implementation uncertainty','Bound for sharing','Bound for path-specific tuning','Design consequence'])
     collect('Operating conditions',['Study conditions','Common operating conditions'])
-    info['note_shapes']=pr.Slides(1).NotesPage.Shapes.Count
     pr.Save()
     info['after']=record(pr)
     return info
@@ -66,6 +65,7 @@ def prepare(target,gen,finalize):
     root.mkdir(parents=True,exist_ok=False)
     file=root/'graphical_abstract_final.pptx'
     pdf=file.with_suffix('.pdf')
+    pr.core_properties.subject = 'Graphical Abstract'
     pr.save(str(file))
     pythoncom.CoInitialize()
     app,old,items,p=office.open_hidden_copy(com,office.norm(file),False)

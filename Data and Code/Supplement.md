@@ -71,11 +71,11 @@ The numerical and drawing calculations use the following environment. The numeri
 
 | Component | Environment |
 |---|---|
-| Host | Windows 11 on a 64-bit system |
-| Interpreter | Python 3.12.16 |
-| Numerical work | NumPy 2.5.5, SciPy 1.18.1, pandas 3.1.2 and mpmath 1.3.0 |
-| Drawing | Matplotlib 3.11.2 and fontTools 4.69.1 |
-| Native beam and tower calculations in the full calculation | MATLAB R2024b |
+| Host | 64-bit Windows |
+| Interpreter | Python |
+| Numerical work | NumPy, SciPy, pandas and mpmath |
+| Drawing | Matplotlib and fontTools |
+| Native beam and tower calculations in the full calculation | MATLAB |
 | Native illustration and document editing | Microsoft PowerPoint and Word for Windows, Times New Roman and Cambria Math |
 
 ## Inputs to the full solver

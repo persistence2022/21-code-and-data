@@ -4,6 +4,9 @@ from decimal import Decimal
 BASE=Path(__file__).resolve().parents[1]
 def entries(p):
     with p.open(encoding='utf-8-sig',newline='')as f:return list(csv.DictReader(f))
+def table_labels(num):
+    row,=[r for r in entries(BASE/'Captions.csv') if r['Kind']=='Table' and r['Number']==num]
+    return row['Caption'].removeprefix('Table '+num+' ').split('. Note. ',1)
 def match(rows,**kwargs):
     row,=[r for r in rows if all(r[k]==str(v)for k,v in kwargs.items())]
     return row
@@ -13,6 +16,7 @@ def average(row,key):
     return format((a+b)/2,'.4f')
 def digest(f):return hashlib.sha256(f.read_bytes()).hexdigest()
 def make(root,destination):
+    title,remark=table_labels('7')
     folder=Path(root).resolve(strict=True)
     dst=Path(destination).resolve()
     for src in (BASE,folder):
@@ -34,10 +38,10 @@ def make(root,destination):
             p=format(Decimal(force['tension_N'])/1000,'.4f')
             rows.append([p,label,average(force,'P'),average(force,'Q'),average(travel,'P'),average(travel,'Q'),
                          average(tip,'switch_MNm'),average(band,'switch_MNm')])
-    q=dict(id='7',section='7.2',title='Peak elastic force, device travel and switch ratios for the matched paths',
+    q=dict(id='7',section='7.2',title=title,
         headers=['Tension\n(kN)','Command','Force P\n(N/N)','Force Q\n(N/N)','Travel P\n(μm/N)','Travel Q\n(μm/N)','At tip\n(MN/m)','Band\n(MN/m)'],
         widths=[21,23,21,21,21,21,21,21],data=rows,right=2,origins=origin,
-        note='Each command acts on both paths at $a=1.20\\,\\text{m}$ with 576 elements and $H=8$. P and Q target the named path. Joint minimizes the worst relative loss. Retain uses the unloaded calibration. Force and travel are separate maxima per unit tip force norm over all nine channels from 5 to 9 rad/s. At tip uses each path at its own tip peak. Band uses separate maxima. Each switch equals the larger force divided by the larger travel across paths. Entries are rounded interval midpoints.')
+        note=remark)
     (dst/'Table_7.json').write_text(json.dumps(q,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     with (dst/'Table_7.csv').open('w',encoding='utf-8-sig',newline='')as f:
         writer=csv.writer(f)

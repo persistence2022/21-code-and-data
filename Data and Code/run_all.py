@@ -119,6 +119,12 @@ def main():
             call(HERE/'Rebuild.py','--work',w/'supplement')
         if task=='artwork':
             call(CHECK/'figure_values.py',w)
+            import shutil
+            source = HERE/'Captions.csv'
+            target = w/'Captions.csv'
+            shutil.copyfile(source,target)
+            if sha(source)!=sha(target):
+                raise IOError('Caption transfer failed')
         if task=='gravity':
             call(HERE/'Gravity.py','--smoke','--work',w/'small')
             call(HERE/'Gravity.py','--work',w/'all')

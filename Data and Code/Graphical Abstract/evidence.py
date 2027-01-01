@@ -1,4 +1,4 @@
-"""Read cable geometry, static responses and the minimax comparison for one rotor."""
+
 from pathlib import Path
 from decimal import Decimal
 from math import dist, hypot, isclose
@@ -25,7 +25,7 @@ def one(rows, **keys):
 
 
 def bounds():
-    """The relative objective uses a different denominator for each choice of reference."""
+
     summary = one(table(OPT.parent / 'summary.csv'), n_el=576, H=8, micro=0)
     single = table(OPT / 'denominators.csv')
     boxes = table(OPT / 'optimum.csv')

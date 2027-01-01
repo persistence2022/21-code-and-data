@@ -1,4 +1,4 @@
-"""Format the editable workbook headers and keep only article metadata."""
+
 import io
 import zipfile
 from lxml import etree as ET

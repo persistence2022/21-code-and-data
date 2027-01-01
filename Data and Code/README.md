@@ -2,7 +2,7 @@
 
 This directory holds the structural inputs, solver, computed responses and figure programs. The main entry point is [run_all.py](run_all.py). Keep this directory next to Figures, Tables and References. [Files.csv](Files.csv) contains the relative paths, byte counts and SHA-256 digests for these four directories except the inventory itself. Extract the complete directory tree before running the programs. Preserve UTF-8 text and CSV line endings.
 
-[Captions.csv](Captions.csv) links each figure and table to the corresponding English caption and file location. Subscripts and superscripts in the text export use underscores and carets. Use the Word equations for the typeset notation. The editable diagrams are in the numbered figure folders. Each Sources directory contains an Index.csv file listing the source files for the quantitative plots and the scripts they import. Run those scripts through this directory so their input paths resolve relative to the data.
+[Captions.csv](Captions.csv) links each figure and table to the corresponding English caption and file location. Subscripts and superscripts in the text export use underscores and carets. Use the Word equations for the typeset notation. The editable diagrams are in the numbered figure folders. The `artwork` task produces the article figures. The `figures` task groups the numerical results into solver diagnostics. Their panel counts differ from those of the article in Figs. 1, 11, 12, 15, 18 and S63. Each Sources directory contains an Index.csv file listing the source files for the quantitative plots and the scripts they import. Run those scripts through this directory so their input paths resolve relative to the data.
 
 ## Choose the calculation
 
@@ -73,7 +73,7 @@ For a full calculation, follow [Reproduction.md](Reproduction.md). It gives the 
 | `curvature` | Contact thresholds, integration, modal convergence and decomposition of response differences |
 | `calibration` | Separate gain references on the two grids and bounds on joint tolerances |
 
-The combined artwork task checks 447 quantitative links and seven parameter links for the editable drawings. It compares the rendered vectors and tests the 446 plotted tables against their scientific sources. Figure S45 uses one table with two inputs. To repeat only these checks, keep both output folders and use the parent directory as shown below.
+The combined artwork task writes the figure captions and table notes to `Captions.csv` in the output directory. The file identifies the corresponding source under the supplied directory structure. The same task checks 447 quantitative links and seven parameter links for the editable drawings. It compares the rendered vectors and tests the 446 plotted tables against their scientific sources. Figure S45 uses one table with two inputs. To repeat only these checks, keep both output folders and use the parent directory as shown below.
 
 ```powershell
 Invoke-RotorAnalysis --task plot-values --artwork (Join-Path $work 'artwork')

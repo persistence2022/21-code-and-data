@@ -1,4 +1,4 @@
-"""Vector projection of the three-bladed rotor in Figs. 1 and 2."""
+
 from native import *
 CX,CY,RR,SX=206,310,277,.670
 phi=-20.
@@ -16,7 +16,7 @@ def ellipse_arc(a,b,r=1.0):
         points.append((x-d*RR*SX*r*sin(radians(aa)),y+d*RR*r*cos(radians(aa)),xx+d*RR*SX*r*sin(radians(ab)),yy-d*RR*r*cos(radians(ab)),xx,yy))
     return points
 def arc_arrow(sl,name,start,stop,r,col,lw):
-    # The geometry is the native Office arc, clockwise in screen coordinates.
+
     sh=sl.shapes.add_shape(MSO_SHAPE.ARC,Pt(CX-r*RR*SX),Pt(CY-r*RR),Pt(2*r*RR*SX),Pt(2*r*RR))
     clean_shape(sh,name,None,col,lw,cap='flat',end='triangle')
     av=sh._element.find('.//'+qn('a:avLst'));av.clear()

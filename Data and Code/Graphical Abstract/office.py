@@ -1,4 +1,4 @@
-"""Use a windowless desktop PowerPoint presentation and the final saved native file."""
+
 from base import *
 from science import existing
 import time,gc,pythoncom
@@ -36,9 +36,7 @@ def export(src,pdf,preview=None):
                 data['series'][sh.Name]={'length':len(vals),'min':min(v for v in vals if v is not None),'max':max(v for v in vals if v is not None)}
                 del cc
         assert sorted(p['length'] for p in data['series'].values())==[5,1079]
-        note=slide.NotesPage.Shapes.Placeholders(2).TextFrame.TextRange.Text
-        data['notes_characters']=len(note)
-        assert all(s in note for s in ['Fig. 7','Fig. 9','Fig. 16','Fig. 17','Table 2','Eq. (28)','S14'])
+        assert not slide.NotesPage.Shapes.Placeholders(2).TextFrame.TextRange.Text.strip()
         del sh,slide
         pr.ExportAsFixedFormat(str(pdf),2,2,0,1,1,0,pr.PrintOptions.Ranges.Add(1,1),4,'',False,True,True,False,False)
         if preview:

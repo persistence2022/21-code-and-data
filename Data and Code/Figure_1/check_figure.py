@@ -1,4 +1,4 @@
-"""Check Figure 1 in the article archive against the mechanical model and input tables."""
+
 from pathlib import Path
 from zipfile import ZipFile
 import math,csv,io,json

@@ -1,7 +1,7 @@
 {
   "id": "S17",
   "section": "S17.5.3",
-  "title": "Resolution of rankings at fixed physical commands",
+  "title": "Travel ranking across resolutions at fixed commands",
   "headers": [
     "Input",
     "Cutoff",
@@ -138,5 +138,5 @@
       "37657436ed4a84ba73bd191202fdb2b6e86abfafa753720b84181bf282c26b56"
     ]
   ],
-  "note": "Deviations of the P to Q travel ratio from unity are in parts per million. C2 adds the first positive sideband to the carrier under a collective input at 1.00 rad/s. L3 adds the second negative and first positive sidebands under the lower travelling input at 1.27 rad/s. U2 adds the first negative sideband under the upper travelling input at 1.00 rad/s. Each cutoff is the largest retained order on either side. For each selected reconstruction, low and high span the separate peak ratios over 384, 576 and 768 elements at 26.3894 and 131.9469 kN. Commands come from the 576-element model with eight orders per side and stay fixed at each tension. Gaps give the smallest distance to equal travel over all 1104 comparisons per row at the common midpoint and at separate peaks. Shifts count changes of rank between these frequency choices. Each set of 92 reconstructions uses the complete output, the carrier and the single deletions and single or paired additions available within six orders on each side."
+  "note": "Values give the ratio of travel on P to that on Q minus unity in ppm. C2 adds the first positive sideband to the carrier for the collective input at 1.00 rad/s. L3 adds the second negative and first positive sidebands for the lower travelling input at 1.27 rad/s. U2 adds the first negative sideband for the upper travelling input at 1.00 rad/s. The cutoff gives the largest retained order per side. Low and high bound the separate peak ratios for these selections across 384, 576 and 768 elements at 26.3894 and 131.9469 kN. Commands from 576 elements with eight orders per side remain fixed at each tension. Fixed gap and Free gap give the minimum distances to unity over 1104 comparisons per row at the common midpoint and at separate maxima, respectively. Shifts count rank changes between these rules. The 92 selections include the complete output, carrier, single deletions and single or paired additions within six orders per side."
 }

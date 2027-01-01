@@ -114,7 +114,7 @@
     ]
   ],
   "right": 1,
-  "title": "Effect of frequency selection and sideband content on travel ranking",
+  "title": "Travel ranking by frequency rule and sideband selection",
   "widths": [
     16,
     24,
@@ -126,7 +126,7 @@
     14,
     16
   ],
-  "note": "The differences of P to Q peak travel ratios from unity are in parts per million. Each path has its own maximizing carrier frequency from 5 to 9 rad/s. Low and high bound all four combinations of joint or retained tuning and initial tension of 26.3894 or 131.9469 kN on the 5 MW rotor with 576 elements and eight sidebands on each side. C, L and U denote collective, lower and upper travelling inputs. Indices 1, 2 and 3 denote speeds of 0.75, 1.00 and 1.27 rad/s. The addition counts give changes from the carrier ranking in 64 single and 480 paired additions. Omission counts refer to the complete ranking in 64 deletions. Peak shift counts changes of rank from a common frequency to separate maxima in 616 comparisons per row. The common frequency averages the two complete travel peak witnesses. The same response coefficients enter every reconstruction at a given frequency.",
+  "note": "Values give the ratio of peak travel on P to that on Q minus unity in ppm. Each path selects its own peak frequency from 5 to 9 rad/s. Low and high enclose the four ratios for joint and retained settings at 26.3894 and 131.9469 kN on the 5 MW rotor with 576 elements and eight orders per side. C, L and U denote collective, lower and upper travelling inputs. Indices 1, 2 and 3 denote 0.75, 1.00 and 1.27 rad/s. Add one and Add two count changes from the carrier ranking in 64 single and 480 paired additions. Omit one counts changes from the complete ranking in 64 deletions. Peak shift counts changes between the midpoint of the estimated peak frequencies for complete travel and the separate maxima in 616 comparisons per row. Each frequency uses the same solved coefficients across reconstructions.",
   "origins": [
     [
       "spectral/outcome.csv",

@@ -1,29 +1,9 @@
-"""Scientific source notes and editable data behind the two chart objects."""
+
 from native import *
 import xlsxwriter
 import platform,io
 formats=existing(A/'properties.py')
 write_xml=formats.write
-
-def sources(sl):
-    notes=[
-       ('Rotor and device','Figs. 1(a) to 1(c), 2(a) and 2(c). The schematic uses the 5 MW blade chord stations. The spring, damper and inerter act in parallel.'),
-       ('Cable geometry','Table 2 and Fig. 7(a). Four guide offsets reflect while all seven segment lengths and both terminal actions match. Offsets are enlarged. The reflection amplitude is half the distance between the offset vectors.'),
-       ('Stationary tests','Sections 2.3 and 4.1. The first-mode coupling and the static self and cross compliances match. Fig. 7(c) gives the difference in deflection per unit cable tension at 1,079 spanwise stations in the embedded worksheet.'),
-       ('Transfer functions','Eq. (28), Fig. 9(a) and Section S13. The static deflections under cable and tip loads have a larger mass-weighted overlap on P than on Q. This separates the transfer slopes.'),
-       ('Shared tuning','Section 6.4 and Fig. 16(b) and (c). Peak tip gain is maximized over the stated speeds and carrier band with 576 elements per blade and harmonic order eight. Bounds of 0.15408% to 0.15429% and 0.02997% to 0.03018% give the two rounded estimates.'),
-       ('Tuning errors','Sections 6.5 and 6.6, Fig. 17(d), Tables S13 and S14 and Eq. (S54). Both bounds use the larger nominal optimum. Adverse error pairs exclude sharing. The upper bound for separate settings covers the full error square.'),
-    ]
-    f=sl.notes_slide.notes_text_frame
-    f.clear()
-    for j,(name,scope) in enumerate(notes):
-        p=f.add_paragraph() if j else f.paragraphs[0]
-        p.space_after=Pt(3)
-        for data,b in [(name+'. ',True),(scope,False)]:
-            r=p.add_run();r.text=data
-            r.font.size=Pt(10.8);r.font.name=FONT;r.font.bold=b;r.font.color.rgb=rgb(INK)
-            r._r.get_or_add_rPr().set('lang','en-US')
-    return notes
 
 def worksheets(o,chartkind):
     f=io.BytesIO()
@@ -105,7 +85,7 @@ def normalize_fonts(parts):
                 dirty=True
         if dirty:parts[k]=write_xml(root)
 def tidy(p,o):
-    # Do not alter slide geometry or numerical caches. Preserve native Office fallback parts.
+
     files=formats.unpack(p)
     formats.metadata(files)
     normalize_fonts(files)
@@ -115,7 +95,7 @@ def tidy(p,o):
                 kind='curve' if b'P minus Q' in wk.read('xl/sharedStrings.xml') else 'decision'
                 if kind=='decision':assert b'Peak gain excess' in wk.read('xl/sharedStrings.xml')
             files[key]=worksheets(o,kind)
-    # Office can write absolute working paths into extension metadata on save.
+
     for k,b in list(files.items()):
         if k.startswith('ppt/') and k.endswith('.xml') and b'absPath' in b:
             root=ET.fromstring(b)

@@ -4,7 +4,7 @@ import tempfile
 import json
 from decimal import Decimal,ROUND_FLOOR,ROUND_CEILING
 from pathlib import Path
-from demand_table import digest,entries
+from demand_table import digest,entries,table_labels
 from spectral_angles import require
 
 from locations import ROOT as BASE
@@ -19,6 +19,7 @@ def spread(rows,prefix):
            for x,mode in [(v,ROUND_FLOOR),(w,ROUND_CEILING)]]
 
 def make(root,destination):
+    title,remark=table_labels('S16')
     src=Path(root).resolve(strict=True)
     dst=Path(destination).resolve()
     for z in (BASE,src):
@@ -47,20 +48,10 @@ def make(root,destination):
             moved=sum(int(r['free'])*int(r['fixed'])<0 for r in cases)
             require(moved==sum(int(v['differences'])for v in subset),'Protocol count')
             lines.append([code,*spread(subset,'carrier'),*spread(subset,'full'),*counts,str(moved)])
-    note=('The differences of P to Q peak travel ratios from unity are in parts per million. '
-          'Each path has its own maximizing carrier frequency from 5 to 9 rad/s. '
-          'Low and high bound all four combinations of joint or retained tuning and initial tension of '
-          '26.3894 or 131.9469 kN on the 5 MW rotor with 576 elements and eight sidebands on each side. '
-          'C, L and U denote collective, lower and upper travelling inputs. '
-          'Indices 1, 2 and 3 denote speeds of 0.75, 1.00 and 1.27 rad/s. '
-          'The addition counts give changes from the carrier ranking in 64 single and 480 paired additions. '
-          'Omission counts refer to the complete ranking in 64 deletions. '
-          'Peak shift counts changes of rank from a common frequency to separate maxima in 616 comparisons per row. '
-          'The common frequency averages the two complete travel peak witnesses. '
-          'The same response coefficients enter every reconstruction at a given frequency.')
+
     info=dict(id='S16',section='S17.5.2',headers=COLUMNS,data=lines,right=1,
-        title='Effect of frequency selection and sideband content on travel ranking',
-        widths=[16,24,24,24,24,14,14,14,16],note=note,
+        title=title,
+        widths=[16,24,24,24,24,14,14,14,16],note=remark,
         origins=[['spectral/'+n,len(records),digest(src/n)]for n,records in
                   [('outcome.csv',summary),('comparison.csv',pairs)]])
     for name in ARTIFACTS:

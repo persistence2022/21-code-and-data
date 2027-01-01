@@ -1,4 +1,4 @@
-"""Editable PowerPoint vector primitives. Dimensions are in points."""
+
 from base import *
 from copy import deepcopy
 from pptx import Presentation
@@ -87,7 +87,7 @@ def text(sl,name,msg,x,y,size,col=INK,bold=False,align='center',width=None,it=Fa
         sub(ep,'a:latin',typeface=FONT)
     return sh
 def formula(sl,name,terms,x,y,size,w,col=INK,align='center',bold=False):
-    """PPT native a14:m equation with separate roman and mathematical italic runs."""
+
     h=1.4*size
     l=x-{'left':0,'center':w/2,'right':w}[align]
     sh=sl.shapes.add_textbox(Pt(l),Pt(y-h/2),Pt(w),Pt(h))
@@ -150,7 +150,7 @@ def block(sl,name,alt=None):
     g.name=name
     if alt:g._element.find('.//'+qn('p:cNvPr')).set('descr',alt)
 def new():
-    """Reuse the project's existing one-slide Office master. Rebuild the artwork in a copy."""
+
     pr=Presentation(str(original()))
     assert len(pr.slides)==1
     sl=pr.slides[0]
