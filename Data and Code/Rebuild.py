@@ -71,7 +71,7 @@ def finish(work):
             reference=art/name/dest.name
             status,difference=compare(reference,dest)
             result.append([name,ext,status,difference,rawhash(dest)])
-    check(len(result)==219,'Quantitative drawing count')
+    check(len(result)==225,'Quantitative drawing count')
     for n in (8,38):
         name='Figure_S'+str(n)
         shutil.copytree(art/name,out/'Figures'/name)
@@ -90,7 +90,7 @@ def finish(work):
         writer=csv.writer(file)
         writer.writerow(['Object','Format','Comparison','Device records','SHA256'])
         writer.writerows(result)
-    print('Reconstructed 73 numerical figures and 23 tables. Retained 2 editable illustrations.')
+    print('Reconstructed 75 numerical figures and 23 tables. Retained 2 editable illustrations.')
 
 if __name__=='__main__':
     if not __debug__:

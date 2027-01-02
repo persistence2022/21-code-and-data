@@ -19,6 +19,17 @@ python -B run_all.py --task audit
 
 The first command checks the supplementary evidence and the geometry of Fig. 1. The second checks the file inventory and the saved numerical results. To solve the rotor equations again, follow the [reconstruction procedure](Data%20and%20Code/Reproduction.md) and use a separate empty work directory. The [environment guide](Data%20and%20Code/Environment.md) identifies which calculations require MATLAB or desktop PowerPoint on Windows.
 
+## Coupled design checks
+
+For the joint assessment in Sections S21.7 to S21.9, run these commands from Data and Code. Use a fresh output path for the second command.
+
+```text
+python -B run_all.py --task joint-check
+python -B run_all.py --task joint-study --work ../study_output --workers 8
+```
+
+The [mesh comparison](Data%20and%20Code/fine_grid/results/summary.csv) reports the performance of each policy. The [command bounds](Data%20and%20Code/fine_grid/results/lower.csv) quantify the best achievable performance across the eight grids and both calibrations at zero pretension. The [measurement rules](Data%20and%20Code/loaded_tuning/commands.csv), [tip operator](Data%20and%20Code/sector_check/transfer.csv) and [device limits](Data%20and%20Code/loaded_demand/results/limits.csv) refer to the matched paths at 131.9469 kN. The model uses a common carrier and shared deviations across all three blades.
+
 ## Locate the evidence
 
 | Material | Contents |

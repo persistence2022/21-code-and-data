@@ -73,7 +73,7 @@ def main():
     if sys.flags.optimize:
         raise ValueError('Leave assertions enabled')
     p=argparse.ArgumentParser(description='Public entry for the cable path and tuning study.')
-    p.add_argument('--task',default='audit',choices=['damping-audit','damping-transfer','speed-coverage','speed-audit','information','policy-transfer','policy-controls','distance','information-audit','information-figure','compare-information','compare-design','mechanisms','periodic-response','precision','concentration','frontier','operating','graphical-abstract','evidence','artwork','gravity','article','supplement','audit','environment','modules','smoke',
+    p.add_argument('--task',default='audit',choices=['joint-study','joint-check','damping-audit','damping-transfer','speed-coverage','speed-audit','information','policy-transfer','policy-controls','distance','information-audit','information-figure','compare-information','compare-design','mechanisms','periodic-response','precision','concentration','frontier','operating','graphical-abstract','evidence','artwork','gravity','article','supplement','audit','environment','modules','smoke',
         'solve','controls','compare','rebuild','tower','tables','figures','plot-values','arithmetic','run-step','demand','spectral','carrier','endpoints','blades','channels','allowance','curvature','calibration','sensitivity'])
     p.add_argument('--work',type=Path)
     p.add_argument('--caps',type=Path,help='Directory with the outputs of the concentration task')
@@ -98,6 +98,33 @@ def main():
     w=None if a.work is None else a.work.resolve()
     if w is not None and (w.is_relative_to(HERE.parent) or HERE.parent.is_relative_to(w)):
         p.error('Choose an isolated work directory away from the supplied data')
+    if task in ('joint-study','joint-check'):
+        if task=='joint-check':
+            call(HERE/'fine_grid'/'verify.py')
+            call(HERE/'loaded_demand'/'demand_check.py')
+            call(HERE/'design'/'joint_checks.py')
+            return
+        if w is None or (w.exists() and any(w.iterdir())) or a.workers<1:
+            p.error('Choose an empty independent directory with --work and a positive worker count')
+        w.mkdir(exist_ok=True,parents=True)
+        os.environ['ROTOR_JOBS']=str(a.workers)
+        for var in ('MKL_NUM_THREADS','OPENBLAS_NUM_THREADS','OMP_NUM_THREADS'):
+            os.environ[var]='1'
+        load=w/'loaded_tuning'
+        demand_dir=w/'loaded_demand/results'
+        cmd=load/'commands.csv'
+        call(HERE/'loaded_tuning/loaded.py',load,'--workers',a.workers)
+        call(HERE/'loaded_tuning/replay.py',load)
+        call(HERE/'sector_check/sector_norm.py',w/'sector_check','--source',load)
+        demand_dir.parent.mkdir(exist_ok=True)
+        for entry in ['demands','allocation']:
+            call(HERE/'loaded_demand'/(entry+'.py'),'--commands',cmd,'--jobs',min(6,a.workers),'--output',demand_dir)
+        call(HERE/'loaded_demand/demand_check.py','--source',demand_dir,'--commands',cmd,'--interior',demand_dir)
+        call(HERE/'loaded_demand/joint_check.py','--source',demand_dir,'--output',demand_dir,'--tuning',load)
+        (w/'fine_grid').mkdir(exist_ok=True)
+        call(HERE/'fine_grid/fine_compute.py',w/'fine_grid/results')
+        call(HERE/'design/joint_checks.py',w)
+        return
     if task in ('damping-transfer','damping-audit'):
         area=HERE/'design'
         if task=='damping-audit':

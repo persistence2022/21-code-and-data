@@ -155,7 +155,7 @@ The files under `static_check` check the three six-guide geometries with a secon
 
 ## Inputs and the order of the figures
 
-The ten starting tables and the structural reports are described in [Input_sources.md](Input_sources.md). The [article figure map](numerical/Figure_map.csv) lists 20 main figures and 75 supplementary figures, their actual programs, sources, panel letters and first mentions. The [solver plot definitions](checks/placements.json) describe the displays generated in the numerical work directory. Several of those displays use different panel groupings. Use the [article commands](README.md) to reproduce the layouts used in Word. [The table definitions](numerical/paper_tables/study_tables.json) have 75 source links to 72 distinct full precision files. The [device tables](decision_table/) add six distinct sources for 81 links to 78 distinct files. The [operating tables](design/operating_tables.py) supply Tables S18 to S23. Interval endpoints use outward rounding where a displayed decision depends on them. Use the source values for calculations.
+The ten starting tables and the structural reports are described in [Input_sources.md](Input_sources.md). The [article figure map](numerical/Figure_map.csv) lists 20 main figures and 77 supplementary figures, their actual programs, sources, panel letters and first mentions. The [solver plot definitions](checks/placements.json) describe the displays generated in the numerical work directory. Several of those displays use different panel groupings. Use the [article commands](README.md) to reproduce the layouts used in Word. [The table definitions](numerical/paper_tables/study_tables.json) have 75 source links to 72 distinct full precision files. The [device tables](decision_table/) add six distinct sources for 81 links to 78 distinct files. The [operating tables](design/operating_tables.py) supply Tables S18 to S23. Interval endpoints use outward rounding where a displayed decision depends on them. Use the source values for calculations.
 
 ## The matched paths and the additional checks
 
@@ -434,7 +434,7 @@ An implementation half-width of 1 ppm equals a relative change of one millionth 
 
 ### Paper identifiers
 
-The placement record is indexed by the paper identifier. The `plot` field identifies the solver figure. The numerical diagnostics retain 19 main and 69 supplementary figures. The manuscript artwork adds Fig. 20 and Figs. S70 to S75. Figures 1, 2, 3, S8 and S38 use PowerPoint originals. The 21 base tables and three device tables retain their source records and digests. The six tables for Sections S18 to S21 use the operating and design results. A shared source file may support more than one display. The source-to-panel links are many-to-many.
+The placement record is indexed by the paper identifier. The `plot` field identifies the solver figure. The numerical diagnostics retain 19 main and 69 supplementary figures. The manuscript artwork adds Fig. 20 and Figs. S70 to S77. Figures 1, 2, 3, S8 and S38 use PowerPoint originals. The 21 base tables and three device tables retain their source records and digests. The six tables for Sections S18 to S21 use the operating and design results. A shared source file may support more than one display. The source-to-panel links are many-to-many.
 
 
 ### Device reaction and travel
@@ -620,4 +620,8 @@ Within each case the two grid folders hold the reference calculation and geometr
 
 ## Force, tolerance and device calculations
 
-[Operating.md](Operating.md) describes the operating and design folders. It gives the phases, inputs, projections, units, array identities, error conventions and admissible loading classes. The source rows for Fig. 20 and Figs. S70 to S75 are indexed by panel in [Drawing.json](Drawing.json). The [measurement decisions](Operating.md#decisions-based-on-two-measurements) include the 33 tables for reading accuracy, calibration, grid transfer, vertex separation and speed coverage. The [damping calculation](Operating.md#response-assembly-and-damping-calibration) provides twelve further tables for the same settings at fixed frequencies and for four rules with the nominal optimum recalculated on each grid.
+[Operating.md](Operating.md) describes the operating and design folders. It gives the phases, inputs, projections, units, array identities, error conventions and admissible loading classes. The source rows for Fig. 20 and Figs. S70 to S77 are indexed by panel in [Drawing.json](Drawing.json). The [measurement decisions](Operating.md#decisions-based-on-two-measurements) include the 33 tables for reading accuracy, calibration, grid transfer, vertex separation and speed coverage. The [damping calculation](Operating.md#response-assembly-and-damping-calibration) provides twelve further tables for the same settings at fixed frequencies and for four rules with the nominal optimum recalculated on each grid.
+
+## Joint decisions
+
+The [fine grid](fine_grid/results) tables are indexed by mesh, structural damping calibration and policy. The [loaded tuning](loaded_tuning) tables give commands and carrier bounds at positive pretension. The [sector comparison](sector_check) uses a shared command and one carrier. The [device demand](loaded_demand/results) tables separate vertex peaks, interpolation errors, limiting gains and feasible loads. Use the SI units given in each module. Figs. S76 and S77 read the source tables specified in Drawing.json.

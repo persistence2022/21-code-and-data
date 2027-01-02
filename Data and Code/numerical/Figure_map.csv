@@ -94,3 +94,5 @@ S72,distribution,SI,S20.4,design/operating_figures.py,Figure_S72.svg,4,Concentra
 S73,readings,SI,S21.3,design/policy_plot.py,Figure_S73.svg,4,Inertance readings and competing response peaks,S21.1,abcd,supplement,Figures/Figure_S73/Figure_S73.svg,Drawing.json
 S74,choices,SI,S21.4,design/policy_plot.py,Figure_S74.svg,4,Value of an inertance reading under a fixed range of true deviations,S21.4,abcd,supplement,Figures/Figure_S74/Figure_S74.svg,Drawing.json
 S75,coverage,SI,S21.5,design/policy_plot.py,Figure_S75.svg,4,Dependence of the tuning margin on the load and the measurement,S21.5,abcd,supplement,Figures/Figure_S75/Figure_S75.svg,Drawing.json
+S76,mesh_decision,SI,S21.7,design/joint_panels.py,Figure_S76.svg,3,Measurement accuracy at zero pretension across eight grids,S21.7,abcd,supplement,Figures/Figure_S76/Figure_S76.svg,Drawing.json
+S77,pretension_decision,SI,S21.8,design/joint_panels.py,Figure_S77.svg,4,"Measurement, tuning and device sizing at 131.9469 kN pretension",S21.8,abcd,supplement,Figures/Figure_S77/Figure_S77.svg,Drawing.json
