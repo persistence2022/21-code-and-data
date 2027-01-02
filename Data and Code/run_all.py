@@ -73,7 +73,7 @@ def main():
     if sys.flags.optimize:
         raise ValueError('Leave assertions enabled')
     p=argparse.ArgumentParser(description='Public entry for the cable path and tuning study.')
-    p.add_argument('--task',default='audit',choices=['joint-study','joint-check','damping-audit','damping-transfer','speed-coverage','speed-audit','information','policy-transfer','policy-controls','distance','information-audit','information-figure','compare-information','compare-design','mechanisms','periodic-response','precision','concentration','frontier','operating','graphical-abstract','evidence','artwork','gravity','article','supplement','audit','environment','modules','smoke',
+    p.add_argument('--task',default='audit',choices=['cross-study','cross-check','cross-figures','joint-study','joint-check','damping-audit','damping-transfer','speed-coverage','speed-audit','information','policy-transfer','policy-controls','distance','information-audit','information-figure','compare-information','compare-design','mechanisms','periodic-response','precision','concentration','frontier','operating','graphical-abstract','evidence','artwork','gravity','article','supplement','audit','environment','modules','smoke',
         'solve','controls','compare','rebuild','tower','tables','figures','plot-values','arithmetic','run-step','demand','spectral','carrier','endpoints','blades','channels','allowance','curvature','calibration','sensitivity'])
     p.add_argument('--work',type=Path)
     p.add_argument('--caps',type=Path,help='Directory with the outputs of the concentration task')
@@ -98,6 +98,25 @@ def main():
     w=None if a.work is None else a.work.resolve()
     if w is not None and (w.is_relative_to(HERE.parent) or HERE.parent.is_relative_to(w)):
         p.error('Choose an isolated work directory away from the supplied data')
+    if task in ('cross-study','cross-check','cross-figures'):
+        if task=='cross-check':
+            call(HERE/'cross_loaded'/'check_design.py')
+            return
+        if w is None or w.exists():
+            p.error('Use --work with a new destination outside the data archive')
+        if task=='cross-figures':
+            call(HERE/'design'/'cross_panels.py',w)
+            return
+        w.mkdir(parents=True)
+        base=w/'cross_loaded'/'results'
+        for model in ('fixed','refit'):
+            for stage in ('demand','tip','interior','verify'):
+                call(HERE/'cross_loaded'/'transfer.py',stage,model,base,'--workers',a.workers)
+        call(HERE/'cross_loaded'/'summarize.py',base)
+        for script in ('independent.py','tower.py'):
+            call(HERE/'blade_errors'/script,w/'blade_errors'/'results')
+        call(HERE/'cross_loaded'/'check_design.py',w)
+        return
     if task in ('joint-study','joint-check'):
         if task=='joint-check':
             call(HERE/'fine_grid'/'verify.py')

@@ -78,11 +78,11 @@ def audit():
             raise ValueError('Duplicate source paths')
         origin.update({k: masters for k in paths})
         items.extend(batch)
-    if len({r['paper_id'] for r in map_rows}) != len(map_rows) or len(map_rows) != 97:
+    if len({r['paper_id'] for r in map_rows}) != len(map_rows) or len(map_rows) != 99:
         raise ValueError('Figure identifiers')
     linked = {(r['paper_id'], r['program_or_slide']) for r in map_rows if r['program_or_slide'].endswith('.py')}
     expected = {(n, r['Path']) for r in items if r['Role'] == 'primary' for n in r['Figures'].split()}
-    if len(linked) != 92 or linked != expected:
+    if len(linked) != 94 or linked != expected:
         raise ValueError('Figure mapping')
     for i in items:
         source = (base / i['Path']).resolve(strict=True)

@@ -96,3 +96,5 @@ S74,choices,SI,S21.4,design/policy_plot.py,Figure_S74.svg,4,Value of an inertanc
 S75,coverage,SI,S21.5,design/policy_plot.py,Figure_S75.svg,4,Dependence of the tuning margin on the load and the measurement,S21.5,abcd,supplement,Figures/Figure_S75/Figure_S75.svg,Drawing.json
 S76,mesh_decision,SI,S21.7,design/joint_panels.py,Figure_S76.svg,3,Measurement accuracy at zero pretension across eight grids,S21.7,abcd,supplement,Figures/Figure_S76/Figure_S76.svg,Drawing.json
 S77,pretension_decision,SI,S21.8,design/joint_panels.py,Figure_S77.svg,4,"Measurement, tuning and device sizing at 131.9469 kN pretension",S21.8,abcd,supplement,Figures/Figure_S77/Figure_S77.svg,Drawing.json
+S78,mesh_transfer,SI,S21.10,design/cross_panels.py,Figure_S78.svg,1,Transfer of a common measurement rule at 131.9469 kN pretension,S21.10,abcd,supplement,Figures/Figure_S78/Figure_S78.svg,Drawing.json
+S79,blade_errors,SI,S21.11,design/cross_panels.py,Figure_S79.svg,3,Force transfer through the tower under unequal setting errors,S21.11,abcd,supplement,Figures/Figure_S79/Figure_S79.svg,Drawing.json

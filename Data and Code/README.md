@@ -11,7 +11,7 @@ This directory holds the structural inputs, solver, computed responses and figur
 | Recreate the [graphical abstract](Graphical%20Abstract/README.md) | `graphical-abstract` | Draw the editable slide and export the vector PDF with desktop Microsoft PowerPoint |
 | Check the supplied evidence | `evidence` | File digests, 81 numerical tests and a separate check of the geometry and coordinates in Fig. 1 |
 | Check the numerical conclusions | `audit` | Recompute bounds, record identities, equation checks, channel selections and decision tables using the supplied responses |
-| Recreate the manuscript artwork | `artwork` | Reconstruct 92 quantitative figures and 30 tables, retain five editable PowerPoint illustrations and check 496 data links |
+| Recreate the manuscript artwork | `artwork` | Reconstruct 94 quantitative figures and 30 tables, retain five editable PowerPoint illustrations and check 500 data links |
 | Compare forces and tuning | `operating` | Paired and tip-only loads, individual and joint settings, three delivery errors and four blade loading classes |
 | Delimit the feasible error boxes | `frontier` and `precision` | Integer thresholds, periodic stability, interior probes and the displayed commands |
 | Size for bounded amplitude | `concentration` | Five intermediate amplitude limits on each blade |
@@ -80,14 +80,14 @@ For the base calculation, follow [Reproduction.md](Reproduction.md). It gives th
 |---|---|
 | `article/Main/Artwork.csv` | File comparisons for Figs. 1 to 20 and Tables 1 to 7 |
 | `article/Main/Figures` and `article/Main/Tables` | Main figures and table values. Tables 5 and 6 are checked row by row against the calculations. The other five tables are regenerated |
-| `supplement/Comparison.csv` | Checks on Figs. S1 to S77 and Tables S1 to S23 |
+| `supplement/Comparison.csv` | Checks on Figs. S1 to S79 and Tables S1 to S23 |
 | `supplement/Supplement` | Supplementary figures and tables |
 | `small` and `all` | Reduced and full periodic gravity calculations |
 | `run` | Solver products and component tests |
 | `curvature` | Contact thresholds, integration, modal convergence and decomposition of response differences |
 | `calibration` | Separate gain references on the two grids and bounds on joint tolerances |
 
-The combined artwork task writes the figure captions and table notes to `Captions.csv` in the output directory. The file identifies the corresponding source under the supplied directory structure. The same task checks 474 quantitative links and fifteen parameter links for the editable drawings. It compares the rendered vectors and tests the 480 plotted tables against their scientific sources. Figure S45 uses one table with two inputs. To repeat only these checks, keep both output folders and use the parent directory as shown below.
+The combined artwork task writes the figure captions and table notes to `Captions.csv` in the output directory. The file identifies the corresponding source under the supplied directory structure. The same task checks 474 quantitative links and fifteen parameter links for the editable drawings. It compares the rendered vectors and tests the 484 plotted tables against their scientific sources. Figure S45 uses one table with two inputs. To repeat only these checks, keep both output folders and use the parent directory as shown below.
 
 ```powershell
 Invoke-RotorAnalysis --task plot-values --artwork (Join-Path $work 'artwork')
@@ -102,3 +102,7 @@ The adjacent References directory contains the combined bibliography in CSL JSON
 ## Joint measurement and sizing
 
 Use [the calculation guide](Reproduction.md) for the eight-grid decision, the positive-tension comparison and the device envelopes in Figs. S76 and S77. Check stored results with python -B run_all.py --task joint-check.
+
+## Transfer under pretension and blade differences
+
+Use [the transfer calculation](cross_loaded/README.md) for both geometries on the receiving mesh. The [blade calculations](blade_errors/README.md) test unequal setting errors at fixed states. Run python -B run_all.py --task cross-check for the stored results and see [the calculation guide](Reproduction.md) for regeneration.

@@ -30,6 +30,16 @@ python -B run_all.py --task joint-study --work ../study_output --workers 8
 
 The [mesh comparison](Data%20and%20Code/fine_grid/results/summary.csv) reports the performance of each policy. The [command bounds](Data%20and%20Code/fine_grid/results/lower.csv) quantify the best achievable performance across the eight grids and both calibrations at zero pretension. The [measurement rules](Data%20and%20Code/loaded_tuning/commands.csv), [tip operator](Data%20and%20Code/sector_check/transfer.csv) and [device limits](Data%20and%20Code/loaded_demand/results/limits.csv) refer to the matched paths at 131.9469 kN. The model uses a common carrier and shared deviations across all three blades.
 
+## Pretension, discretization and blade interaction
+
+The [transfer table](Data%20and%20Code/cross_loaded/results/summary.csv) applies the same commands to the original mesh and two finer models. The [blade forces](Data%20and%20Code/blade_errors/results/cyclic.csv) use fixed inputs with blade-specific stiffness and damping deviations. The [tower comparison](Data%20and%20Code/blade_errors/results/tower.csv) isolates feedback between blades. Use the following commands from Data and Code with a new output directory for each calculation.
+
+```text
+python -B run_all.py --task cross-check
+python -B run_all.py --task cross-study --work ../joint_transfer --workers 4
+python -B run_all.py --task cross-figures --work ../transfer_plots
+```
+
 ## Locate the evidence
 
 | Material | Contents |

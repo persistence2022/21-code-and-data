@@ -544,6 +544,10 @@
   [
    "design/joint_panels.py",
    "!joint"
+  ],
+  [
+   "design/cross_panels.py",
+   "!cross"
   ]
  ],
  "outputs": [
@@ -846,6 +850,14 @@
   [
    "Figure_S77",
    "joint/Figure_S77"
+  ],
+  [
+   "Figure_S78",
+   "cross/Figure_S78"
+  ],
+  [
+   "Figure_S79",
+   "cross/Figure_S79"
   ]
  ],
  "article_data": {
@@ -13192,6 +13204,143 @@
      "tension_floor_N"
     ],
     "source": "loaded_demand/results/limits.csv"
+   }
+  ],
+  "S78": [
+   {
+    "panels": "abcd",
+    "name": "summary.csv",
+    "input": "cross_loaded/results/summary.csv",
+    "rows": 6,
+    "columns": [
+     "case",
+     "family",
+     "n",
+     "H",
+     "shift_m",
+     "guide_abs_kN",
+     "overlap_ppm",
+     "no_information",
+     "path_only",
+     "inertance_only",
+     "both_lower",
+     "policy_low",
+     "policy_high",
+     "margin_ppm",
+     "stress50",
+     "coarse_low",
+     "coarse_high",
+     "fine_low",
+     "fine_high",
+     "force_gain_lo",
+     "force_gain_hi",
+     "travel_gain_lo",
+     "travel_gain_hi",
+     "force_N",
+     "travel_mm",
+     "witness_N",
+     "witness_force_N",
+     "switch_lo",
+     "switch_hi",
+     "probe_N",
+     "tension_floor_N",
+     "force_path",
+     "stroke_path",
+     "force_speed",
+     "stroke_speed",
+     "witness_carrier",
+     "witness_azimuth",
+     "witness_share"
+    ],
+    "source": "cross_loaded/results/summary.csv"
+   }
+  ],
+  "S79": [
+   {
+    "panels": "ab",
+    "name": "cyclic.csv",
+    "input": "blade_errors/results/cyclic.csv",
+    "rows": 201,
+    "columns": [
+     "mesh",
+     "H",
+     "profile",
+     "index",
+     "speed",
+     "carrier",
+     "azimuth",
+     "reading",
+     "mass_ppm",
+     "k1",
+     "k2",
+     "k3",
+     "d1",
+     "d2",
+     "d3",
+     "force1_N",
+     "force2_N",
+     "force3_N",
+     "travel1_mm",
+     "travel2_mm",
+     "travel3_mm",
+     "norm_N",
+     "upper_tip_umN",
+     "residual",
+     "reconstruction"
+    ],
+    "source": "blade_errors/results/cyclic.csv"
+   },
+   {
+    "panels": "c",
+    "name": "tower.csv",
+    "input": "blade_errors/results/tower.csv",
+    "rows": 24,
+    "columns": [
+     "H",
+     "moving_tower",
+     "index",
+     "force_N",
+     "stroke_mm",
+     "tip_umN",
+     "input_N",
+     "residual"
+    ],
+    "source": "blade_errors/results/tower.csv"
+   },
+   {
+    "panels": "d",
+    "name": "corners.csv",
+    "input": "blade_errors/results/corners.csv",
+    "rows": 384,
+    "columns": [
+     "probe",
+     "speed",
+     "carrier",
+     "azimuth",
+     "reading",
+     "mass_ppm",
+     "common_k",
+     "common_d",
+     "origin",
+     "design",
+     "k1",
+     "k2",
+     "k3",
+     "d1",
+     "d2",
+     "d3",
+     "tip",
+     "cyclic_tip",
+     "separation_ppm",
+     "cyclic_force_mode",
+     "cyclic_travel_mode",
+     "elastic_sector",
+     "elastic_combined",
+     "stroke_sector",
+     "stroke_combined",
+     "relative_24_48"
+    ],
+    "source": "blade_errors/results/corners.csv"
    }
   ]
  }
